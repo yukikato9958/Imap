@@ -701,7 +701,7 @@ const MX_PROVIDER_RULES = [
         smtp: { host: 'smtp.strato.de', port: 465, secure: true }
     },
     {
-        pattern: /(^|\.)(t-online\.de)$/i,
+        pattern: /(^|\.)(t-online\.de|magenta\.de)$/i,
         name: 'T-Online / Telekom',
         imap: { host: 'secureimap.t-online.de', port: 993, secure: true },
         smtp: { host: 'securesmtp.t-online.de', port: 465, secure: true }

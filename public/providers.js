@@ -162,7 +162,7 @@ window.PROVIDERS = [
     smtpHost: 'securesmtp.t-online.de',
     smtpPort: 465,
     smtpSecure: true,
-    notes: 'Use your email program password, not your normal Telekom login password.'
+    notes: 'Use your email program password, not your normal Telekom login password. Since Nov 2026, Telekom restricts IMAP/POP3 access to Germany, Austria and Switzerland — logins from other countries or from cloud servers (e.g. Railway) may be blocked by Telekom.'
   },
   {
     id: 'web-de',
