@@ -383,7 +383,7 @@ button{cursor:pointer}
   display:flex;align-items:center;justify-content:flex-end;gap:10px;background:var(--surface-low)
 }
 
-/* THEME PICKER GRID (12 THEMES) */
+/* THEME PICKER GRID (17 THEMES) */
 .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .theme-card{
   display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;
@@ -458,7 +458,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       <img src="./icon.png" alt="Danke Mail" class="brand-icon" style="width:32px;height:32px" onerror="this.style.display='none'">
       <span class="brand-title" style="font-size:20px;color:var(--primary)">Danke Mail</span>
     </div>
-    <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih Tema (12 Tema)">
+    <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih Tema (17 Tema)">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
     </button>
   </header>
@@ -625,7 +625,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         </div>
         <div style="display:flex;align-items:center;gap:3px;flex-shrink:0">
           <span class="mode-pill">Live IMAP</span>
-          <button type="button" class="icon-btn" id="quickThemeBtn" title="Ubah tema (12 tema)">
+          <button type="button" class="icon-btn" id="quickThemeBtn" title="Ubah tema (17 tema)">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           </button>
           <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan sekarang">
@@ -774,13 +774,13 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   </div>
 </div>
 
-<!-- 12 THEMES MODAL (DANKE MAIL V3) -->
+<!-- 17 THEMES MODAL (DANKE MAIL V3) -->
 <div class="modal-backdrop hidden" id="themeModal">
   <div class="modal-card" style="max-width:650px">
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:8px">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-        <h2 style="font-size:17px">Pilih Tema Danke Mail (12 Tema)</h2>
+        <h2 style="font-size:17px">Pilih Tema Danke Mail (17 Tema)</h2>
       </div>
       <button type="button" class="icon-btn" data-close="themeModal">✕</button>
     </div>
@@ -797,7 +797,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
 <script>
 /* ========================================
-   12 THEMES FROM DANKE MAIL PORTABLE V3
+   17 THEMES FROM DANKE MAIL PORTABLE V3
    ======================================== */
 const AVATAR_COLORS=['#1E3A8A','#0F766E','#B45309','#7C3AED','#BE123C','#0369A1'];
 const THEMES={
@@ -812,7 +812,12 @@ const THEMES={
   CARTOON_BLACK_NOIR:{id:'CARTOON_BLACK_NOIR',displayName:'Cartoon Manga Noir',subtitle:'Tinta hitam pekat manga monokrom & garis putih tegas',isCartoon:true,isDark:true,swatches:['#FFFFFF','#FFD600','#0A0A0D'],vars:{'--primary':'#FFFFFF','--on-primary':'#0F0F12','--primary-container':'#282832','--on-primary-container':'#FFFFFF','--secondary':'#FFD600','--on-secondary':'#121214','--secondary-container':'#332D00','--on-secondary-container':'#FFF176','--tertiary':'#FF3D00','--bg':'#0A0A0D','--on-bg':'#F8FAFC','--surface':'#15151A','--surface-low':'#0F0F14','--surface-container':'#1B1B22','--surface-high':'#262630','--on-surface-variant':'#CBD5E1','--outline':'#E2E8F0','--outline-variant':'rgba(226,232,240,0.35)','--error':'#F87171'}},
   CARTOON_MIDNIGHT_POP:{id:'CARTOON_MIDNIGHT_POP',displayName:'Cartoon Midnight Pop',subtitle:'Latar hitam malam dengan aksen kuning & biru komik',isCartoon:true,isDark:true,swatches:['#38BDF8','#FFD600','#0F141F'],vars:{'--primary':'#38BDF8','--on-primary':'#082F49','--primary-container':'#0369A1','--on-primary-container':'#E0F2FE','--secondary':'#FFD600','--on-secondary':'#121214','--secondary-container':'#423700','--on-secondary-container':'#FEF08A','--tertiary':'#FF5252','--bg':'#0F141F','--on-bg':'#F1F5F9','--surface':'#182030','--surface-low':'#131A26','--surface-container':'#1F283B','--surface-high':'#2A364E','--on-surface-variant':'#94A3B8','--outline':'#FFD600','--outline-variant':'rgba(255,214,0,0.35)','--error':'#F87171'}},
   CARTOON_SHADOW_PURPLE:{id:'CARTOON_SHADOW_PURPLE',displayName:'Cartoon Shadow Purple',subtitle:'Hitam bayangan pekat dengan aksen ungu & pink kartun',isCartoon:true,isDark:true,swatches:['#C084FC','#F472B6','#0D0B14'],vars:{'--primary':'#C084FC','--on-primary':'#3B0764','--primary-container':'#6B21A8','--on-primary-container':'#F3E8FF','--secondary':'#F472B6','--on-secondary':'#500724','--secondary-container':'#701A40','--on-secondary-container':'#FCE7F3','--tertiary':'#2DD4BF','--bg':'#0D0B14','--on-bg':'#F8FAFC','--surface':'#171424','--surface-low':'#120E1C','--surface-container':'#1F1830','--surface-high':'#2D2345','--on-surface-variant':'#C4B5FD','--outline':'#C084FC','--outline-variant':'rgba(192,132,252,0.35)','--error':'#F87171'}},
-  OCEAN_ADVENTURE:{id:'OCEAN_ADVENTURE',displayName:'Ocean Adventure',subtitle:'Biru laut dalam, pasir keemasan & koral',isCartoon:true,isDark:false,swatches:['#0277BD','#FFB300','#FF7043'],vars:{'--primary':'#0277BD','--on-primary':'#FFFFFF','--primary-container':'#B3E5FC','--on-primary-container':'#01579B','--secondary':'#FFB300','--on-secondary':'#3E2723','--secondary-container':'#FFECB3','--on-secondary-container':'#FF6F00','--tertiary':'#FF7043','--bg':'#F4FAFF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#E6F4FE','--surface-container':'#D0ECFD','--surface-high':'#B3E5FC','--on-surface-variant':'#01579B','--outline':'#01579B','--outline-variant':'rgba(1,87,155,0.3)','--error':'#DC2626'}}
+  OCEAN_ADVENTURE:{id:'OCEAN_ADVENTURE',displayName:'Ocean Adventure',subtitle:'Biru laut dalam, pasir keemasan & koral',isCartoon:true,isDark:false,swatches:['#0277BD','#FFB300','#FF7043'],vars:{'--primary':'#0277BD','--on-primary':'#FFFFFF','--primary-container':'#B3E5FC','--on-primary-container':'#01579B','--secondary':'#FFB300','--on-secondary':'#3E2723','--secondary-container':'#FFECB3','--on-secondary-container':'#FF6F00','--tertiary':'#FF7043','--bg':'#F4FAFF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#E6F4FE','--surface-container':'#D0ECFD','--surface-high':'#B3E5FC','--on-surface-variant':'#01579B','--outline':'#01579B','--outline-variant':'rgba(1,87,155,0.3)','--error':'#DC2626'}},
+  SENJA_JOGJA:{id:'SENJA_JOGJA',displayName:'Senja Jogja',subtitle:'Oranye senja, krem hangat & teal Jogja',isCartoon:true,isDark:false,swatches:['#C2410C','#D97706','#0F766E'],vars:{'--primary':'#C2410C','--on-primary':'#FFFFFF','--primary-container':'#FFEDD5','--on-primary-container':'#7C2D12','--secondary':'#D97706','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#0F766E','--bg':'#FFF7ED','--on-bg':'#292524','--surface':'#FFFFFF','--surface-low':'#FFEDD5','--surface-container':'#FFE7CC','--surface-high':'#FDBA74','--on-surface-variant':'#57534E','--outline':'#292524','--outline-variant':'rgba(41,37,36,0.35)','--error':'#DC2626'}},
+  MATCHA_KYOTO:{id:'MATCHA_KYOTO',displayName:'Matcha Kyoto',subtitle:'Hijau matcha, krem bambu & cokelat kayu',isCartoon:true,isDark:false,swatches:['#4D7C0F','#A3E635','#78350F'],vars:{'--primary':'#4D7C0F','--on-primary':'#FFFFFF','--primary-container':'#D9F99D','--on-primary-container':'#1A2E05','--secondary':'#65A30D','--on-secondary':'#FFFFFF','--secondary-container':'#ECFCCB','--on-secondary-container':'#365314','--tertiary':'#78350F','--bg':'#F7FEE7','--on-bg':'#1A2E05','--surface':'#FFFFFF','--surface-low':'#ECFCCB','--surface-container':'#D9F99D','--surface-high':'#BEF264','--on-surface-variant':'#3F6212','--outline':'#1A2E05','--outline-variant':'rgba(26,46,5,0.35)','--error':'#DC2626'}},
+  SAKURA_YORU:{id:'SAKURA_YORU',displayName:'Sakura Yoru',subtitle:'Malam sakura: pink lembut & ungu di latar gelap',isCartoon:true,isDark:true,swatches:['#F9A8D4','#C084FC','#FDA4AF'],vars:{'--primary':'#F9A8D4','--on-primary':'#3B0A2A','--primary-container':'#831843','--on-primary-container':'#FCE7F3','--secondary':'#C084FC','--on-secondary':'#3B0764','--secondary-container':'#6B21A8','--on-secondary-container':'#F3E8FF','--tertiary':'#FDA4AF','--bg':'#1E1220','--on-bg':'#FDF2F8','--surface':'#2A1A28','--surface-low':'#1E1220','--surface-container':'#3B2340','--surface-high':'#4A2C4E','--on-surface-variant':'#E9D5FF','--outline':'#F9A8D4','--outline-variant':'rgba(249,168,212,0.35)','--error':'#F87171'}},
+  HUJAN_TOKYO:{id:'HUJAN_TOKYO',displayName:'Hujan Tokyo',subtitle:'Biru hujan, abu langit & ungu senja yang kalem',isCartoon:false,isDark:true,swatches:['#38BDF8','#818CF8','#94A3B8'],vars:{'--primary':'#38BDF8','--on-primary':'#082F49','--primary-container':'#0C4A6E','--on-primary-container':'#E0F2FE','--secondary':'#818CF8','--on-secondary':'#1E1B4B','--secondary-container':'#312E81','--on-secondary-container':'#E0E7FF','--tertiary':'#94A3B8','--bg':'#0F172A','--on-bg':'#E2E8F0','--surface':'#1E293B','--surface-low':'#0F172A','--surface-container':'#273449','--surface-high':'#334155','--on-surface-variant':'#94A3B8','--outline':'#38BDF8','--outline-variant':'rgba(56,189,248,0.3)','--error':'#F87171'}},
+  KERTAS_SEPIA:{id:'KERTAS_SEPIA',displayName:'Kertas Sepia',subtitle:'Kertas tua, cokelat tinta & abu hangat untuk baca panjang',isCartoon:false,isDark:false,swatches:['#92400E','#B45309','#57534E'],vars:{'--primary':'#92400E','--on-primary':'#FFFFFF','--primary-container':'#F5E6C8','--on-primary-container':'#451A03','--secondary':'#B45309','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#57534E','--bg':'#F5EFE6','--on-bg':'#3F2D20','--surface':'#FFFBEB','--surface-low':'#F5EFE6','--surface-container':'#EDE3D3','--surface-high':'#E0D3BC','--on-surface-variant':'#57534E','--outline':'#78716C','--outline-variant':'rgba(87,83,78,0.35)','--error':'#DC2626'}}
 };
 const THEME_LIST=Object.values(THEMES);
 
@@ -964,7 +969,7 @@ function colorForString(str){
 }
 
 /* ========================================
-   12-THEME ENGINE
+   17-THEME ENGINE
    ======================================== */
 function applyThemeById(themeId){
   let t=THEMES[themeId]||THEMES.CARTOON_POP;
