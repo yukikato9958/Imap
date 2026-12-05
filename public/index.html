@@ -1861,11 +1861,12 @@ function renderMessage(){
   const body=$('messageBody');
   if(displayHtml){
     const iframe=document.createElement('iframe');
-    iframe.setAttribute('sandbox','allow-same-origin');
+    iframe.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
     iframe.addEventListener('load',()=>{
       try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
+      try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
     });
-    iframe.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.6 Inter,Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:#1E88E5}</style></head><body>'+displayHtml+'</body></html>';
+    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.6 Inter,Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:#1E88E5}</style></head><body>'+displayHtml+'</body></html>';
     body.appendChild(iframe);
   }else{
     const pre=document.createElement('pre');
