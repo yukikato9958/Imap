@@ -100,6 +100,9 @@ button{cursor:pointer}
 
 .brand-icon{width:38px;height:38px;border-radius:12px;object-fit:cover;border:2px solid var(--outline);flex-shrink:0;background:#1E3A8A}
 .brand-title{font-size:20px;font-weight:700;line-height:1.1}
+.amazon-brand{display:none;align-items:center;background:#131921;border-radius:10px;padding:6px 10px 7px;line-height:1;flex-shrink:0}
+.amazon-brand.show{display:inline-flex}
+.amazon-brand svg{display:block}
 .mode-pill{
   display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
   padding:3px 9px;border-radius:99px;background:var(--primary-container);
@@ -455,8 +458,9 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       <button type="button" class="icon-btn hidden" id="loginBackBtn" title="Kembali">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
       </button>
-      <img src="./icon.png" alt="Danke Mail" class="brand-icon" style="width:32px;height:32px" onerror="this.style.display='none'">
-      <span class="brand-title" style="font-size:20px;color:var(--primary)">Danke Mail</span>
+      <img src="./icon.png" alt="Danke Mail" class="brand-icon" data-danke-brand style="width:32px;height:32px" onerror="this.style.display='none'">
+      <span class="brand-title" data-danke-brand style="font-size:20px;color:var(--primary)">Danke Mail</span>
+      <span class="amazon-brand" title="Amazon"><svg width="92" height="30" viewBox="0 0 110 36" aria-label="amazon" role="img"><text x="2" y="21" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">amazon</text><path d="M4 27 Q 55 39 102 22" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="M97 17 L109 20 L101 29 Z" fill="#FF9900"/></svg></span>
     </div>
     <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih Tema (18 Tema)">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
@@ -571,9 +575,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   <!-- PANE 1: SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="brand-header">
-      <img src="./icon.png" alt="Danke Mail" class="brand-icon" onerror="this.style.display='none'">
+      <img src="./icon.png" alt="Danke Mail" class="brand-icon" data-danke-brand onerror="this.style.display='none'">
       <div style="min-width:0;flex:1">
-        <div class="brand-title" style="color:var(--primary)">Danke Mail</div>
+        <span class="amazon-brand" title="Amazon"><svg width="92" height="30" viewBox="0 0 110 36" aria-label="amazon" role="img"><text x="2" y="21" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">amazon</text><path d="M4 27 Q 55 39 102 22" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="M97 17 L109 20 L101 29 Z" fill="#FF9900"/></svg></span>
+        <div class="brand-title" data-danke-brand style="color:var(--primary)">Danke Mail</div>
         <div style="font-size:11.5px;font-weight:700;color:var(--success)">Live IMAP / SMTP</div>
       </div>
       <button type="button" class="icon-btn mobile-only" id="sidebarClose" title="Tutup">✕</button>
@@ -983,6 +988,9 @@ function applyThemeById(themeId){
   root.dataset.dark=t.isDark?'true':'false';
   for(const [k,v] of Object.entries(t.vars||{}))root.style.setProperty(k,v);
   localStorage.setItem('danke_v3_theme',state.themeId);
+  const isAmazon=state.themeId==='AMAZON';
+  document.querySelectorAll('.amazon-brand').forEach(el=>el.classList.toggle('show',isAmazon));
+  document.querySelectorAll('[data-danke-brand]').forEach(el=>el.classList.toggle('hidden',isAmazon));
   const metaTheme=document.querySelector('meta[name="theme-color"]');
   if(metaTheme&&t.vars?.['--primary'])metaTheme.setAttribute('content',t.vars['--primary']);
   renderThemeGrid();
