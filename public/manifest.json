@@ -1,13 +1,13 @@
 {
   "name": "Danke Mail",
   "short_name": "Danke Mail",
-  "description": "Danke Mail — Web IMAP & SMTP Client",
+  "description": "Danke Mail, klien email IMAP dan SMTP berbasis web",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFFDF5",
-  "theme_color": "#1E88E5",
+  "theme_color": "#0B5FA5",
   "icons": [
     {
       "src": "/icon.png",

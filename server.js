@@ -416,11 +416,11 @@ function isSelectable(mailbox) {
 function sendError(res, err, operation) {
     console.error(operation + ':', err);
 
-    const message = err.message || 'Unknown error';
+    const message = err.message || 'Kesalahan tidak diketahui';
     const timeout = /timeout|timed out|ETIMEDOUT/i.test(message);
 
     res.status(timeout ? 504 : 500).json({
-        error: timeout ? 'Connection timed out' : operation + ' failed',
+        error: timeout ? 'Koneksi ke server email kehabisan waktu' : operation + ' gagal',
         details: { message }
     });
 }
@@ -1726,7 +1726,7 @@ app.post('/api/autodiscover', async (req, res) => {
         const result = await autodiscoverMailConfig(target, Boolean(force));
         res.json(result);
     } catch (err) {
-        sendError(res, err, 'IMAP auto-discovery');
+        sendError(res, err, 'Deteksi otomatis IMAP');
     }
 });
 
@@ -1745,7 +1745,7 @@ app.post('/api/login', async (req, res) => {
 
     if (!host || !username || !password) {
         return res.status(400).json({
-            error: 'Host, username, and password are required.'
+            error: 'Host, nama pengguna, dan kata sandi wajib diisi.'
         });
     }
 
@@ -1763,7 +1763,7 @@ app.post('/api/login', async (req, res) => {
         config.port > 65535
     ) {
         return res.status(400).json({
-            error: 'Invalid IMAP port.'
+            error: 'Port IMAP tidak valid.'
         });
     }
 
@@ -1798,7 +1798,7 @@ app.post('/api/login', async (req, res) => {
         }
 
         res.status(timeout ? 504 : 401).json({
-            error: timeout ? 'IMAP connection timed out' : 'IMAP login failed',
+            error: timeout ? 'Koneksi IMAP kehabisan waktu' : 'Login IMAP gagal',
             details: { message: friendlyMessage }
         });
     }
@@ -1813,7 +1813,7 @@ app.get('/api/folders', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -1832,7 +1832,7 @@ app.get('/api/folders', async (req, res) => {
 
         res.json(folders);
     } catch (err) {
-        sendError(res, err, 'Folder loading');
+        sendError(res, err, 'Memuat folder');
     }
 });
 
@@ -1846,7 +1846,7 @@ app.get('/api/inbox', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -1936,7 +1936,7 @@ app.get('/api/inbox', async (req, res) => {
         res.set('X-Danke-Inbox-Cache', 'MISS');
         res.json(result);
     } catch (err) {
-        sendError(res, err, 'Folder message loading');
+        sendError(res, err, 'Memuat pesan folder');
     }
 });
 
@@ -1984,7 +1984,7 @@ app.get('/api/search', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -1996,7 +1996,7 @@ app.get('/api/search', async (req, res) => {
 
     if (!query || query.length > 200) {
         return res.status(400).json({
-            error: 'Invalid search query'
+            error: 'Kata kunci pencarian tidak valid'
         });
     }
 
@@ -2111,7 +2111,7 @@ app.get('/api/search', async (req, res) => {
             ...paginateMessages(cachedEntry.items || [], page, limit)
         });
     } catch (err) {
-        sendError(res, err, 'Search');
+        sendError(res, err, 'Pencarian');
     }
 });
 
@@ -2124,7 +2124,7 @@ app.get('/api/message/:uid', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -2133,7 +2133,7 @@ app.get('/api/message/:uid', async (req, res) => {
 
     if (!Number.isSafeInteger(uid) || uid < 1) {
         return res.status(400).json({
-            error: 'Invalid message UID'
+            error: 'UID pesan tidak valid'
         });
     }
 
@@ -2195,7 +2195,7 @@ app.get('/api/message/:uid', async (req, res) => {
         res.set('X-Danke-Cache', 'MISS');
         res.json(result);
     } catch (err) {
-        sendError(res, err, 'Message loading');
+        sendError(res, err, 'Memuat pesan');
     }
 });
 
@@ -2208,7 +2208,7 @@ app.post('/api/message/action', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -2220,13 +2220,13 @@ app.post('/api/message/action', async (req, res) => {
 
     if (!Array.isArray(uids) || !uids.length) {
         return res.status(400).json({
-            error: 'Select at least one email.'
+            error: 'Pilih minimal satu email.'
         });
     }
 
     if (!['read', 'unread', 'delete', 'star', 'unstar', 'archive'].includes(action)) {
         return res.status(400).json({
-            error: 'Invalid action.'
+            error: 'Aksi tidak valid.'
         });
     }
 
@@ -2238,7 +2238,7 @@ app.post('/api/message/action', async (req, res) => {
 
     if (!validUIDs.length) {
         return res.status(400).json({
-            error: 'Invalid email UID.'
+            error: 'UID email tidak valid.'
         });
     }
 
@@ -2375,11 +2375,11 @@ app.post('/api/message/action', async (req, res) => {
             success: true,
             action,
             count: validUIDs.length,
-            message: actionMessages[action] || 'Aksi berhasil'
+            message: actionMessages[action] || 'Aksi selesai'
         });
 
     } catch (err) {
-        sendError(res, err, 'Message action');
+        sendError(res, err, 'Aksi pesan');
     }
 });
 
@@ -2392,7 +2392,7 @@ app.post('/api/send', async (req, res) => {
 
     if (!config) {
         return res.status(401).json({
-            error: 'Session expired. Please sign in again.'
+            error: 'Sesi berakhir. Silakan login ulang.'
         });
     }
 
@@ -2410,7 +2410,7 @@ app.post('/api/send', async (req, res) => {
 
     if (!to || !smtpHost) {
         return res.status(400).json({
-            error: 'Recipient and SMTP host are required'
+            error: 'Penerima dan host SMTP wajib diisi'
         });
     }
 
@@ -2418,7 +2418,7 @@ app.post('/api/send', async (req, res) => {
 
     if (!Number.isInteger(port) || port < 1 || port > 65535) {
         return res.status(400).json({
-            error: 'Invalid SMTP port'
+            error: 'Port SMTP tidak valid'
         });
     }
 
@@ -2452,7 +2452,7 @@ app.post('/api/send', async (req, res) => {
             messageId: info.messageId
         });
     } catch (err) {
-        sendError(res, err, 'Email sending');
+        sendError(res, err, 'Mengirim email');
     } finally {
         transporter.close();
     }
@@ -2465,7 +2465,7 @@ app.post('/api/send', async (req, res) => {
 app.post('/api/translate', async (req, res) => {
     const config = getSession(req);
     if (!config) {
-        return res.status(401).json({ error: 'Session expired. Please sign in again.' });
+        return res.status(401).json({ error: 'Sesi berakhir. Silakan login ulang.' });
     }
 
     const text = String(req.body?.text || '').trim().slice(0, 4500);
@@ -2489,7 +2489,7 @@ app.post('/api/translate', async (req, res) => {
             clearTimeout(timer);
         }
     } catch (err) {
-        sendError(res, err, 'Translation');
+        sendError(res, err, 'Penerjemahan');
     }
 });
 
@@ -2511,7 +2511,7 @@ app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
 
     res.status(500).json({
-        error: 'Internal server error',
+        error: 'Terjadi kesalahan di server',
         details: { message: err.message }
     });
 });
