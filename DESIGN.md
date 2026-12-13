@@ -39,7 +39,8 @@ menebak identitas produk dari nol setiap kali.
 - Teks: `#1D1D1F` di atas permukaan terang. Teks pendukung `#5B5B66`.
 - Error: `#B3261E`. Sukses: `#166534`.
 - Avatar pengirim memakai lingkaran berwarna per pengirim dari palet tetap
-  yang lulus kontras teks putih di atasnya.
+  yang lulus kontras teks putih di atasnya, atau logo domain pengirim
+  sesuai aturan logo pengirim di bawah.
 - Semua pasangan teks tema wajib memenuhi kontras WCAG AA 4,5:1 untuk teks
   normal, termasuk teks pendukung di atas wadah primary dan permukaan
   rendah. Tema baru atau perubahan warna harus diuji sebelum dirilis.
@@ -49,9 +50,14 @@ menebak identitas produk dari nol setiap kali.
 
 ## Tipografi
 
-- Satu keluarga font: Plus Jakarta Sans untuk semua teks antarmuka dan isi.
-  Alasannya: satu font memuat lebih cepat dan menjaga skala teks konsisten
-  di semua tema.
+- Satu keluarga font: Roboto untuk semua teks antarmuka dan isi, dipilih
+  pengguna meniru rasa aplikasi email Android pada screenshot referensinya.
+  Hanya bobot 400, 500, dan 700 yang dimuat dari Google Fonts. Penekanan
+  memakai 500, judul dan keadaan belum dibaca memakai 700.
+- Tumpukan cadangan: Roboto, Noto Sans, Noto Sans JP, Noto Sans SC,
+  system-ui, lalu sans-serif. Cadangan Noto menjaga subjek dan isi email
+  berbahasa Jepang atau China tetap tampil baik karena Roboto tidak memuat
+  aksara tersebut.
 - Monospace sistem (ui-monospace) hanya untuk host, port, dan nilai teknis
   sejenis, karena di situ lebar karakter tetap membantu memeriksa alamat
   server.
@@ -110,6 +116,33 @@ menebak identitas produk dari nol setiap kali.
   ikon, karena bentuknya berubah mengikuti font perangkat.
 - Tombol muat ulang memakai satu busur panah yang berputar saat
   sinkronisasi, berhenti berputar pada prefers-reduced-motion.
+
+## Logo pengirim
+
+- Avatar pengirim layanan atau perusahaan boleh menampilkan logo domain
+  pengirim di lingkaran avatar yang sama ukurannya, di daftar email, hasil
+  pencarian, dan halaman baca email. Tujuannya membantu mengenali pengirim
+  sekilas. Logo tidak pernah dianggap bukti pengirim asli.
+- Logo diambil dari layanan ikon favicon DuckDuckGo berdasarkan domain
+  utama pengirim saja, misalnya subdomain layanan memakai domain utamanya
+  termasuk pola amazon.co.jp dan amazon.co.uk. Alamat email lengkap tidak
+  dikirim. Permintaan ikon memakai referrerpolicy no-referrer, dimuat
+  malas, dan hasil berhasil atau gagal diingat selama sesi saja supaya
+  domain yang sama tidak diminta berulang. Daftar domain pengirim tidak
+  disimpan ke penyimpanan lokal.
+- Domain email umum dan ISP perorangan, misalnya Gmail, Yahoo, Outlook,
+  iCloud, Proton, dan sejenisnya, tetap memakai avatar inisial berwarna,
+  karena logo yang tersedia adalah logo penyedia kotak surat, bukan
+  identitas orangnya. Inisial juga menjadi fallback bila logo gagal
+  dimuat, terlalu kecil sehingga pecah, atau fitur dimatikan. Ukuran
+  avatar tidak berubah dalam keadaan apa pun, jadi daftar tidak melompat.
+- Logo duduk di lingkaran putih netral berborder tipis supaya terbaca di
+  tema terang dan gelap. Gambar logo bersifat dekoratif di samping nama
+  pengirim, jadi alt kosong dan disembunyikan dari teknologi bantu.
+- Pengaturan "Tampilkan logo pengirim" ada di drawer dekat pilihan tema,
+  bukan sebagai baris di daftar email, supaya daftar tetap bersih. Bawaan
+  aktif, pilihan pengguna tersimpan, dan mengubahnya langsung berlaku
+  tanpa memuat ulang halaman.
 
 ## Tema
 

@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Danke Mail">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --primary:#6001D2;
@@ -40,8 +40,8 @@
   --success:#166534;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand-title{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em}
+html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:Roboto,'Noto Sans','Noto Sans JP','Noto Sans SC',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand-title{font-family:Roboto,'Noto Sans','Noto Sans JP','Noto Sans SC',system-ui,sans-serif;letter-spacing:0}
 code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 button,input,textarea,select{font:inherit;color:inherit}
 button,select,label[for],input[type="checkbox"]{cursor:pointer}
@@ -73,7 +73,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 /* Tombol dan kontrol */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 14px;min-height:44px;border-radius:var(--r-control);font-size:13.5px;font-weight:600;
+  padding:9px 14px;min-height:44px;border-radius:var(--r-control);font-size:13.5px;font-weight:500;
   cursor:pointer;border:1px solid transparent;
   transition:transform .1s ease,background .15s ease,box-shadow .15s ease;
   color:var(--on-bg);background:var(--surface);white-space:nowrap
@@ -134,7 +134,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .grid-host{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 
 .chip{
-  padding:9px 14px;min-height:44px;border-radius:99px;font-size:13px;font-weight:600;
+  padding:9px 14px;min-height:44px;border-radius:99px;font-size:13px;font-weight:500;
   border:1px solid transparent;background:var(--surface-low);
   color:var(--on-bg);cursor:pointer;white-space:nowrap;transition:background .12s
 }
@@ -143,9 +143,9 @@ button:disabled,select:disabled{cursor:not-allowed}
 
 
 .brand-icon{width:38px;height:38px;border-radius:var(--r-control);object-fit:cover;flex-shrink:0}
-.brand-title{font-size:20px;font-weight:800;line-height:1.1}
-.sync-status{font-size:12.5px;font-weight:600;color:var(--on-surface-variant);white-space:nowrap}
-.login-hero-title{font-size:20px;font-weight:800}
+.brand-title{font-size:20px;font-weight:700;line-height:1.1}
+.sync-status{font-size:12.5px;font-weight:500;color:var(--on-surface-variant);white-space:nowrap}
+.login-hero-title{font-size:20px;font-weight:700}
 .login-hero-subtitle{font-size:13.5px;color:var(--on-surface-variant);margin-top:4px;line-height:1.45}
 .modal-title{font-size:17px}
 .empty-detail-title{color:var(--on-bg)}
@@ -231,7 +231,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .candidate-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .candidate-chip{
   border:1px solid var(--outline-variant);background:var(--surface);
-  color:var(--on-bg);padding:10px 12px;min-height:44px;border-radius:var(--r-input);font-size:12.5px;font-weight:600;cursor:pointer
+  color:var(--on-bg);padding:10px 12px;min-height:44px;border-radius:var(--r-input);font-size:12.5px;font-weight:500;cursor:pointer
 }
 .candidate-chip.active,.candidate-chip:hover{border-color:var(--primary);color:var(--on-primary-container);background:var(--primary-container)}
 .login-error-box{
@@ -284,6 +284,28 @@ button:disabled,select:disabled{cursor:not-allowed}
   margin-top:auto;padding-top:10px;border-top:1px solid var(--outline-variant);
   display:flex;flex-direction:column;gap:4px;flex-shrink:0
 }
+/* Pengaturan logo pengirim tinggal di drawer dekat tema, bukan di daftar,
+   supaya daftar email tetap bersih dan rapat. */
+.setting-row{
+  display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;
+  border-radius:var(--r-card);cursor:pointer
+}
+.setting-row:hover{background:var(--surface)}
+.setting-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.setting-label{font-size:13.5px;font-weight:500;line-height:1.3}
+.setting-desc{font-size:12.5px;line-height:1.35;color:var(--on-surface-variant)}
+.switch-input{
+  appearance:none;-webkit-appearance:none;flex-shrink:0;width:48px;height:28px;margin:0;
+  border-radius:99px;border:1px solid var(--outline);background:var(--surface-container);
+  position:relative;cursor:pointer;transition:background .15s ease,border-color .15s ease
+}
+.switch-input::after{
+  content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--outline-variant);
+  transition:transform .15s ease
+}
+.switch-input:checked{background:var(--primary);border-color:var(--primary)}
+.switch-input:checked::after{transform:translateX(20px);background:#fff;border-color:transparent}
 
 /* Pane daftar email */
 .list-pane{
@@ -295,7 +317,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;flex-direction:column;gap:8px;background:var(--surface);flex-shrink:0
 }
 .list-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.list-title{font-size:20px;font-weight:800;line-height:1.15}
+.list-title{font-size:20px;font-weight:700;line-height:1.15}
 .search-wrap{position:relative;display:flex;flex-direction:column;gap:6px}
 .search-box{
   display:flex;align-items:center;gap:8px;padding:2px 6px 2px 14px;border-radius:99px;
@@ -308,7 +330,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .search-controls{display:flex;gap:6px;align-items:center}
 .search-controls .select{padding:8px;font-size:12.5px;flex:1;min-width:0}
 .body-toggle{
-  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;min-height:44px;
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;min-height:44px;
   padding:8px 10px;border-radius:var(--r-input);border:1px solid var(--outline);
   background:var(--surface-low);color:var(--on-bg);cursor:pointer;white-space:nowrap;user-select:none
 }
@@ -327,7 +349,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .search-banner{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
   padding:4px 6px 4px 10px;border-radius:var(--r-control);background:var(--surface-low);
-  color:var(--on-bg);font-size:12.5px;font-weight:600
+  color:var(--on-bg);font-size:12.5px;font-weight:500
 }
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
 .bulk-bar{
@@ -352,6 +374,16 @@ button:disabled,select:disabled{cursor:not-allowed}
   width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:13px;color:#fff;flex-shrink:0;overflow:hidden;position:relative
 }
+.msg-avatar-initials{line-height:1}
+/* Logo duduk di lingkaran putih netral supaya terbaca di tema terang
+   dan gelap. Ukuran avatar tidak berubah, jadi daftar tidak melompat
+   saat logo selesai dimuat atau gagal dan kembali ke inisial. */
+.msg-avatar.has-logo{background:#fff!important;border:1px solid var(--outline-variant)}
+.msg-avatar-logo{
+  position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;
+  background:#fff;opacity:0;transition:opacity .15s ease;pointer-events:none
+}
+.msg-avatar.has-logo .msg-avatar-logo{opacity:1}
 .msg-body{flex:1;min-width:0}
 .msg-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .msg-sender{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
@@ -385,7 +417,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .toolbar-btn{
   flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:transparent;border:none;border-radius:var(--r-control);color:var(--on-bg);
-  font-size:10.5px;font-weight:600;cursor:pointer;padding:4px 1px;white-space:nowrap
+  font-size:10.5px;font-weight:500;cursor:pointer;padding:4px 1px;white-space:nowrap
 }
 .toolbar-btn:hover{background:var(--surface-low)}
 .toolbar-btn.is-primary{background:var(--primary-container);color:var(--primary)}
@@ -395,7 +427,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 22px 36px;width:100%;max-width:880px;margin:0 auto;
   display:flex;flex-direction:column;gap:16px
 }
-.detail-subject{font-size:20px;font-weight:800;line-height:1.3;word-break:break-word}
+.detail-subject{font-size:20px;font-weight:700;line-height:1.3;word-break:break-word}
 .thread-msg-card{
   max-width:100%;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-width:0;width:100%
 }
@@ -461,7 +493,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 /* Toast */
 .toast{
   position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;left:16px;margin:0 auto;width:fit-content;padding:12px 18px;
-  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:600;border-radius:var(--r-control);
+  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:500;border-radius:var(--r-control);
   display:flex;align-items:center;gap:10px;z-index:220;
   box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:90vw
 }
@@ -478,8 +510,9 @@ button:disabled,select:disabled{cursor:not-allowed}
   .sidebar{padding:16px 10px;align-items:center}
   .brand-header{justify-content:center;padding:4px 0}
   .brand-header .brand-title,.brand-header .brand-subtitle,.nav-section-label,.nav-item-text,
-  #composeBtn .btn-label,#addAccountBtn span,#themeBtn span,#logoutBtn span{display:none}
+  #composeBtn .btn-label,#addAccountBtn span,#themeBtn span,#logoutBtn span,.setting-text{display:none}
   .nav-item{justify-content:center;padding:10px}
+  .setting-row{justify-content:center;padding:8px 4px}
   #composeBtn{width:44px;padding:10px}
   .account-dot{width:14px;height:14px}
 }
@@ -523,7 +556,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   }
   .bottom-nav-btn{
     flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    background:transparent;border:none;color:var(--on-surface-variant);font-size:11px;font-weight:600;cursor:pointer
+    background:transparent;border:none;color:var(--on-surface-variant);font-size:11px;font-weight:500;cursor:pointer
   }
   .bottom-nav-btn.active{color:var(--primary)}
   .bottom-nav-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -766,6 +799,13 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
     </div>
 
     <div class="sidebar-footer">
+      <label class="setting-row" for="senderLogoToggle">
+        <span class="setting-text">
+          <span class="setting-label">Tampilkan logo pengirim</span>
+          <span class="setting-desc" id="senderLogoDesc">Logo diambil dari domain pengirim. Inisial dipakai bila logo tidak ada.</span>
+        </span>
+        <input type="checkbox" id="senderLogoToggle" class="switch-input" role="switch" aria-describedby="senderLogoDesc" checked>
+      </label>
       <button type="button" class="nav-item" id="themeBtn" aria-label="Tema dan tampilan">
         <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
         <span>Tema dan tampilan</span>
@@ -1085,7 +1125,8 @@ const state={
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),
   page:1,pageSize:30,totalMessages:0,totalPages:0,syncFailed:false,
-  themeId:'UNGU',selectedAvatarColor:AVATAR_COLORS[0]
+  themeId:'UNGU',selectedAvatarColor:AVATAR_COLORS[0],
+  senderLogosEnabled:localStorage.getItem('danke_sender_logos')!=='0'
 };
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1173,6 +1214,122 @@ function colorForString(str){
   return AVATAR_COLORS[h%AVATAR_COLORS.length];
 }
 
+/* Logo pengirim dari domain layanan.
+   Hanya domain yang dikirim ke layanan ikon, bukan alamat email lengkap.
+   Domain email umum dan ISP dilewati karena logonya adalah logo penyedia
+   kotak surat, bukan identitas orangnya. Daftar ini sengaja berupa data
+   sederhana supaya mudah ditambah saat ada penyedia baru yang umum. */
+const PERSONAL_MAIL_BRANDS=new Set([
+  'gmail','googlemail','yahoo','ymail','rocketmail','outlook','hotmail',
+  'live','msn','icloud','aol','gmx','tutanota','tuta','fastmail',
+  'hushmail','rediffmail','naver','daum','hanmail','qq','163','126',
+  'yeah','foxmail','sina','sohu','tom','21cn'
+]);
+const PERSONAL_MAIL_DOMAINS=new Set([
+  'me.com','mac.com','mail.com','email.com','usa.com','europe.com','asia.com',
+  'proton.me','protonmail.com','protonmail.ch','pm.me',
+  'yandex.com','yandex.ru','yandex.kz','yandex.by','yandex.uz','ya.ru',
+  'zoho.com','zohomail.com','zohomail.eu','posteo.de','posteo.net',
+  'mailbox.org','startmail.com','runbox.com','mailfence.com',
+  'tuta.com','tuta.io','tutanota.com','tutanota.de','fastmail.com','fastmail.fm',
+  'biglobe.ne.jp','ocn.ne.jp','dti.ne.jp','so-net.ne.jp','plala.or.jp',
+  'nifty.com','docomo.ne.jp','softbank.ne.jp','ezweb.ne.jp','ymobile.ne.jp',
+  'comcast.net','verizon.net','att.net','sbcglobal.net','bellsouth.net',
+  'charter.net','cox.net','earthlink.net','btinternet.com','virginmedia.com',
+  'orange.fr','wanadoo.fr','free.fr','sfr.fr','laposte.net','t-online.de',
+  'web.de','freenet.de','arcor.de','bigpond.com','optusnet.com.au',
+  'iinet.net.au','tpg.com.au','rogers.com','bell.net','sympatico.ca',
+  'shaw.ca','telus.net','terra.com.br','uol.com.br','bol.com.br',
+  'telkom.net.id','centrin.net.id','cbn.net.id','biz.net.id'
+]);
+/* Akhiran dua tingkat yang umum, supaya subdomain layanan seperti
+   mail.amazon.co.jp mengambil logo amazon.co.jp, bukan co.jp. */
+const MULTI_PART_SUFFIXES=new Set([
+  'co.jp','or.jp','ne.jp','ac.jp','go.jp','co.uk','org.uk','ac.uk','gov.uk',
+  'com.au','net.au','org.au','co.nz','org.nz','com.br','com.cn','com.tw',
+  'com.hk','com.sg','com.my','co.id','or.id','ac.id','go.id','co.kr',
+  'co.in','com.mx','com.ar','com.co','com.pe','com.ve','co.za','com.ng',
+  'com.pk','com.bd','com.np','com.lk','com.kh','com.vn','com.ph','co.th',
+  'com.tr','com.ua','co.il','com.eg','com.sa','com.ae','com.qa','com.kw'
+]);
+function registrableDomain(domain){
+  const labels=String(domain||'').toLowerCase().replace(/\.$/,'').split('.');
+  if(labels.length<2)return '';
+  const validLabel=/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+  if(labels.some(l=>!l||l.length>63||!validLabel.test(l)))return '';
+  const tld=labels[labels.length-1];
+  if(!/^[a-z]{2,}$/.test(tld)&&!/^xn--[a-z0-9-]+$/.test(tld))return '';
+  if(labels.every(l=>/^\d+$/.test(l)))return '';
+  const suffix2=labels.slice(-2).join('.');
+  if(MULTI_PART_SUFFIXES.has(suffix2)){
+    return labels.length>=3?labels.slice(-3).join('.'):'';
+  }
+  return suffix2;
+}
+function senderLogoDomain(email){
+  const raw=String(email||'').trim().toLowerCase();
+  const at=raw.lastIndexOf('@');
+  if(at<=0||at===raw.length-1)return '';
+  const domain=registrableDomain(raw.slice(at+1));
+  if(!domain)return '';
+  if(PERSONAL_MAIL_DOMAINS.has(domain))return '';
+  if(PERSONAL_MAIL_BRANDS.has(domain.split('.')[0]))return '';
+  /* Domain .ne.jp di Jepang umumnya akun ISP perorangan. */
+  if(domain.endsWith('.ne.jp'))return '';
+  return domain;
+}
+/* Hasil ikon diingat selama sesi saja, termasuk yang gagal, supaya
+   domain yang sama tidak diminta berulang. Tidak disimpan ke penyimpanan
+   lokal karena daftar domain pengirim adalah data kotak surat pengguna. */
+const senderLogoCache=new Map();
+function senderAvatarHtml(sender){
+  const domain=senderLogoDomain(sender.email);
+  const avBg=colorForString(sender.email||sender.name);
+  return `<div class="msg-avatar" style="background:${avBg}" aria-hidden="true"${domain?` data-logo-domain="${esc(domain)}"`:''}><span class="msg-avatar-initials">${esc(sender.initials)}</span></div>`;
+}
+function hydrateSenderLogos(root=document){
+  if(!state.senderLogosEnabled){
+    root.querySelectorAll('.msg-avatar-logo').forEach(img=>{
+      img.closest('.msg-avatar')?.classList.remove('has-logo');
+      img.remove();
+    });
+    return;
+  }
+  root.querySelectorAll('[data-logo-domain]').forEach(avatar=>{
+    const domain=avatar.dataset.logoDomain;
+    if(!domain||senderLogoCache.get(domain)==='gagal')return;
+    if(avatar.querySelector('.msg-avatar-logo'))return;
+    const img=document.createElement('img');
+    img.className='msg-avatar-logo';
+    img.alt='';
+    img.setAttribute('aria-hidden','true');
+    img.loading='lazy';
+    img.decoding='async';
+    img.referrerPolicy='no-referrer';
+    img.width=38;
+    img.height=38;
+    img.addEventListener('load',()=>{
+      if(!state.senderLogosEnabled||!img.isConnected)return;
+      /* Favicon di bawah 24px terlihat pecah di avatar 38px,
+         inisial berwarna lebih bersih daripada logo buram. */
+      if(img.naturalWidth<24||img.naturalHeight<24){
+        senderLogoCache.set(domain,'gagal');
+        img.remove();
+        return;
+      }
+      senderLogoCache.set(domain,'ok');
+      avatar.classList.add('has-logo');
+    },{once:true});
+    img.addEventListener('error',()=>{
+      senderLogoCache.set(domain,'gagal');
+      avatar.classList.remove('has-logo');
+      img.remove();
+    },{once:true});
+    img.src='https://icons.duckduckgo.com/ip3/'+encodeURIComponent(domain)+'.ico';
+    avatar.appendChild(img);
+  });
+}
+
 /* Mesin tema */
 function applyThemeById(themeId){
   if(themeId==='AMAZON')themeId='ORANGE_NAVY';
@@ -1229,6 +1386,14 @@ const unguDefaultV2=localStorage.getItem('danke_theme_ungu_default_v2');
 applyThemeById(!unguDefaultV2?'UNGU':(storedTheme||'UNGU'));
 $('themeBtn').onclick=openThemeModal;
 $('loginThemeBtn').onclick=openThemeModal;
+const senderLogoToggle=$('senderLogoToggle');
+senderLogoToggle.checked=state.senderLogosEnabled;
+senderLogoToggle.addEventListener('change',()=>{
+  state.senderLogosEnabled=senderLogoToggle.checked;
+  localStorage.setItem('danke_sender_logos',state.senderLogosEnabled?'1':'0');
+  hydrateSenderLogos(document);
+  toast(state.senderLogosEnabled?'Logo pengirim ditampilkan.':'Logo pengirim disembunyikan, inisial dipakai.');
+});
 
 /* Penyimpanan dan API */
 function saveAccounts(){
@@ -1819,14 +1984,13 @@ function renderMessages(){
     const unread=!state.messageCache.has(cacheKey)&&!flags.includes('\\Seen')&&!m.seen;
     const flagged=Boolean(m.flagged)||flags.includes('\\Flagged');
     const isActive=state.activeMessageKey===key;
-    const avBg=colorForString(sender.email||sender.name);
     const metaParts=[
       state.searchMode?`<span class="folder-tag">${esc(folder)}</span>`:'',
       m.hasAttachments?`<span class="attachment-mark">${icon('paperclip','icon icon-sm')}Ada lampiran</span>`:''
     ].filter(Boolean).join('');
     return `<div class="msg-card ${unread?'unread':''} ${isActive?'selected':''}" data-msg-key="${esc(key)}" data-msg-uid="${esc(uid)}" data-msg-folder="${esc(folder)}">
       ${state.selectMode?`<label class="msg-check-wrap"><input type="checkbox" class="msg-check" data-select-key="${esc(key)}" ${state.selected.has(key)?'checked':''} aria-label="Pilih email dari ${esc(sender.name)}"></label>`:''}
-      <div class="msg-avatar" style="background:${avBg}" aria-hidden="true">${esc(sender.initials)}</div>
+      ${senderAvatarHtml(sender)}
       <div class="msg-body">
         <button type="button" class="msg-open" aria-label="Buka email dari ${esc(sender.name)}: ${esc(subject)}">
           <span class="msg-top">
@@ -1860,6 +2024,7 @@ function renderMessages(){
     const uid=Number(btn.dataset.starUid),folder=btn.dataset.starFolder,wasStarred=btn.dataset.starred==='1';
     await toggleStarMessage(uid,folder,wasStarred);
   }));
+  hydrateSenderLogos(list);
 }
 
 async function toggleStarMessage(uid,folder,wasStarred){
@@ -2034,7 +2199,6 @@ function renderMessage(){
   const m=state.currentMessage;
   if(!m){renderEmptyDetail();return}
   const sender=parseSender(m.from);
-  const avBg=colorForString(sender.email||sender.name);
   const html=m.html||'';
   const hasExtImages=/<img[^>]+src=["']https?:\/\//i.test(html);
   const displayHtml=(html&&hasExtImages&&!state.allowExternalImages)
@@ -2059,7 +2223,7 @@ function renderMessage(){
       <div class="thread-msg-card">
         <div class="msg-detail-head">
           <div class="msg-detail-sender-wrap">
-            <div class="msg-avatar" style="background:${avBg}" aria-hidden="true">${esc(sender.initials)}</div>
+            ${senderAvatarHtml(sender)}
             <div class="msg-detail-sender-info">
               <div class="msg-detail-sender-name">${esc(sender.name)} ${sender.email?`<span class="msg-detail-sender-email">&lt;${esc(sender.email)}&gt;</span>`:''}</div>
               <div class="msg-detail-recipients">Kepada: ${esc(m.to||'-')}${m.cc?` • Cc: ${esc(m.cc)}`:''}</div>
@@ -2082,6 +2246,7 @@ function renderMessage(){
       </div>
     </div>`;
 
+  hydrateSenderLogos($('messageView'));
   $('backMessage')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
   $('detailStarBtn').onclick=()=>toggleStarMessage(m.uid,m.folder,Boolean(m.flagged));
   $('archiveMessage').onclick=()=>actionMessages('archive',[{uid:m.uid,folder:m.folder}]).then(()=>{state.currentMessage=null;state.activeMessageKey='';renderEmptyDetail()});
@@ -2115,7 +2280,7 @@ function renderMessage(){
       try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
       try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
     });
-    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 "Plus Jakarta Sans",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#6001D2;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
+    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 Roboto,"Noto Sans","Noto Sans JP","Noto Sans SC",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#6001D2;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
     body.appendChild(iframe);
   }else{
     const pre=document.createElement('pre');
