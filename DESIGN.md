@@ -12,31 +12,33 @@ menebak identitas produk dari nol setiap kali.
 - Karakter: bersih, padat, dan cepat dipindai, seperti aplikasi email yang
   dipakai setiap hari. Kejelasan daftar pesan dan isi email selalu menang
   atas dekorasi.
-- Motif identitas: ungu pekat sebagai aksen tunggal, permukaan putih bersih,
-  putih bersih dengan aksen ungu lembut untuk pencarian, keadaan aktif, dan baris belum dibaca.
-- Tema bawaan resmi adalah Terang Klasik. Terang Klasik, Gelap Klasik, dan
-  Ikuti Sistem adalah varian identitas. Tema lain adalah variasi palet
-  pilihan pengguna dengan layout yang sama persis, bukan layout berbeda.
+- Motif identitas: biru dongker sebagai aksen tunggal di atas permukaan
+  putih bersih, dengan garis pemisah tipis untuk pencarian, keadaan aktif,
+  dan baris belum dibaca.
+- Tema bawaan resmi adalah Terang Klasik. Terang Klasik, Ungu Danke, Gelap
+  Klasik, dan Ikuti Sistem adalah varian identitas. Tema lain, termasuk
+  Ungu Danke sebagai variasi, adalah palet pilihan pengguna dengan layout
+  yang sama persis, bukan layout berbeda.
 
 ## Dials
 
-- ENERGY: 2 dari 3. Ungu berani pada aksi utama dan keadaan aktif, tenang
+- ENERGY: 2 dari 3. Biru dongker tegas pada aksi utama dan keadaan aktif, tenang
   pada permukaan baca.
 - RHYTHM: 2 dari 3. Daftar email padat dan teratur, ruang lega hanya di
   sekitar isi email dan formulir login.
 - MOTION: 1 dari 3. Gerak hanya untuk umpan balik keadaan (sinkronisasi,
   drawer, modal) dan selalu menghormati prefers-reduced-motion.
 
-## Palet inti (Ungu Danke)
+## Palet inti (Terang Klasik)
 
-- Primary: `#6001D2`, teks di atasnya putih. Dipakai untuk aksi utama,
+- Primary: `#1E40AF`, teks di atasnya putih. Dipakai untuk aksi utama,
   chip filter aktif, titik belum dibaca, bintang aktif, dan penanda fokus.
 - Latar putih bersih: permukaan rendah `#FFFFFF` (pencarian pill, baris
   belum dibaca, sidebar) dengan garis pemisah tipis, wadah primary
-  `#EFE7FF` hanya untuk penanda aktif dan terpilih. Tidak ada semburat
-  lavender pada latar.
-- Permukaan: latar dan kartu `#FFFFFF`. Garis pemisah `#E4E4EA`.
-- Teks: `#1D1D1F` di atas permukaan terang. Teks pendukung `#5B5B66`.
+  `#E3EAFB` hanya untuk penanda aktif dan terpilih. Tidak ada semburat
+  warna pada latar.
+- Permukaan: latar dan kartu `#FFFFFF`. Garis pemisah `#E3E0D8`.
+- Teks: `#1C1E26` di atas permukaan terang. Teks pendukung `#51596B`.
 - Error: `#B3261E`. Sukses: `#166534`.
 - Avatar pengirim selalu memakai inisial pada lingkaran berwarna per
   pengirim dari palet tetap yang lulus kontras teks putih di atasnya.
@@ -71,21 +73,21 @@ menebak identitas produk dari nol setiap kali.
   18px. Bentuk pill hanya untuk pencarian, chip filter, tombol aksi utama,
   navigasi aktif.
 - Tanpa border tebal dan bayangan keras. Hierarki dibangun dengan spasi,
-  garis pemisah tipis, dan satu aksen ungu.
+  garis pemisah tipis, dan satu aksen primary.
 - Daftar email tanpa kartu: baris rapat dipisah garis tipis, avatar
   lingkaran 38px, subjek satu baris dengan elipsis, bintang dan titik
   belum dibaca di baris subjek. Header daftar mobile ringkas: pencarian dan tombol Folder sejajar,
   chip filter satu baris yang bisa digeser, supaya email yang terlihat
   di layar mobile 390x844 lebih banyak.
 - Toolbar baca email berupa baris ikon ringkas dengan label kecil:
-  Kembali, Balas, Semua, Teruskan, Arsip, Belum, Hapus. Semuanya terlihat
+  Kembali, Balas, Balas semua, Teruskan, Arsip, Belum, Hapus. Semuanya terlihat
   sekaligus di mobile, tanpa geser horizontal. Balas menonjol dengan aksen
   primary, Hapus berwarna error.
-- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Sampah, Akun).
-  Tombol Akun membuka modal opsi akun berisi daftar akun untuk ganti akun dan tombol Tambah akun, drawer folder dan pengaturan dibuka dari tombol menu di atas.
-  yang memakai fungsi folder yang sama dengan drawer dan disembunyikan
-  saat membaca email. Tidak ada tombol Tulis melayang yang menghalangi
-  daftar; menulis email dari drawer.
+- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Sampah, Akun) yang
+  disembunyikan saat membaca email. Tombol Akun membuka modal opsi akun
+  berisi daftar akun untuk ganti akun dan tombol Tambah akun. Drawer folder
+  dan pengaturan dibuka dari tombol menu di atas. Tidak ada tombol Tulis
+  melayang yang menghalangi daftar; menulis email dari drawer.
 - Daftar email memakai tombol Muat lebih banyak email di akhir daftar,
   bukan pagination halaman dan bukan footer tetap yang menghalangi daftar. Sekali tekan menambah 30 email berikutnya ke daftar yang sama
   tanpa melompatkan scroll, dengan keterangan jumlah yang sudah tampil.

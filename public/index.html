@@ -81,7 +81,6 @@ button:disabled,select:disabled{cursor:not-allowed}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-primary{background:var(--primary);color:var(--on-primary);border-radius:99px;padding-inline:18px}
 .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
-.btn-secondary{background:var(--secondary-container);color:var(--on-secondary-container)}
 .btn-ghost{background:transparent;color:var(--on-bg)}
 .btn-ghost:hover{background:var(--surface-low)}
 .btn-danger{background:var(--error);color:#fff}
@@ -165,7 +164,11 @@ button:disabled,select:disabled{cursor:not-allowed}
 .page-subtitle{font-size:12.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .search-advanced{display:flex;flex-direction:column;gap:6px}
 .advanced-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:12.5px;min-height:44px;padding:6px 2px}
-.compose-smtp-box{padding:12px;border-radius:var(--r-control);background:var(--surface-low);border:1px solid var(--outline-variant)}
+.compose-smtp-box{border:1px solid var(--outline-variant);border-radius:var(--r-control);background:var(--surface)}
+.compose-smtp-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 12px;background:none;border:none;color:var(--on-surface-variant);font-weight:500;font-size:13.5px;cursor:pointer;text-align:left}
+.compose-smtp-toggle .toggle-chevron{transition:transform .15s ease}
+.compose-smtp-toggle[aria-expanded="true"] .toggle-chevron{transform:rotate(180deg)}
+.compose-smtp-body{display:flex;flex-direction:column;gap:12px;padding:0 12px 12px}
 .cc-toggle{display:inline-flex;align-items:center;gap:3px;background:none;border:none;color:var(--primary);font-size:12.5px;font-weight:700;min-height:44px;padding:8px;cursor:pointer}
 .modal-card-provider{max-width:480px;max-height:82vh}
 .modal-card-compose{max-width:720px}
@@ -179,8 +182,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .theme-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .theme-card-name{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
 .theme-card-subtitle{font-size:12.5px;opacity:.85;text-align:left}
-.history-query{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.detail-meta-text{font-size:12.5px;color:var(--on-surface-variant)}
+.detail-meta-text{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap}
 .detail-folder-text{font-size:12.5px;color:var(--on-surface-variant);margin-top:4px}
 .state-text{font-size:12.5px}
 .attachment-mark{display:inline-flex;align-items:center;gap:4px;color:var(--on-surface-variant);font-size:12.5px}
@@ -214,7 +216,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;flex-direction:column;gap:8px;align-items:stretch;
   color:var(--on-surface-variant);font-size:12.5px;line-height:1.45
 }
-.provider-note-box .note-action{width:100%;color:var(--primary);border-color:var(--outline-variant);font-weight:700}
+.provider-note-box .note-action{align-self:flex-start;width:auto;min-height:44px;padding:8px 4px;border:none;background:none;color:var(--primary);font-weight:500}
 
 .provider-note-box.detecting{color:var(--primary)}
 .provider-note-box.detected{color:var(--on-surface-variant)}
@@ -222,7 +224,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .manual-accordion{border-top:1px solid var(--outline-variant);border-bottom:1px solid var(--outline-variant);padding:4px 0}
 .manual-accordion-toggle{
   display:flex;align-items:center;justify-content:space-between;width:100%;
-  background:none;border:none;color:var(--on-bg);font-weight:700;font-size:13.5px;min-height:44px;cursor:pointer;padding:0
+  background:none;border:none;color:var(--on-surface-variant);font-weight:500;font-size:13.5px;min-height:44px;cursor:pointer;padding:0
 }
 .manual-accordion-body{
   display:flex;flex-direction:column;gap:12px;margin-top:10px;
@@ -275,10 +277,6 @@ button:disabled,select:disabled{cursor:not-allowed}
 .nav-item:hover{background:var(--surface)}
 .nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:700}
 .nav-item-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-.nav-badge{
-  margin-left:auto;font-size:12px;font-weight:700;padding:1px 7px;
-  border-radius:99px;background:var(--primary);color:var(--on-primary);flex-shrink:0
-}
 .account-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
 .sidebar-footer{
   margin-top:auto;padding-top:10px;border-top:1px solid var(--outline-variant);
@@ -328,7 +326,9 @@ button:disabled,select:disabled{cursor:not-allowed}
   padding:4px 6px 4px 10px;border-radius:var(--r-control);background:var(--surface-low);
   color:var(--on-bg);font-size:12.5px;font-weight:500
 }
-.filter-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
+.filter-row{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-row .chip{flex:0 0 auto}
 .bulk-bar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   padding:6px 8px;border-radius:var(--r-control);background:var(--surface-low);
@@ -383,10 +383,10 @@ button:disabled,select:disabled{cursor:not-allowed}
 .toolbar-btn{
   flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:transparent;border:none;border-radius:var(--r-control);color:var(--on-bg);
-  font-size:10.5px;font-weight:500;cursor:pointer;padding:4px 1px;white-space:nowrap
+  font-size:9.5px;font-weight:500;cursor:pointer;padding:4px 0;white-space:nowrap
 }
 .toolbar-btn:hover{background:var(--surface-low)}
-.toolbar-btn.is-primary{background:var(--primary-container);color:var(--primary)}
+.toolbar-btn.is-primary{color:var(--primary);font-weight:700}
 .toolbar-btn.is-danger{color:var(--error)}
 @media(min-width:861px){.toolbar-btn{flex:0 0 68px}}
 .detail-scroll{
@@ -474,7 +474,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 }
 .theme-card.active{border:2px solid var(--primary);background:var(--primary-container);color:var(--on-primary-container)}
 .swatch-row{display:flex;gap:5px;flex-shrink:0}
-.swatch{width:18px;height:18px;border-radius:50%;border:1px solid var(--outline-variant)}
+.swatch{width:18px;height:18px;border-radius:50%;border:1px solid var(--outline)}
 
 /* Toast */
 .toast{
@@ -528,7 +528,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   .advanced-toggle>span:first-child{display:none}
   .advanced-toggle::before{content:"Folder"}
   .search-advanced,.search-banner{grid-column:1/-1}
-  .filter-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+  .filter-row{padding-bottom:0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
   .filter-row::-webkit-scrollbar{display:none}
   .filter-row .chip{flex:0 0 auto;padding:8px 12px;font-size:12.5px}
   .msg-card{padding:8px 12px;gap:10px}
@@ -541,7 +541,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   .msg-detail-head{flex-direction:row;flex-wrap:nowrap;gap:8px}
   .msg-detail-sender-wrap{flex:1;min-width:0}
   .msg-detail-meta{flex-direction:column;align-items:flex-end;gap:0;margin-left:0}
-  .msg-detail-meta .detail-meta-text{text-align:right;max-width:104px}
+  .msg-detail-meta .detail-meta-text{text-align:right}
   .theme-grid{grid-template-columns:1fr}
   .list-pane{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
   .message-list{padding-bottom:12px}
@@ -661,24 +661,24 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
         </div>
         <div>
-          <h1 class="login-hero-title">Login ke Danke Mail</h1>
-          <div class="login-hero-subtitle">Koneksi langsung IMAP dan SMTP, host terdeteksi otomatis dari domain email</div>
+          <h1 class="login-hero-title">Masuk ke Danke Mail</h1>
+          <div class="login-hero-subtitle">Koneksi langsung IMAP dan SMTP, server terdeteksi otomatis dari domain email</div>
         </div>
       </div>
 
       <div class="field-group">
-        <span class="field-label text-primary" id="providerPickerLabel">Pilihan provider email</span>
+        <span class="field-label" id="providerPickerLabel">Pilihan penyedia email</span>
         <button type="button" id="providerPickerBtn" class="provider-picker-btn" aria-labelledby="providerPickerLabel providerPickerName" aria-haspopup="dialog">
           <div class="row grow">
             <svg class="icon icon-primary" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>
             <div class="grow">
-              <div id="providerPickerName" class="provider-name">Pilih provider email</div>
+              <div id="providerPickerName" class="provider-name">Pilih penyedia email</div>
               <div id="providerPickerDomains" class="provider-domains">Deteksi otomatis dari domain email</div>
             </div>
           </div>
           <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
         </button>
-        <select id="provider" class="hidden" aria-label="Provider email" tabindex="-1"></select>
+        <select id="provider" class="hidden" aria-label="Penyedia email" tabindex="-1"></select>
       </div>
 
       <div class="field-group">
@@ -698,10 +698,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       </div>
 
       <div id="providerNote" class="provider-note-box" aria-live="polite">
-        <span id="providerNoteText">Host IMAP dan SMTP dideteksi otomatis dari domain email.</span>
+        <span id="providerNoteText">Server IMAP dan SMTP dideteksi otomatis dari domain email.</span>
         <button type="button" class="btn btn-outline note-action" id="autoDetectBtn">
           <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-          <span>Deteksi otomatis host IMAP dan SMTP</span>
+          <span>Deteksi otomatis server IMAP dan SMTP</span>
         </button>
       </div>
 
@@ -717,7 +717,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         <div id="manualServerBody" class="manual-accordion-body">
           <div class="field-label text-primary">Server Masuk (IMAP)</div>
           <div class="grid-host">
-            <div class="field-group"><label class="field-label" for="imapHost">Host IMAP</label><input id="imapHost" class="input mono" placeholder="imap.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="imapHost">Server IMAP</label><input id="imapHost" class="input mono" placeholder="imap.domain.com" autocomplete="off"></div>
             <div class="field-group"><label class="field-label" for="imapPort">Port</label><input id="imapPort" class="input mono" type="number" value="993" placeholder="993" inputmode="numeric"></div>
           </div>
           <div class="grid-2" id="imapSecChips">
@@ -729,7 +729,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
           <div class="field-label text-primary">Server Keluar (SMTP)</div>
           <div class="grid-host">
-            <div class="field-group"><label class="field-label" for="smtpHost">Host SMTP (opsional)</label><input id="smtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="smtpHost">Server SMTP (opsional)</label><input id="smtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
             <div class="field-group"><label class="field-label" for="smtpPort">Port</label><input id="smtpPort" class="input mono" type="number" value="465" placeholder="465" inputmode="numeric"></div>
           </div>
           <div class="grid-2" id="smtpSecChips">
@@ -747,7 +747,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       <div id="loginErrorBox" class="login-error-box hidden" role="alert"></div>
 
       <button class="btn btn-primary full-width connect-btn" id="connectBtn" type="submit">
-        Login
+        Masuk
       </button>
     </form>
   </div>
@@ -889,13 +889,13 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 <div class="modal-backdrop hidden" id="providerModal" role="dialog" aria-modal="true" aria-labelledby="providerModalTitle">
   <div class="modal-card modal-card-provider">
     <div class="modal-header">
-      <h2 id="providerModalTitle" class="modal-title">Pilih provider email</h2>
-      <button type="button" class="icon-btn" data-close="providerModal" title="Tutup" aria-label="Tutup pilihan provider"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      <h2 id="providerModalTitle" class="modal-title">Pilih penyedia email</h2>
+      <button type="button" class="icon-btn" data-close="providerModal" title="Tutup" aria-label="Tutup pilihan penyedia"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-search">
       <div class="search-box">
         <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-        <label class="sr-only" for="providerSearchInput">Cari provider atau domain</label><input id="providerSearchInput" type="search" placeholder="Cari provider atau domain (mis. gmail, dti, ocn)...">
+        <label class="sr-only" for="providerSearchInput">Cari penyedia atau domain</label><input id="providerSearchInput" type="search" placeholder="Cari penyedia atau domain (mis. gmail, dti, ocn)...">
       </div>
     </div>
     <div id="providerModalList" class="provider-modal-list"></div>
@@ -931,16 +931,21 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           <textarea id="composeText" class="textarea" rows="8" placeholder="Tulis pesan kamu di sini" required></textarea>
         </div>
         <div class="compose-smtp-box">
-          <div class="field-label">Pengaturan SMTP pengiriman</div>
+          <button type="button" class="compose-smtp-toggle" id="composeSmtpToggleBtn" aria-expanded="false" aria-controls="composeSmtpBody">
+            <span>Pengaturan pengiriman (SMTP)</span>
+            <span class="toggle-chevron" aria-hidden="true"><svg class="icon icon-sm" focusable="false"><use href="#i-chevron-down"/></svg></span>
+          </button>
+          <div class="compose-smtp-body hidden" id="composeSmtpBody">
           <div class="grid-host">
-            <div class="field-group"><label class="field-label" for="composeSmtpHost">Host SMTP</label><input id="composeSmtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="composeSmtpHost">Server SMTP</label><input id="composeSmtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
             <div class="field-group"><label class="field-label" for="composeSmtpPort">Port</label><input id="composeSmtpPort" class="input mono" type="number" value="465" inputmode="numeric"></div>
           </div>
           <label class="field-label" for="composeSmtpSecure">Keamanan SMTP</label>
           <select id="composeSmtpSecure" class="select">
             <option value="true">SSL / TLS (Port 465)</option>
-            <option value="false">STARTTLS / None (Port 587)</option>
+            <option value="false">STARTTLS / Tanpa SSL (Port 587)</option>
           </select>
+          </div>
         </div>
       </div>
       <div class="modal-footer">
@@ -986,6 +991,23 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
         <span>Tambah akun</span>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi hapus -->
+<div class="modal-backdrop hidden" id="deleteConfirmModal" role="alertdialog" aria-modal="true" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmText">
+  <div class="modal-card modal-card-account">
+    <div class="modal-header">
+      <h2 id="deleteConfirmTitle" class="modal-title">Hapus email?</h2>
+      <button type="button" class="icon-btn" data-close="deleteConfirmModal" title="Tutup" aria-label="Tutup konfirmasi hapus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p id="deleteConfirmText" class="state-text">Email yang dipilih akan dipindahkan ke Sampah.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" data-close="deleteConfirmModal">Batal</button>
+      <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
     </div>
   </div>
 </div>
@@ -1155,7 +1177,7 @@ function hideModal(id){
   lastFocusedBeforeModal=null;
 }
 function openModalId(){
-  return ['providerModal','composeModal','themeModal','accountModal'].find(id=>!$(id).classList.contains('hidden'))||null;
+  return ['providerModal','composeModal','themeModal','accountModal','deleteConfirmModal'].find(id=>!$(id).classList.contains('hidden'))||null;
 }
 document.addEventListener('keydown',e=>{
   const id=openModalId();
@@ -1175,6 +1197,11 @@ function formatShortTime(d){
     if(dt.toDateString()===now.toDateString())return dt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
     return dt.toLocaleDateString('id-ID',{day:'numeric',month:'short'});
   }catch{return ''}
+}
+function formatDetailTime(d){
+  if(!d)return '';
+  try{return new Date(d).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+  catch{return ''}
 }
 function formatFullTime(d){
   if(!d)return '';
@@ -1223,9 +1250,9 @@ function applyThemeById(themeId){
 function renderThemeGrid(){
   const grid=$('themeGrid');
   if(!grid)return;
-  const identityIds=['UNGU','LIGHT','DARK','SYSTEM'];
+  const identityIds=['LIGHT','UNGU','DARK','SYSTEM'];
   const groups=[
-    {label:'Identitas Danke Mail',items:THEME_LIST.filter(t=>identityIds.includes(t.id))},
+    {label:'Identitas Danke Mail',items:identityIds.map(id=>THEMES[id]).filter(Boolean)},
     {label:'Variasi',items:THEME_LIST.filter(t=>!identityIds.includes(t.id))}
   ];
   grid.innerHTML=groups.map(g=>`<div class="theme-group-label">${esc(g.label)}</div>`+g.items.map(t=>{
@@ -1482,7 +1509,7 @@ async function runAutoDetect(email,{force=false,forceOverwrite=false}={}){
   }finally{
     if(seq===autoDetectSeq){
       autoDetectInFlightDomain='';
-      if(btn){btn.disabled=false;btn.querySelector('span').textContent='Deteksi otomatis host IMAP dan SMTP'}
+      if(btn){btn.disabled=false;btn.querySelector('span').textContent='Deteksi otomatis server IMAP dan SMTP'}
     }
   }
 }
@@ -1494,7 +1521,7 @@ function fillProviderSelect(){
 }
 function selectedProvider(){return window.PROVIDERS.find(p=>p.id===$('provider').value)||window.PROVIDERS[window.PROVIDERS.length-1]}
 function updateProviderPickerDisplay(p){
-  $('providerPickerName').textContent=p?.name||'Pilih provider email';
+  $('providerPickerName').textContent=p?.name||'Pilih penyedia email';
   $('providerPickerDomains').textContent=(p?.domains&&p.domains.length)?p.domains.slice(0,3).join(', '):'Deteksi otomatis atau konfigurasi manual IMAP dan SMTP';
 }
 function applyProvider(p){
@@ -1545,7 +1572,7 @@ function detectFromEmail(){
   if(p&&p.imapHost&&p.smtpHost){
     cancelPendingAutoDetect();
     $('autoDetectBtn').disabled=false;
-    $('autoDetectBtn').querySelector('span').textContent='Deteksi otomatis host IMAP dan SMTP';
+    $('autoDetectBtn').querySelector('span').textContent='Deteksi otomatis server IMAP dan SMTP';
     return;
   }
   if(!domain){cancelPendingAutoDetect();return}
@@ -1588,9 +1615,9 @@ $('loginForm').addEventListener('submit',async e=>{
     host=$('imapHost').value.trim();
   }
   if(!host){
-    btn.disabled=false;btn.textContent='Login';
+    btn.disabled=false;btn.textContent='Masuk';
     setManualExpanded(true);
-    showLoginError('Host IMAP belum diisi. Silakan isi di pengaturan server manual.');
+    showLoginError('Server IMAP belum diisi. Silakan isi di pengaturan server manual.');
     return;
   }
   const payload={host,port:Number($('imapPort').value)||993,secure:$('imapSecure').value==='true',username:email,password};
@@ -1598,7 +1625,7 @@ $('loginForm').addEventListener('submit',async e=>{
   try{
     const result=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const data=await result.json().catch(()=>({}));
-    if(!result.ok||!data.sessionId)throw new Error(data.details?.message||data.error||'Login gagal. Periksa email, kata sandi, dan host IMAP.');
+    if(!result.ok||!data.sessionId)throw new Error(data.details?.message||data.error||'Gagal masuk. Periksa email, kata sandi, dan server IMAP.');
     const account={
       id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
       email,displayName:email.split('@')[0],avatarColor:state.selectedAvatarColor||AVATAR_COLORS[0],
@@ -1617,7 +1644,7 @@ $('loginForm').addEventListener('submit',async e=>{
   }catch(err){
     showLoginError(err.message||'Tidak dapat terhubung ke server IMAP.');
   }finally{
-    btn.disabled=false;btn.textContent='Login';
+    btn.disabled=false;btn.textContent='Masuk';
   }
 });
 
@@ -2144,7 +2171,7 @@ function renderMessage(){
     <div class="detail-toolbar" role="toolbar" aria-label="Aksi email">
       <button type="button" class="toolbar-btn mobile-only" id="backMessage" title="Kembali" aria-label="Kembali">${icon('arrow-left')}<span>Kembali</span></button>
       <button type="button" class="toolbar-btn is-primary" id="replyMessage" title="Balas" aria-label="Balas">${icon('reply')}<span>Balas</span></button>
-      <button type="button" class="toolbar-btn" id="replyAllMessage" title="Balas semua" aria-label="Balas semua">${icon('reply-all')}<span>Semua</span></button>
+      <button type="button" class="toolbar-btn" id="replyAllMessage" title="Balas semua" aria-label="Balas semua">${icon('reply-all')}<span>Balas semua</span></button>
       <button type="button" class="toolbar-btn" id="forwardMessage" title="Teruskan" aria-label="Teruskan">${icon('forward')}<span>Teruskan</span></button>
       <button type="button" class="toolbar-btn" id="archiveMessage" title="Arsipkan" aria-label="Arsipkan">${icon('archive')}<span>Arsip</span></button>
       <button type="button" class="toolbar-btn" id="markUnreadMessage" title="Tandai belum dibaca" aria-label="Tandai belum dibaca">${icon('mail')}<span>Belum</span></button>
@@ -2153,7 +2180,7 @@ function renderMessage(){
     <div class="detail-scroll">
       <div>
         <h2 class="detail-subject">${esc(m.subject||'(Tanpa Subjek)')}</h2>
-        <div class="detail-folder-text">${esc(m.folder)} • ${esc(activeAccount()?.email||'')}</div>
+        <div class="detail-folder-text">${esc(friendlyFolderName(state.folders.find(f=>f.path===m.folder)||{name:m.folder,path:m.folder}))} • ${esc(activeAccount()?.email||'')}</div>
       </div>
 
       <div class="thread-msg-card">
@@ -2166,7 +2193,7 @@ function renderMessage(){
             </div>
           </div>
           <div class="msg-detail-meta">
-            <span class="detail-meta-text">${esc(formatFullTime(m.date))}</span>
+            <span class="detail-meta-text">${esc(formatDetailTime(m.date))}</span>
             <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus bintang':'Beri bintang'}" aria-label="${m.flagged?'Hapus bintang dari email ini':'Beri bintang pada email ini'}" aria-pressed="${m.flagged?'true':'false'}">
               ${icon('star')}
             </button>
@@ -2249,7 +2276,14 @@ async function actionMessages(action,items){
 function selectedItems(){return [...state.selected].map(k=>{const i=k.lastIndexOf('::');return{folder:k.slice(0,i),uid:k.slice(i+2)}})}
 $('readBtn').onclick=()=>actionMessages('read',selectedItems());
 $('unreadBtn').onclick=()=>actionMessages('unread',selectedItems());
-$('deleteBtn').onclick=()=>{if(confirm('Hapus email yang dipilih?'))actionMessages('delete',selectedItems())};
+$('deleteBtn').onclick=()=>{
+  const items=selectedItems();
+  if(!items.length){toast('Pilih email terlebih dahulu.');return}
+  $('deleteConfirmText').textContent=`${items.length} email yang dipilih akan dipindahkan ke Sampah.`;
+  if($('deleteConfirmModal').classList.contains('hidden'))pushUiHistory('deleteConfirmModal');
+  showModal('deleteConfirmModal');
+};
+$('confirmDeleteBtn').onclick=()=>{hideModal('deleteConfirmModal');actionMessages('delete',selectedItems())};
 
 /* Tulis dan kirim email */
 function openCompose(keepFields=false){
@@ -2259,6 +2293,8 @@ function openCompose(keepFields=false){
     $('composeForm').reset();
     $('composeCcWrap').classList.add('hidden');
     $('toggleCcBtn').setAttribute('aria-expanded','false');
+    $('composeSmtpBody').classList.add('hidden');
+    $('composeSmtpToggleBtn').setAttribute('aria-expanded','false');
   }
   $('composeSmtpHost').value=a.smtpHost||'';
   $('composeSmtpPort').value=a.smtpPort||465;
@@ -2268,6 +2304,10 @@ function openCompose(keepFields=false){
   closeSidebar(true);
 }
 $('composeBtn').onclick=()=>openCompose(false);
+$('composeSmtpToggleBtn').onclick=()=>{
+  const body=$('composeSmtpBody'),open=body.classList.toggle('hidden')===false;
+  $('composeSmtpToggleBtn').setAttribute('aria-expanded',String(open));
+};
 $('toggleCcBtn').onclick=()=>{
   const open=$('composeCcWrap').classList.toggle('hidden')===false;
   $('toggleCcBtn').setAttribute('aria-expanded',String(open));
@@ -2318,6 +2358,7 @@ window.handleAndroidBack=function(fromNative=false){
   if(!$('composeModal').classList.contains('hidden')){hideModal('composeModal');return true}
   if(!$('themeModal').classList.contains('hidden')){hideModal('themeModal');return true}
   if(!$('accountModal').classList.contains('hidden')){hideModal('accountModal');return true}
+  if(!$('deleteConfirmModal').classList.contains('hidden')){hideModal('deleteConfirmModal');return true}
   if($('sidebar').classList.contains('open')){closeSidebar(true);return true}
   if(!$('loginPage').classList.contains('hidden')&&activeAccount()){showDashboard();return true}
   if($('dashboard').classList.contains('mobile-reading')){$('dashboard').classList.remove('mobile-reading');return true}
@@ -2359,7 +2400,7 @@ $('sidebarOverlay').onclick=()=>closeSidebar(false);
   if(activeAccount()){
     showDashboard();renderAccountsSidebar();renderEmptyDetail();
     try{await loadFolders();await loadInbox(1)}
-    catch(err){console.error('Restore session:',err);toast('Sesi berakhir. Silakan login ulang.')}
+    catch(err){console.error('Restore session:',err);toast('Sesi berakhir. Silakan masuk ulang.')}
   }else{
     showLogin(false);
   }
