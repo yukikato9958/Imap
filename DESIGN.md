@@ -69,7 +69,7 @@ menebak identitas produk dari nol setiap kali.
 
 - Skala radius: input 10px, kontrol 10px, kartu dan banner 14px, modal
   18px. Bentuk pill hanya untuk pencarian, chip filter, tombol aksi utama,
-  navigasi aktif, dan tombol Tulis melayang.
+  navigasi aktif.
 - Tanpa border tebal dan bayangan keras. Hierarki dibangun dengan spasi,
   garis pemisah tipis, dan satu aksen ungu.
 - Daftar email tanpa kartu: baris rapat dipisah garis tipis, avatar
@@ -81,9 +81,10 @@ menebak identitas produk dari nol setiap kali.
   Kembali, Balas, Semua, Teruskan, Arsip, Belum, Hapus. Semuanya terlihat
   sekaligus di mobile, tanpa geser horizontal. Balas menonjol dengan aksen
   primary, Hapus berwarna error.
-- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Draf, Lainnya) dan
-  tombol Tulis melayang. Keduanya memakai fungsi folder
-  dan tulis yang sama dengan drawer, dan disembunyikan saat membaca email.
+- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Draf, Lainnya)
+  yang memakai fungsi folder yang sama dengan drawer dan disembunyikan
+  saat membaca email. Tidak ada tombol Tulis melayang yang menghalangi
+  daftar; menulis email dari drawer.
 - Daftar email memakai tombol Muat lebih banyak email di akhir daftar,
   bukan pagination halaman dan bukan footer tetap yang menghalangi daftar. Sekali tekan menambah 30 email berikutnya ke daftar yang sama
   tanpa melompatkan scroll, dengan keterangan jumlah yang sudah tampil.
