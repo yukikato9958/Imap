@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1E88E5">
+<meta name="theme-color" content="#0B5FA5">
 <title>Danke Mail</title>
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
@@ -13,29 +13,44 @@
 <meta name="apple-mobile-web-app-title" content="Danke Mail">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
-  --primary:#1E88E5;--on-primary:#FFFFFF;
+  --primary:#0B5FA5;--on-primary:#FFFFFF;
   --primary-container:#FFF176;--on-primary-container:#1A1A1A;
   --secondary:#FFD600;--on-secondary:#1A1A1A;
-  --secondary-container:#FFE54C;--on-secondary-container:#1A1A1A;
-  --tertiary:#FF3D00;
+  --secondary-container:#FFF3B0;--on-secondary-container:#1A1A1A;
+  --tertiary:#C2410C;
   --bg:#FFFDF5;--on-bg:#1A1A1A;
-  --surface:#FFFFFF;--surface-low:#FFF9C4;--surface-container:#FFE54C;--surface-high:#FFD600;
+  --surface:#FFFFFF;--surface-low:#FFFBEB;--surface-container:#FFF3C4;--surface-high:#FFE082;
+  --r-input:8px;--r-control:10px;--r-card:14px;--r-modal:16px
   --on-surface-variant:#333333;
   --outline:#1A1A1A;--outline-variant:rgba(26,26,26,0.35);
-  --error:#DC2626;--success:#15803D;
+  --error:#B91C1C;--success:#166534;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-[data-cartoon="true"] body,[data-cartoon="true"] button,[data-cartoon="true"] input,[data-cartoon="true"] select,[data-cartoon="true"] textarea{font-family:'Fredoka','Plus Jakarta Sans','Inter',sans-serif}
-h1,h2,h3,.brand-title{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+[data-cartoon="true"] .btn,[data-cartoon="true"] .chip,[data-cartoon="true"] .nav-item{font-family:'Fredoka','Plus Jakarta Sans',sans-serif}
+h1,h2,h3,.brand-title{font-family:'Plus Jakarta Sans',sans-serif}
 [data-cartoon="true"] h1,[data-cartoon="true"] h2,[data-cartoon="true"] h3,[data-cartoon="true"] .brand-title{font-family:'Fredoka','Plus Jakarta Sans',sans-serif}
-code,pre,.mono{font-family:'JetBrains Mono',monospace}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.row{display:flex;align-items:center;gap:10px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grow{flex:1;min-width:0}
+.full-width{width:100%}
+.text-primary{color:var(--primary)}
+.text-error{color:var(--error)}
+.small-muted{font-size:12.5px;color:var(--on-surface-variant)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .spin{animation:none}
+}
 
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -48,7 +63,7 @@ button{cursor:pointer}
 /* BUTTONS & CONTROLS */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 14px;border-radius:12px;font-size:13.5px;font-weight:600;
+  padding:10px 14px;min-height:44px;border-radius:var(--r-control);font-size:13.5px;font-weight:600;
   cursor:pointer;border:1px solid transparent;
   transition:transform .1s ease,background .15s ease,box-shadow .15s ease;
   color:var(--on-bg);background:var(--surface);white-space:nowrap
@@ -57,58 +72,86 @@ button{cursor:pointer}
 .btn-primary{background:var(--primary);color:var(--on-primary)}
 .btn-secondary{background:var(--secondary-container);color:var(--on-secondary-container)}
 .btn-ghost{background:transparent;color:var(--on-bg)}
-.btn-ghost:hover{background:var(--surface-container)}
+.btn-ghost:hover{background:var(--surface-low)}
 .btn-danger{background:var(--error);color:#fff}
 .btn-outline{background:var(--surface);border:1px solid var(--outline);color:var(--on-bg)}
 .btn-outline:hover:not(:disabled){background:var(--surface-low)}
-[data-cartoon="true"] .btn-primary,[data-cartoon="true"] .btn-secondary,[data-cartoon="true"] .btn-outline,[data-cartoon="true"] .btn-danger{
-  border:2px solid var(--outline);box-shadow:3px 3px 0 var(--outline)
-}
-[data-cartoon="true"] .btn-primary:active,[data-cartoon="true"] .btn-secondary:active,[data-cartoon="true"] .btn-outline:active,[data-cartoon="true"] .btn-danger:active{
-  transform:translate(2px,2px);box-shadow:1px 1px 0 var(--outline)
-}
+[data-cartoon="true"] .btn-primary{border:2px solid var(--outline);box-shadow:3px 3px 0 var(--outline)}
+[data-cartoon="true"] .btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--outline)}
+[data-cartoon="true"] .btn-secondary,[data-cartoon="true"] .btn-outline,[data-cartoon="true"] .btn-danger{border:1.5px solid var(--outline)}
 .icon-btn{
   display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:10px;border:none;
+  width:44px;height:44px;border-radius:var(--r-control);border:none;
   background:transparent;color:var(--on-bg);cursor:pointer;flex-shrink:0;
   transition:background .15s ease
 }
-.icon-btn:hover:not(:disabled){background:var(--surface-container)}
+.icon-btn:hover:not(:disabled){background:var(--surface-low)}
 .icon-btn:disabled{opacity:.45;cursor:not-allowed}
 
 .field-group{display:flex;flex-direction:column;gap:5px}
-.field-label{font-size:12px;font-weight:700;color:var(--on-surface-variant)}
+.field-label{font-size:12.5px;font-weight:700;color:var(--on-surface-variant)}
 .input,.select,.textarea{
-  width:100%;padding:9px 12px;border-radius:10px;
+  width:100%;min-height:44px;padding:10px 12px;border-radius:var(--r-input);
   border:1.5px solid var(--outline-variant);background:var(--bg);
-  color:var(--on-bg);font-size:13.5px;outline:none
+  color:var(--on-bg);font-size:13.5px
 }
-.input:focus,.select:focus,.textarea:focus{border-color:var(--primary)}
-[data-cartoon="true"] .input,[data-cartoon="true"] .select,[data-cartoon="true"] .textarea{border:2px solid var(--outline)}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--primary);outline:3px solid var(--primary);outline-offset:1px}
+[data-cartoon="true"] .input,[data-cartoon="true"] .select,[data-cartoon="true"] .textarea{border:1.5px solid var(--outline)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid-host{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 
 .chip{
-  padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;
+  padding:10px 14px;min-height:44px;border-radius:99px;font-size:12.5px;font-weight:600;
   border:1px solid var(--outline-variant);background:var(--surface);
   color:var(--on-bg);cursor:pointer;white-space:nowrap;transition:background .12s
 }
 .chip:hover{background:var(--surface-low)}
 .chip.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-[data-cartoon="true"] .chip{border:1.5px solid var(--outline)}
+[data-cartoon="true"] .chip{border:1px solid var(--outline-variant)}
+[data-cartoon="true"] .chip.active{border-color:var(--primary)}
 
-.brand-icon{width:38px;height:38px;border-radius:12px;object-fit:cover;border:2px solid var(--outline);flex-shrink:0;background:#1E3A8A}
+.brand-icon{width:38px;height:38px;border-radius:var(--r-control);object-fit:cover;border:2px solid var(--outline);flex-shrink:0;background:#1E3A8A}
 .brand-title{font-size:20px;font-weight:700;line-height:1.1}
-.amazon-brand{display:none;align-items:center;background:#131921;border-radius:10px;padding:6px 10px 7px;line-height:1;flex-shrink:0}
-.amazon-brand.show{display:inline-flex}
-.amazon-brand svg{display:block}
-.mode-pill{
-  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
-  padding:3px 9px;border-radius:99px;background:var(--primary-container);
-  color:var(--on-primary-container);border:1px solid var(--outline-variant);white-space:nowrap
-}
-[data-cartoon="true"] .mode-pill{border:1.5px solid var(--outline)}
+.sync-status{font-size:12.5px;font-weight:600;color:var(--on-surface-variant);white-space:nowrap}
+.login-hero-title{font-size:16.5px}
+.login-hero-subtitle{font-size:12.5px;opacity:.85;margin-top:2px}
+.modal-title{font-size:17px}
+.empty-detail-title{color:var(--on-bg)}
+.empty-detail-text{max-width:320px;font-size:13.5px}
+.brand-subtitle{font-size:12.5px;color:var(--on-surface-variant)}
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-input{padding-right:52px}
+.toggle-pwd{position:absolute;right:2px;background:none;border:none;color:var(--on-surface-variant)}
+.login-input{font-size:14px}
+.connect-btn{height:52px;font-size:15.5px;font-weight:700}
+.provider-domains{font-size:12.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.provider-name{font-weight:700;font-size:14px}
+.provider-note-box{flex-wrap:wrap}
+#providerNoteText{flex:1 1 200px}
+.note-action{flex-shrink:0;white-space:normal;text-align:center}
+.folder-pane{flex:1;min-height:180px;display:flex;flex-direction:column}
+.page-subtitle{font-size:12.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-advanced{display:flex;flex-direction:column;gap:6px}
+.advanced-toggle{align-self:flex-start}
+.compose-smtp-box{padding:12px;border-radius:var(--r-control);background:var(--surface-low);border:1px solid var(--outline-variant)}
+.cc-toggle{background:none;border:none;color:var(--primary);font-size:12.5px;font-weight:700;min-height:44px;padding:8px;cursor:pointer}
+.modal-card-provider{max-width:480px;max-height:82vh}
+.modal-card-compose{max-width:720px}
+.modal-card-theme{max-width:650px}
+.modal-search{padding:12px 16px;border-bottom:1px solid var(--outline-variant)}
+.provider-modal-list{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:4px}
+.compose-form{display:flex;flex-direction:column;min-height:0;flex:1}
+.provider-item{justify-content:space-between}
+.provider-item-name{font-weight:700;font-size:13.5px}
+.provider-item-domains{font-size:12.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.theme-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.theme-card-name{font-size:13.5px}
+.theme-card-subtitle{font-size:12.5px;opacity:.85;text-align:left}
+.history-query{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-meta-text{font-size:12.5px;color:var(--on-surface-variant)}
+.detail-folder-text{font-size:12.5px;color:var(--on-surface-variant);margin-top:4px}
+.state-text{font-size:12.5px}
+.attachment-mark{display:inline-flex;align-items:center;gap:4px;color:var(--on-surface-variant);font-size:12.5px}
 
 /* LOGIN PAGE (DANKE MAIL V3 STYLE) */
 #loginPage{
@@ -118,16 +161,15 @@ button{cursor:pointer}
 .login-topbar{
   display:flex;align-items:center;justify-content:space-between;
   padding:13px 22px;border-bottom:1px solid var(--outline-variant);
-  background:var(--surface-low);flex-shrink:0
+  background:var(--surface);flex-shrink:0
 }
-[data-cartoon="true"] .login-topbar{border-bottom:2px solid var(--outline)}
 .login-scroll{
   flex:1;overflow-y:auto;padding:24px 16px calc(48px + env(safe-area-inset-bottom));
   display:flex;justify-content:center;align-items:flex-start
 }
 .login-stack{width:100%;max-width:520px;display:flex;flex-direction:column;gap:15px}
 .login-hero{
-  display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;
+  display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r-card);
   background:var(--primary-container);color:var(--on-primary-container);
   border:2px solid var(--outline)
 }
@@ -138,27 +180,26 @@ button{cursor:pointer}
 }
 .provider-picker-btn{
   display:flex;align-items:center;justify-content:space-between;width:100%;
-  padding:12px 14px;border-radius:12px;background:var(--surface-low);
+  padding:12px 14px;min-height:44px;border-radius:var(--r-control);background:var(--surface);
   border:1.5px solid var(--outline);color:var(--on-bg);cursor:pointer;text-align:left
 }
-[data-cartoon="true"] .provider-picker-btn{border:2px solid var(--outline);box-shadow:2px 2px 0 var(--outline)}
+[data-cartoon="true"] .provider-picker-btn{border:1.5px solid var(--outline)}
 .provider-note-box{
-  display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;
-  background:var(--secondary-container);color:var(--on-secondary-container);
+  display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:var(--r-control);
+  background:var(--surface-low);color:var(--on-bg);
   border:1px solid var(--outline-variant);font-size:12.5px;line-height:1.45
 }
-[data-cartoon="true"] .provider-note-box{border:1.5px solid var(--outline)}
-.provider-note-box.detecting{background:var(--surface-low);color:var(--primary);border-color:var(--primary)}
-.provider-note-box.detected{background:var(--primary-container);color:var(--on-primary-container);border-color:var(--primary)}
+
+.provider-note-box.detecting{color:var(--primary);border-color:var(--primary)}
+.provider-note-box.detected{border-color:var(--primary)}
 .provider-note-box.not-found{background:rgba(220,38,38,.1);color:var(--error);border-color:var(--error)}
 .manual-accordion{
-  border-radius:14px;background:var(--surface-low);
+  border-radius:var(--r-card);background:var(--surface);
   border:1.5px solid var(--outline-variant);padding:14px
 }
-[data-cartoon="true"] .manual-accordion{border:2px solid var(--outline)}
 .manual-accordion-toggle{
   display:flex;align-items:center;justify-content:space-between;width:100%;
-  background:none;border:none;color:var(--on-bg);font-weight:700;font-size:14px
+  background:none;border:none;color:var(--on-bg);font-weight:700;font-size:14px;min-height:44px;cursor:pointer
 }
 .manual-accordion-body{
   display:flex;flex-direction:column;gap:12px;margin-top:14px;
@@ -167,17 +208,16 @@ button{cursor:pointer}
 .candidate-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .candidate-chip{
   border:1px solid var(--outline-variant);background:var(--surface);
-  color:var(--on-bg);padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:600
+  color:var(--on-bg);padding:10px 12px;min-height:44px;border-radius:var(--r-input);font-size:12.5px;font-weight:600;cursor:pointer
 }
-.candidate-chip.active,.candidate-chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-container)}
-[data-cartoon="true"] .candidate-chip{border:1.5px solid var(--outline)}
+.candidate-chip.active,.candidate-chip:hover{border-color:var(--primary);color:var(--on-primary-container);background:var(--primary-container)}
 .login-error-box{
-  display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;
+  display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-control);
   background:rgba(220,38,38,.12);border:1.5px solid var(--error);color:var(--error);font-size:13px
 }
 .color-dots{display:flex;gap:8px;flex-wrap:wrap}
 .color-dot{
-  width:30px;height:30px;border-radius:50%;border:2px solid transparent;
+  width:44px;height:44px;border-radius:50%;cursor:pointer;border:2px solid transparent;
   display:flex;align-items:center;justify-content:center;color:#fff
 }
 .color-dot.active{border-color:var(--on-bg);transform:scale(1.08)}
@@ -188,14 +228,14 @@ button{cursor:pointer}
   height:100vh;height:100dvh;width:100vw;background:var(--bg);overflow:hidden
 }
 .sidebar{
-  display:flex;flex-direction:column;background:var(--surface-low);
+  display:flex;flex-direction:column;background:var(--surface);
   border-right:1px solid var(--outline-variant);padding:16px 12px;
   overflow-y:auto;gap:14px;min-width:0
 }
-[data-cartoon="true"] .sidebar{border-right:2.5px solid var(--outline)}
+
 .brand-header{display:flex;align-items:center;gap:10px;padding:4px 6px}
 .nav-section-label{
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;
   color:var(--on-surface-variant);padding:0 10px;margin-bottom:4px
 }
 .nav-list{display:flex;flex-direction:column;gap:3px}
@@ -204,17 +244,17 @@ button{cursor:pointer}
 #accountList{max-height:32vh;overflow-y:auto;flex-shrink:0;scrollbar-width:thin}
 #folderList{flex:1;min-height:0;overflow-y:auto}
 .nav-item{
-  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;
+  display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:44px;border-radius:var(--r-control);
   border:none;background:transparent;color:var(--on-bg);font-size:13.5px;
   font-weight:500;cursor:pointer;text-align:left;width:100%;
   transition:background .12s ease;min-width:0
 }
-.nav-item:hover{background:var(--surface-container)}
+.nav-item:hover{background:var(--surface-low)}
 .nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:700}
-[data-cartoon="true"] .nav-item.active{border:2px solid var(--outline);box-shadow:2px 2px 0 var(--outline)}
+[data-cartoon="true"] .nav-item.active{border:1.5px solid var(--outline)}
 .nav-item-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .nav-badge{
-  margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;
+  margin-left:auto;font-size:12px;font-weight:700;padding:1px 7px;
   border-radius:99px;background:var(--primary);color:var(--on-primary);flex-shrink:0
 }
 .account-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--outline)}
@@ -228,7 +268,6 @@ button{cursor:pointer}
   display:flex;flex-direction:column;border-right:1px solid var(--outline-variant);
   background:var(--bg);overflow:hidden;min-width:0
 }
-[data-cartoon="true"] .list-pane{border-right:2.5px solid var(--outline)}
 .list-header{
   padding:14px 14px 10px;border-bottom:1px solid var(--outline-variant);
   display:flex;flex-direction:column;gap:9px;background:var(--surface);flex-shrink:0
@@ -237,78 +276,73 @@ button{cursor:pointer}
 .list-title{font-size:16.5px;font-weight:700;line-height:1.2}
 .search-wrap{position:relative;display:flex;flex-direction:column;gap:6px}
 .search-box{
-  display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:12px;
-  background:var(--surface-low);border:1.5px solid var(--outline-variant)
+  display:flex;align-items:center;gap:8px;padding:4px 6px 4px 11px;border-radius:var(--r-control);
+  background:var(--surface);border:1.5px solid var(--outline-variant);min-height:52px
 }
-[data-cartoon="true"] .search-box{border:2px solid var(--outline)}
-.search-box input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--on-bg);font-size:13px}
+.search-box:focus-within{border-color:var(--primary);outline:3px solid var(--primary);outline-offset:1px}
+.search-box input{flex:1;min-width:0;min-height:44px;border:none;background:transparent;color:var(--on-bg);font-size:13.5px}
+.search-box input:focus{outline:none}
 .search-controls{display:flex;gap:6px;align-items:center}
-.search-controls .select{padding:5px 8px;font-size:12px;flex:1;min-width:0}
+.search-controls .select{padding:8px;font-size:12.5px;flex:1;min-width:0}
 .body-toggle{
-  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;
-  padding:5px 8px;border-radius:9px;border:1px solid var(--outline-variant);
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;min-height:44px;
+  padding:8px 10px;border-radius:var(--r-input);border:1px solid var(--outline-variant);
   background:var(--surface-low);color:var(--on-bg);cursor:pointer;white-space:nowrap;user-select:none
 }
-[data-cartoon="true"] .body-toggle{border:1.5px solid var(--outline)}
-.body-toggle input{accent-color:var(--primary)}
+.body-toggle input{accent-color:var(--primary);width:20px;height:20px}
 #searchHistory{
   position:absolute;top:40px;left:0;right:0;z-index:40;
-  background:var(--surface);border:1.5px solid var(--outline);border-radius:12px;
+  background:var(--surface);border:1.5px solid var(--outline);border-radius:var(--r-control);
   box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:220px;overflow-y:auto
 }
 .search-history-item{
-  display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;
-  border-bottom:1px solid var(--outline-variant);font-size:12.5px
+  display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;min-height:52px;cursor:pointer;
+  border-bottom:1px solid var(--outline-variant);font-size:13px
 }
 .search-history-item:last-child{border-bottom:0}
 .search-history-item:hover{background:var(--surface-low)}
 .search-banner{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:6px 10px;border-radius:10px;background:var(--secondary-container);
-  color:var(--on-secondary-container);font-size:11.5px;font-weight:600
+  padding:4px 6px 4px 10px;border-radius:var(--r-control);background:var(--surface-low);
+  color:var(--on-bg);font-size:12.5px;font-weight:600
 }
-[data-cartoon="true"] .search-banner{border:1.5px solid var(--outline)}
-.filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.filter-row::-webkit-scrollbar{display:none}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
 .bulk-bar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  padding:6px 8px;border-radius:10px;background:var(--surface-low);
+  padding:6px 8px;border-radius:var(--r-control);background:var(--surface-low);
   border:1px solid var(--outline-variant)
 }
-.bulk-bar .btn{padding:4px 9px;font-size:11.5px;border-radius:8px}
+.bulk-bar .btn{padding:8px 10px;font-size:12.5px}
 
 .message-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
 .msg-card{
-  display:flex;gap:10px;padding:11px 12px;border-radius:14px;
+  display:flex;gap:10px;padding:10px 12px;border-radius:var(--r-card);align-items:flex-start;
   background:var(--surface);border:1px solid var(--outline-variant);
   cursor:pointer;transition:background .12s ease,transform .1s ease;position:relative
 }
 .msg-card:hover{background:var(--surface-low)}
 .msg-card.selected{background:var(--primary-container);color:var(--on-primary-container);border-color:var(--primary)}
-[data-cartoon="true"] .msg-card{border:2px solid var(--outline)}
-[data-cartoon="true"] .msg-card.selected{box-shadow:3px 3px 0 var(--outline)}
-.msg-check{margin-top:10px;accent-color:var(--primary);flex-shrink:0;width:15px;height:15px}
+[data-cartoon="true"] .msg-card{border:1px solid var(--outline-variant)}
+[data-cartoon="true"] .msg-card.selected{border:2px solid var(--outline);box-shadow:3px 3px 0 var(--outline)}
+.msg-check-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;cursor:pointer}
+.msg-check{accent-color:var(--primary);width:22px;height:22px;cursor:pointer}
 .msg-avatar{
-  width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:var(--r-control);display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:13.5px;color:#fff;flex-shrink:0;overflow:hidden;position:relative
 }
-[data-cartoon="true"] .msg-avatar{border:2px solid var(--outline)}
-.msg-avatar img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
 .msg-body{flex:1;min-width:0}
 .msg-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .msg-sender{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msg-card.unread .msg-sender,.msg-card.unread .msg-subject{font-weight:700}
-.msg-time{font-size:11px;color:var(--on-surface-variant);white-space:nowrap;flex-shrink:0}
-.msg-subject{font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg-snippet{
-  font-size:11.5px;color:var(--on-surface-variant);margin-top:3px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.msg-meta{display:flex;align-items:center;gap:6px;margin-top:5px}
+.msg-time{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap;flex-shrink:0}
+.msg-subject{font-size:13.5px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg-meta{display:flex;align-items:center;gap:6px;margin-top:4px;min-height:24px}
+.msg-star{margin-left:auto;flex-shrink:0}
+.msg-top .msg-star{margin-left:0}
 .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0}
 .folder-tag{
-  font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;
-  background:var(--surface-container);color:var(--on-bg)
+  font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:var(--surface-low);color:var(--on-bg)
 }
 
 .list-footer{
@@ -316,27 +350,27 @@ button{cursor:pointer}
   padding:8px 12px;border-top:1px solid var(--outline-variant);
   background:var(--surface);flex-shrink:0
 }
-.list-footer .select{width:auto;padding:4px 7px;font-size:11.5px}
+.list-footer .select{width:auto;padding:8px;font-size:12.5px}
 
 /* DETAIL PANE */
 .detail-pane{display:flex;flex-direction:column;background:var(--bg);overflow:hidden;min-width:0}
 .detail-toolbar{
   display:flex;align-items:center;justify-content:space-between;
-  padding:11px 18px;border-bottom:1px solid var(--outline-variant);
-  background:var(--surface);gap:10px;flex-wrap:wrap;flex-shrink:0
+  padding:8px 14px;border-bottom:1px solid var(--outline-variant);
+  background:var(--surface);gap:10px;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;scrollbar-width:none
 }
-.detail-toolbar-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.detail-toolbar .btn{padding:7px 11px;font-size:12.5px}
+.detail-toolbar-group{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;flex-shrink:0}
+.detail-toolbar .btn{flex-shrink:0}
+.detail-toolbar .btn{padding:8px 11px;font-size:12.5px}
 .detail-scroll{
-  flex:1;overflow-y:auto;padding:20px 24px 36px;
+  flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 20px 36px;max-width:100%;
   display:flex;flex-direction:column;gap:16px
 }
 .detail-subject{font-size:21px;font-weight:700;line-height:1.3;word-break:break-word}
 .thread-msg-card{
-  background:var(--surface);border-radius:16px;border:1px solid var(--outline-variant);
-  padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;width:100%
+  background:var(--surface);border-radius:var(--r-card);border:1px solid var(--outline-variant);
+  padding:16px;max-width:100%;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-width:0;width:100%
 }
-[data-cartoon="true"] .thread-msg-card{border:2px solid var(--outline);box-shadow:4px 4px 0 var(--outline)}
 .msg-detail-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap
 }
@@ -352,13 +386,12 @@ button{cursor:pointer}
 }
 .tracker-banner{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:10px 14px;border-radius:12px;background:var(--secondary-container);
-  color:var(--on-secondary-container);font-size:12.5px
+  padding:10px 14px;border-radius:var(--r-control);background:var(--surface-low);
+  color:var(--on-bg);font-size:12.5px
 }
-[data-cartoon="true"] .tracker-banner{border:1.5px solid var(--outline)}
-.email-body-wrap{min-width:0;width:100%;overflow-x:auto}
-.email-body-wrap iframe{width:100%;min-height:420px;border:0;border-radius:10px;background:#fff;display:block}
-.email-body-wrap pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.65}
+.email-body-wrap{min-width:0;width:100%;max-width:100%;overflow-x:hidden}
+.email-body-wrap iframe{width:100%;max-width:100%;min-height:420px;border:0;border-radius:var(--r-control);background:#fff;display:block}
+.email-body-wrap pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.65;max-width:100%}
 
 .empty-state{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -372,24 +405,25 @@ button{cursor:pointer}
 }
 .modal-card{
   width:100%;max-width:660px;max-height:90vh;background:var(--surface);color:var(--on-bg);
-  border-radius:20px;border:1.5px solid var(--outline);
+  border-radius:var(--r-modal);border:1.5px solid var(--outline);
   display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)
 }
-[data-cartoon="true"] .modal-card{border:3px solid var(--outline);box-shadow:6px 6px 0 var(--outline)}
+[data-cartoon="true"] .modal-card{border:2px solid var(--outline);box-shadow:4px 4px 0 var(--outline)}
 .modal-header{
   display:flex;align-items:center;justify-content:space-between;
-  padding:15px 20px;border-bottom:1px solid var(--outline-variant);background:var(--surface-low)
+  padding:12px 16px;border-bottom:1px solid var(--outline-variant);background:var(--surface)
 }
 .modal-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
 .modal-footer{
-  padding:13px 20px;border-top:1px solid var(--outline-variant);
-  display:flex;align-items:center;justify-content:flex-end;gap:10px;background:var(--surface-low)
+  padding:12px 16px;border-top:1px solid var(--outline-variant);
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;background:var(--surface)
 }
 
-/* THEME PICKER GRID (18 THEMES) */
+/* THEME PICKER GRID */
 .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.theme-group-label{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--on-surface-variant);margin-top:6px}
 .theme-card{
-  display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;
+  display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--r-card);min-height:44px;
   border:1.5px solid var(--outline-variant);background:var(--bg);
   cursor:pointer;text-align:left;color:var(--on-bg)
 }
@@ -399,8 +433,8 @@ button{cursor:pointer}
 
 /* TOAST */
 .toast{
-  position:fixed;bottom:22px;right:22px;padding:12px 18px;border-radius:14px;
-  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:600;
+  position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;left:16px;margin:0 auto;width:fit-content;padding:12px 18px;
+  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:600;border-radius:var(--r-control);
   display:flex;align-items:center;gap:10px;z-index:220;
   box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:90vw
 }
@@ -408,8 +442,15 @@ button{cursor:pointer}
 /* MOBILE & TABLET RESPONSIVE */
 .mobile-only{display:none}
 .sidebar-overlay{display:none}
-@media(max-width:1024px){
-  .app-shell{grid-template-columns:236px 320px 1fr}
+@media(min-width:861px) and (max-width:1024px){
+  .app-shell{grid-template-columns:76px 340px 1fr}
+  .sidebar{padding:16px 10px;align-items:center}
+  .brand-header{justify-content:center;padding:4px 0}
+  .brand-header .brand-title,.brand-header .brand-subtitle,.nav-section-label,.nav-item-text,
+  #composeBtn .btn-label,#addAccountBtn span,#themeBtn span,#logoutBtn span{display:none}
+  .nav-item{justify-content:center;padding:10px}
+  #composeBtn{width:44px;padding:10px}
+  .account-dot{width:14px;height:14px}
 }
 @media(max-width:860px){
   .mobile-only{display:inline-flex}
@@ -435,7 +476,7 @@ button{cursor:pointer}
   .app-shell.mobile-reading .list-pane{display:none}
   .app-shell.mobile-reading .detail-pane{display:flex}
   .detail-toolbar{padding:10px 12px;gap:6px}
-  .detail-toolbar .btn{padding:6px 10px;font-size:12px}
+  .detail-toolbar .btn{padding:8px 10px;font-size:12.5px}
   .detail-scroll{padding:14px 14px 36px}
   .detail-subject{font-size:18px}
   .thread-msg-card{padding:14px}
@@ -452,18 +493,17 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 <body>
 
 <!-- LOGIN PAGE -->
-<section id="loginPage">
+<main id="loginPage">
   <header class="login-topbar">
-    <div style="display:flex;align-items:center;gap:10px">
-      <button type="button" class="icon-btn hidden" id="loginBackBtn" title="Kembali">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    <div class="row">
+      <button type="button" class="icon-btn hidden" id="loginBackBtn" title="Kembali" aria-label="Kembali">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
       </button>
-      <img src="data:image/jpeg;base64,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" alt="Danke Mail" class="brand-icon" data-danke-brand style="width:32px;height:32px" onerror="this.style.display='none'">
-      <span class="brand-title" data-danke-brand style="font-size:20px;color:var(--primary)">Danke Mail</span>
-      <span class="amazon-brand" title="Amazon"><svg width="92" height="30" viewBox="0 0 110 36" aria-label="amazon" role="img"><text x="2" y="21" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">amazon</text><path d="M4 27 Q 55 39 102 22" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="M97 17 L109 20 L101 29 Z" fill="#FF9900"/></svg></span>
+      <img src="./icon.png" width="38" height="38" alt="Danke Mail" class="brand-icon" onerror="this.classList.add('hidden')">
+      <span class="brand-title text-primary" data-danke-brand>Danke Mail</span>
     </div>
-    <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih Tema (18 Tema)">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih tema" aria-label="Pilih tema">
+      <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
     </button>
   </header>
 
@@ -471,184 +511,179 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
     <form id="loginForm" class="login-stack">
       <div class="login-hero">
         <div class="login-hero-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </div>
         <div>
-          <div style="font-weight:700;font-size:16.5px">Login ke Danke Mail</div>
-          <div style="font-size:12.5px;opacity:.85;margin-top:2px">Koneksi langsung IMAP &amp; SMTP dengan auto-deteksi host</div>
+          <h1 class="login-hero-title">Login ke Danke Mail</h1>
+          <div class="login-hero-subtitle">Koneksi langsung IMAP dan SMTP, host terdeteksi otomatis dari domain email</div>
         </div>
       </div>
 
       <div class="field-group">
-        <label class="field-label" style="color:var(--primary)">Pilihan Provider Email</label>
-        <button type="button" id="providerPickerBtn" class="provider-picker-btn">
-          <div style="display:flex;align-items:center;gap:11px;min-width:0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
-            <div style="min-width:0">
-              <div id="providerPickerName" style="font-weight:700;font-size:14px">Pilih Provider Email</div>
-              <div id="providerPickerDomains" style="font-size:11.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Deteksi otomatis dari domain email</div>
+        <span class="field-label text-primary" id="providerPickerLabel">Pilihan Provider Email</span>
+        <button type="button" id="providerPickerBtn" class="provider-picker-btn" aria-labelledby="providerPickerLabel providerPickerName" aria-haspopup="dialog">
+          <div class="row grow">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            <div class="grow">
+              <div id="providerPickerName" class="provider-name">Pilih Provider Email</div>
+              <div id="providerPickerDomains" class="provider-domains">Deteksi otomatis dari domain email</div>
             </div>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m6 9 6 6 6-6"/></svg>
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <select id="provider" class="hidden"></select>
+        <select id="provider" class="hidden" aria-label="Provider email" tabindex="-1"></select>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="email">Alamat Email</label>
-        <input id="email" class="input" type="email" placeholder="nama@domain.com" autocomplete="username" style="padding:11px 14px;font-size:14px" required>
-      </div>
-
-      <div>
-        <button type="button" class="btn btn-outline" id="autoDetectBtn" style="width:100%;padding:10px 14px;color:var(--primary)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Deteksi Otomatis IMAP &amp; SMTP Host</span>
-        </button>
-      </div>
-
-      <div id="providerNote" class="provider-note-box">
-        <span>Provider &amp; host IMAP/SMTP akan dideteksi otomatis berdasarkan domain email.</span>
+        <input id="email" class="input login-input" type="email" placeholder="nama@domain.com" autocomplete="username" required>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="password">Kata Sandi / App Password</label>
-        <div style="position:relative;display:flex;align-items:center">
-          <input id="password" class="input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" style="padding:11px 42px 11px 14px;font-size:14px" required>
-          <button type="button" id="togglePwdBtn" title="Tampilkan / sembunyikan kata sandi" style="position:absolute;right:8px;background:none;border:none;color:var(--on-surface-variant);padding:4px;display:flex">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+        <div class="password-wrap">
+          <input id="password" class="input login-input password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+          <button type="button" id="togglePwdBtn" class="icon-btn toggle-pwd" title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
 
+      <div id="providerNote" class="provider-note-box" aria-live="polite">
+        <span id="providerNoteText">Host IMAP dan SMTP dideteksi otomatis dari domain email.</span>
+        <button type="button" class="btn btn-outline note-action" id="autoDetectBtn">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Deteksi Otomatis IMAP &amp; SMTP Host</span>
+        </button>
+      </div>
+
       <div class="manual-accordion">
-        <button type="button" id="manualToggleBtn" class="manual-accordion-toggle">
-          <span style="display:flex;align-items:center;gap:9px">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+        <button type="button" id="manualToggleBtn" class="manual-accordion-toggle" aria-expanded="false" aria-controls="manualServerBody">
+          <span class="row">
+            <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
             Pengaturan Server Manual (IMAP / SMTP)
           </span>
-          <span id="manualToggleArrow">▾</span>
+          <span id="manualToggleArrow" aria-hidden="true">▾</span>
         </button>
 
         <div id="manualServerBody" class="manual-accordion-body">
-          <div class="field-label" style="color:var(--primary)">Server Masuk (IMAP)</div>
+          <div class="field-label text-primary">Server Masuk (IMAP)</div>
           <div class="grid-host">
-            <input id="imapHost" class="input mono" placeholder="imap.domain.com">
-            <input id="imapPort" class="input mono" type="number" value="993" placeholder="993">
+            <div class="field-group"><label class="field-label" for="imapHost">Host IMAP</label><input id="imapHost" class="input mono" placeholder="imap.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="imapPort">Port</label><input id="imapPort" class="input mono" type="number" value="993" placeholder="993" inputmode="numeric"></div>
           </div>
           <div class="grid-2" id="imapSecChips">
-            <button type="button" class="chip active" data-imap-sec="true">SSL / TLS (993)</button>
-            <button type="button" class="chip" data-imap-sec="false">STARTTLS (143)</button>
+            <button type="button" class="chip active" data-imap-sec="true" aria-pressed="true">SSL / TLS (993)</button>
+            <button type="button" class="chip" data-imap-sec="false" aria-pressed="false">STARTTLS (143)</button>
           </div>
-          <select id="imapSecure" class="hidden"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
+          <select id="imapSecure" class="hidden" aria-label="Keamanan IMAP" tabindex="-1"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
           <div id="imapCandidates" class="candidate-chips hidden"></div>
 
-          <div class="field-label" style="color:var(--primary);margin-top:4px">Server Keluar (SMTP)</div>
+          <div class="field-label text-primary">Server Keluar (SMTP)</div>
           <div class="grid-host">
-            <input id="smtpHost" class="input mono" placeholder="smtp.domain.com (opsional)">
-            <input id="smtpPort" class="input mono" type="number" value="465" placeholder="465">
+            <div class="field-group"><label class="field-label" for="smtpHost">Host SMTP (opsional)</label><input id="smtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="smtpPort">Port</label><input id="smtpPort" class="input mono" type="number" value="465" placeholder="465" inputmode="numeric"></div>
           </div>
           <div class="grid-2" id="smtpSecChips">
-            <button type="button" class="chip active" data-smtp-sec="true">SSL / TLS (465)</button>
-            <button type="button" class="chip" data-smtp-sec="false">STARTTLS (587)</button>
+            <button type="button" class="chip active" data-smtp-sec="true" aria-pressed="true">SSL / TLS (465)</button>
+            <button type="button" class="chip" data-smtp-sec="false" aria-pressed="false">STARTTLS (587)</button>
           </div>
-          <select id="smtpSecure" class="hidden"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
+          <select id="smtpSecure" class="hidden" aria-label="Keamanan SMTP" tabindex="-1"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
           <div id="smtpCandidates" class="candidate-chips hidden"></div>
 
-          <div class="field-label" style="margin-top:4px">Warna Profil Akun</div>
-          <div class="color-dots" id="avatarColorDots"></div>
+          <div class="field-label" id="avatarColorLabel">Warna Profil Akun</div>
+          <div class="color-dots" id="avatarColorDots" role="group" aria-labelledby="avatarColorLabel"></div>
         </div>
       </div>
 
-      <div id="loginErrorBox" class="login-error-box hidden"></div>
+      <div id="loginErrorBox" class="login-error-box hidden" role="alert"></div>
 
-      <button class="btn btn-primary" id="connectBtn" type="submit" style="width:100%;height:50px;font-size:15.5px;font-weight:700">
+      <button class="btn btn-primary full-width connect-btn" id="connectBtn" type="submit">
         Login
       </button>
     </form>
   </div>
-</section>
+</main>
 
 <!-- 3-PANE DASHBOARD -->
-<section id="dashboard" class="app-shell hidden">
+<div id="dashboard" class="app-shell hidden">
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
   <!-- PANE 1: SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
+  <nav class="sidebar" id="sidebar" aria-label="Navigasi akun dan folder">
     <div class="brand-header">
-      <img src="data:image/jpeg;base64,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" alt="Danke Mail" class="brand-icon" data-danke-brand onerror="this.style.display='none'">
-      <div style="min-width:0;flex:1">
-        <span class="amazon-brand" title="Amazon"><svg width="92" height="30" viewBox="0 0 110 36" aria-label="amazon" role="img"><text x="2" y="21" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">amazon</text><path d="M4 27 Q 55 39 102 22" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/><path d="M97 17 L109 20 L101 29 Z" fill="#FF9900"/></svg></span>
-        <div class="brand-title" data-danke-brand style="color:var(--primary)">Danke Mail</div>
-        <div style="font-size:11.5px;font-weight:700;color:var(--success)">Live IMAP / SMTP</div>
+      <img src="./icon.png" width="38" height="38" alt="Danke Mail" class="brand-icon" onerror="this.classList.add('hidden')">
+      <div class="grow">
+        <div class="brand-title text-primary" data-danke-brand>Danke Mail</div>
+        <div class="brand-subtitle">Klien IMAP dan SMTP</div>
       </div>
-      <button type="button" class="icon-btn mobile-only" id="sidebarClose" title="Tutup">✕</button>
+      <button type="button" class="icon-btn mobile-only" id="sidebarClose" title="Tutup menu" aria-label="Tutup menu"><span aria-hidden="true">✕</span></button>
     </div>
 
-    <button type="button" class="btn btn-primary" id="composeBtn" style="width:100%;padding:11px 14px;font-size:14px">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
-      Tulis
+    <button type="button" class="btn btn-primary full-width" id="composeBtn" aria-label="Tulis email baru">
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+      <span class="btn-label">Tulis</span>
     </button>
 
     <div>
       <div class="nav-section-label">Akun Email</div>
       <div class="nav-list" id="accountList"></div>
-      <button type="button" class="nav-item" id="addAccountBtn" style="color:var(--primary);font-weight:700;margin-top:3px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      <button type="button" class="nav-item text-primary" id="addAccountBtn">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Tambah Akun</span>
       </button>
     </div>
 
-    <div style="flex:1;min-height:180px;display:flex;flex-direction:column">
+    <div class="folder-pane">
       <div class="nav-section-label">Folder</div>
-      <div class="nav-list" id="folderList" style="overflow-y:auto"></div>
+      <div class="nav-list" id="folderList"></div>
     </div>
 
     <div class="sidebar-footer">
       <button type="button" class="nav-item" id="themeBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
         <span>Tema &amp; Tampilan</span>
       </button>
-      <button type="button" class="nav-item" id="logoutBtn" style="color:var(--error)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+      <button type="button" class="nav-item text-error" id="logoutBtn">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
         <span>Keluar Akun</span>
       </button>
     </div>
-  </aside>
+  </nav>
 
   <!-- PANE 2: MESSAGE LIST -->
-  <section class="list-pane">
+  <section class="list-pane" aria-label="Daftar email">
     <div class="list-header">
       <div class="list-title-row">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0">
-          <button type="button" class="icon-btn mobile-only" id="menuBtn" title="Menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <div class="row grow">
+          <button type="button" class="icon-btn mobile-only" id="menuBtn" title="Buka menu" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
-          <div style="min-width:0">
-            <div class="list-title" id="pageTitle">Kotak Masuk</div>
-            <div id="pageSubtitle" style="font-size:11.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Live IMAP</div>
+          <div class="grow">
+            <h1 class="list-title" id="pageTitle">Kotak Masuk</h1>
+            <div id="pageSubtitle" class="page-subtitle"></div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:3px;flex-shrink:0">
-          <span class="mode-pill">Live IMAP</span>
-          <button type="button" class="icon-btn" id="quickThemeBtn" title="Ubah tema (18 tema)">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan sekarang">
-            <svg id="refreshIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <div class="row">
+          <span class="sync-status" id="syncStatus" role="status" aria-live="polite">Siap</span>
+          <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan sekarang" aria-label="Sinkronkan sekarang">
+            <svg aria-hidden="true" focusable="false" id="refreshIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           </button>
         </div>
       </div>
 
       <div class="search-wrap">
         <div class="search-box">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="searchInput" placeholder="Cari pengirim atau subjek (cepat)..." autocomplete="off">
-          <button type="button" class="icon-btn hidden" id="clearSearchBtn" style="width:22px;height:22px" title="Hapus pencarian">✕</button>
+          <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label class="sr-only" for="searchInput">Cari pengirim atau subjek</label><input id="searchInput" type="search" placeholder="Cari pengirim atau subjek..." autocomplete="off">
+          <button type="button" class="icon-btn hidden" id="clearSearchBtn" title="Hapus pencarian" aria-label="Hapus pencarian"><span aria-hidden="true">✕</span></button>
         </div>
         <div id="searchHistory" class="hidden"></div>
 
+        <button type="button" class="btn btn-ghost advanced-toggle" id="searchAdvancedToggleBtn" aria-expanded="false" aria-controls="searchAdvanced">Folder dan isi pencarian</button>
+        <div id="searchAdvanced" class="search-advanced hidden">
         <div class="search-controls">
-          <select id="searchFolderSelect" class="select" title="Folder pencarian">
+          <label class="sr-only" for="searchFolderSelect">Folder pencarian</label><select id="searchFolderSelect" class="select" title="Folder pencarian">
             <option value="CURRENT">Cari di: Folder Ini</option>
             <option value="ALL">Cari di: Semua Folder</option>
           </select>
@@ -656,23 +691,24 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
             <input type="checkbox" id="searchIncludeBody">
             <span>Isi</span>
           </label>
-          <button type="button" class="btn btn-primary" id="searchBtn" style="padding:5px 12px;font-size:12px">
+          <button type="button" class="btn btn-primary" id="searchBtn">
             Cari
           </button>
+        </div>
         </div>
 
         <div id="searchBanner" class="search-banner hidden">
           <span id="searchBannerText"></span>
-          <button type="button" class="icon-btn" id="clearSearchBannerBtn" style="width:20px;height:20px">✕</button>
+          <button type="button" class="icon-btn" id="clearSearchBannerBtn" title="Hapus pencarian" aria-label="Hapus pencarian"><span aria-hidden="true">✕</span></button>
         </div>
       </div>
 
       <div class="filter-row" id="filterRow">
-        <button type="button" class="chip active" data-filter="ALL">Semua</button>
-        <button type="button" class="chip" data-filter="UNREAD">Belum Dibaca</button>
-        <button type="button" class="chip" data-filter="FLAGGED">Berbintang</button>
-        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS">Ada Lampiran</button>
-        <button type="button" class="chip" id="toggleSelectModeBtn">Pilih</button>
+        <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-filter="UNREAD" aria-pressed="false">Belum Dibaca</button>
+        <button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false">Berbintang</button>
+        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false">Ada Lampiran</button>
+        <button type="button" class="chip" id="toggleSelectModeBtn" aria-pressed="false">Pilih</button>
       </div>
 
       <div id="bulkBar" class="bulk-bar hidden">
@@ -683,67 +719,67 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       </div>
     </div>
 
-    <div class="message-list" id="mailList">
-      <div class="empty-state"><strong style="color:var(--on-bg)">Memuat email...</strong></div>
+    <div class="message-list" id="mailList" aria-live="polite">
+      <div class="empty-state" role="status"><strong>Memuat email...</strong></div>
     </div>
 
     <div class="list-footer" id="pagination">
-      <div style="display:flex;align-items:center;gap:6px">
-        <span id="paginationInfo" style="font-size:11.5px;color:var(--on-surface-variant)">0 email</span>
-        <select class="select" id="pageSizeSelect" title="Email per halaman">
+      <div class="row">
+        <span id="paginationInfo" class="small-muted">0 email</span>
+        <label class="sr-only" for="pageSizeSelect">Email per halaman</label><select class="select" id="pageSizeSelect" title="Email per halaman">
           <option value="30" selected>30</option>
           <option value="50">50</option>
           <option value="100">100</option>
         </select>
       </div>
-      <div style="display:flex;align-items:center;gap:4px">
-        <button type="button" class="icon-btn" id="prevPageBtn" style="width:28px;height:28px" disabled title="Sebelumnya">‹</button>
-        <span id="pageIndicator" style="font-size:12px;font-weight:700">Hal 1 / 1</span>
-        <button type="button" class="icon-btn" id="nextPageBtn" style="width:28px;height:28px" disabled title="Berikutnya">›</button>
+      <div class="row">
+        <button type="button" class="icon-btn" id="prevPageBtn" disabled title="Halaman sebelumnya" aria-label="Halaman sebelumnya"><span aria-hidden="true">‹</span></button>
+        <span id="pageIndicator" class="small-muted">Hal 1 / 1</span>
+        <button type="button" class="icon-btn" id="nextPageBtn" disabled title="Halaman berikutnya" aria-label="Halaman berikutnya"><span aria-hidden="true">›</span></button>
       </div>
     </div>
   </section>
 
   <!-- PANE 3: MESSAGE DETAIL -->
-  <section class="detail-pane" id="messageView">
+  <main class="detail-pane" id="messageView" aria-label="Isi email">
     <div class="empty-state">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      <h3 style="color:var(--on-bg)">Pilih email untuk membaca</h3>
-      <p style="max-width:320px;font-size:13.5px">Klik salah satu pesan di daftar sebelah kiri untuk melihat isi pesan atau membalas email.</p>
+      <svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <h2 class="empty-detail-title">Pilih email untuk membaca</h2>
+      <p class="empty-detail-text">Pilih salah satu pesan di daftar untuk melihat isi pesan atau membalas email.</p>
     </div>
-  </section>
-</section>
+  </main>
+</div>
 
 <!-- PROVIDER PICKER MODAL -->
-<div class="modal-backdrop hidden" id="providerModal">
-  <div class="modal-card" style="max-width:480px;max-height:82vh">
+<div class="modal-backdrop hidden" id="providerModal" role="dialog" aria-modal="true" aria-labelledby="providerModalTitle">
+  <div class="modal-card modal-card-provider">
     <div class="modal-header">
-      <h3 style="font-size:16px">Pilih Provider Email</h3>
-      <button type="button" class="icon-btn" data-close="providerModal">✕</button>
+      <h2 id="providerModalTitle" class="modal-title">Pilih Provider Email</h2>
+      <button type="button" class="icon-btn" data-close="providerModal" title="Tutup" aria-label="Tutup pilihan provider"><span aria-hidden="true">✕</span></button>
     </div>
-    <div style="padding:12px 16px;border-bottom:1px solid var(--outline-variant)">
+    <div class="modal-search">
       <div class="search-box">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="providerSearchInput" placeholder="Cari provider atau domain (mis. gmail, dti, ocn)...">
+        <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label class="sr-only" for="providerSearchInput">Cari provider atau domain</label><input id="providerSearchInput" type="search" placeholder="Cari provider atau domain (mis. gmail, dti, ocn)...">
       </div>
     </div>
-    <div id="providerModalList" style="overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:4px"></div>
+    <div id="providerModalList" class="provider-modal-list"></div>
   </div>
 </div>
 
 <!-- COMPOSE MODAL -->
-<div class="modal-backdrop hidden" id="composeModal">
-  <div class="modal-card" style="max-width:720px">
+<div class="modal-backdrop hidden" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+  <div class="modal-card modal-card-compose">
     <div class="modal-header">
-      <h2 id="composeTitle" style="font-size:17.5px">Tulis Email</h2>
-      <button type="button" class="icon-btn" data-close="composeModal">✕</button>
+      <h2 id="composeTitle" class="modal-title">Tulis Email</h2>
+      <button type="button" class="icon-btn" data-close="composeModal" title="Tutup" aria-label="Tutup formulir tulis email"><span aria-hidden="true">✕</span></button>
     </div>
-    <form id="composeForm" style="display:flex;flex-direction:column;min-height:0;flex:1">
+    <form id="composeForm" class="compose-form">
       <div class="modal-body">
         <div class="field-group">
-          <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="row-between">
             <label class="field-label" for="composeTo">Kepada</label>
-            <button type="button" id="toggleCcBtn" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700">+ Cc / Bcc</button>
+            <button type="button" id="toggleCcBtn" class="cc-toggle" aria-expanded="false" aria-controls="composeCcWrap">+ Cc / Bcc</button>
           </div>
           <input id="composeTo" class="input" type="email" placeholder="penerima@domain.com" required>
         </div>
@@ -759,12 +795,13 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           <label class="field-label" for="composeText">Pesan</label>
           <textarea id="composeText" class="textarea" rows="8" placeholder="Tulis pesan Anda di sini..." required></textarea>
         </div>
-        <div style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant)">
-          <div class="field-label" style="margin-bottom:8px">Pengaturan SMTP Pengiriman</div>
-          <div class="grid-host" style="margin-bottom:8px">
-            <input id="composeSmtpHost" class="input mono" placeholder="smtp.domain.com">
-            <input id="composeSmtpPort" class="input mono" type="number" value="465">
+        <div class="compose-smtp-box">
+          <div class="field-label">Pengaturan SMTP Pengiriman</div>
+          <div class="grid-host">
+            <div class="field-group"><label class="field-label" for="composeSmtpHost">Host SMTP</label><input id="composeSmtpHost" class="input mono" placeholder="smtp.domain.com" autocomplete="off"></div>
+            <div class="field-group"><label class="field-label" for="composeSmtpPort">Port</label><input id="composeSmtpPort" class="input mono" type="number" value="465" inputmode="numeric"></div>
           </div>
+          <label class="field-label" for="composeSmtpSecure">Keamanan SMTP</label>
           <select id="composeSmtpSecure" class="select">
             <option value="true">SSL / TLS (Port 465)</option>
             <option value="false">STARTTLS / None (Port 587)</option>
@@ -779,15 +816,15 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   </div>
 </div>
 
-<!-- 18 THEMES MODAL (DANKE MAIL V3) -->
-<div class="modal-backdrop hidden" id="themeModal">
-  <div class="modal-card" style="max-width:650px">
+<!-- THEMES MODAL -->
+<div class="modal-backdrop hidden" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+  <div class="modal-card modal-card-theme">
     <div class="modal-header">
-      <div style="display:flex;align-items:center;gap:8px">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-        <h2 style="font-size:17px">Pilih Tema Danke Mail (18 Tema)</h2>
+      <div class="row">
+        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <h2 id="themeModalTitle" class="modal-title">Pilih tema</h2>
       </div>
-      <button type="button" class="icon-btn" data-close="themeModal">✕</button>
+      <button type="button" class="icon-btn" data-close="themeModal" title="Tutup" aria-label="Tutup pilihan tema"><span aria-hidden="true">✕</span></button>
     </div>
     <div class="modal-body">
       <div class="theme-grid" id="themeGrid"></div>
@@ -798,32 +835,32 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   </div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 /* ========================================
-   18 THEMES FROM DANKE MAIL PORTABLE V3
+   THEMES FROM DANKE MAIL PORTABLE V3
    ======================================== */
 const AVATAR_COLORS=['#1E3A8A','#0F766E','#B45309','#7C3AED','#BE123C','#0369A1'];
 const THEMES={
-  CARTOON_POP:{id:'CARTOON_POP',displayName:'Cartoon Pop',subtitle:'Kuning komik, biru cerah & aksen merah ceria',isCartoon:true,isDark:false,swatches:['#1E88E5','#FFD600','#FF3D00'],vars:{'--primary':'#1E88E5','--on-primary':'#FFFFFF','--primary-container':'#FFF176','--on-primary-container':'#1A1A1A','--secondary':'#FFD600','--on-secondary':'#1A1A1A','--secondary-container':'#FFE54C','--on-secondary-container':'#1A1A1A','--tertiary':'#FF3D00','--bg':'#FFFDF5','--on-bg':'#1A1A1A','--surface':'#FFFFFF','--surface-low':'#FFF9C4','--surface-container':'#FFE54C','--surface-high':'#FFD600','--on-surface-variant':'#333333','--outline':'#1A1A1A','--outline-variant':'rgba(26,26,26,0.35)','--error':'#DC2626'}},
-  LIGHT:{id:'LIGHT',displayName:'Terang Klasik',subtitle:'Editorial bersih alabaster & indigo',isCartoon:false,isDark:false,swatches:['#1E3A8A','#0F766E','#FBF9F6'],vars:{'--primary':'#1E3A8A','--on-primary':'#FFFFFF','--primary-container':'#DCE4FF','--on-primary-container':'#0A1B4D','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#CCFBF1','--on-secondary-container':'#042F2E','--tertiary':'#B45309','--bg':'#FBF9F6','--on-bg':'#161925','--surface':'#FFFFFF','--surface-low':'#F6F3EE','--surface-container':'#EFECE6','--surface-high':'#E8E4DC','--on-surface-variant':'#525A6D','--outline':'#CBD2DF','--outline-variant':'#E5E2DC','--error':'#DC2626'}},
+  CARTOON_POP:{id:'CARTOON_POP',displayName:'Cartoon Pop',subtitle:'Kuning komik, biru cerah & aksen merah ceria',isCartoon:true,isDark:false,swatches:['#0B5FA5','#FFD600','#C2410C'],vars:{'--primary':'#0B5FA5','--on-primary':'#FFFFFF','--primary-container':'#FFF176','--on-primary-container':'#1A1A1A','--secondary':'#FFD600','--on-secondary':'#1A1A1A','--secondary-container':'#FFF3B0','--on-secondary-container':'#1A1A1A','--tertiary':'#C2410C','--bg':'#FFFDF5','--on-bg':'#1A1A1A','--surface':'#FFFFFF','--surface-low':'#FFFBEB','--surface-container':'#FFF3C4','--surface-high':'#FFE082','--on-surface-variant':'#333333','--outline':'#1A1A1A','--outline-variant':'rgba(26,26,26,0.35)','--error':'#B91C1C'}},
+  LIGHT:{id:'LIGHT',displayName:'Terang Klasik',subtitle:'Editorial bersih alabaster & indigo',isCartoon:false,isDark:false,swatches:['#1E3A8A','#0F766E','#FBF9F6'],vars:{'--primary':'#1E3A8A','--on-primary':'#FFFFFF','--primary-container':'#DCE4FF','--on-primary-container':'#0A1B4D','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#CCFBF1','--on-secondary-container':'#042F2E','--tertiary':'#B45309','--bg':'#FBF9F6','--on-bg':'#161925','--surface':'#FFFFFF','--surface-low':'#F6F3EE','--surface-container':'#EFECE6','--surface-high':'#E8E4DC','--on-surface-variant':'#525A6D','--outline':'#CBD2DF','--outline-variant':'#E5E2DC','--error':'#B91C1C'}},
   DARK:{id:'DARK',displayName:'Gelap Klasik',subtitle:'Obsidian nyaman di mata pada malam hari',isCartoon:false,isDark:true,swatches:['#9DB7FF','#5EEAD4','#0F1219'],vars:{'--primary':'#9DB7FF','--on-primary':'#091B4C','--primary-container':'#1E3269','--on-primary-container':'#DCE4FF','--secondary':'#5EEAD4','--on-secondary':'#003732','--secondary-container':'#115E59','--on-secondary-container':'#CCFBF1','--tertiary':'#FBBF24','--bg':'#0F1219','--on-bg':'#ECEFF4','--surface':'#151923','--surface-low':'#151923','--surface-container':'#1B202C','--surface-high':'#232938','--on-surface-variant':'#A0AAC0','--outline':'#3A4358','--outline-variant':'#262D3D','--error':'#F87171'}},
   SYSTEM:{id:'SYSTEM',displayName:'Ikuti Sistem',subtitle:'Otomatis mengikuti tema perangkat',isCartoon:false,isDark:null,swatches:['#1E3A8A','#0F766E','#FBF9F6']},
-  KAWAII_PASTEL:{id:'KAWAII_PASTEL',displayName:'Kawaii Pastel',subtitle:'Pink sakura, mint segar & ungu lavender',isCartoon:true,isDark:false,swatches:['#FF80AB','#69F0AE','#B388FF'],vars:{'--primary':'#FF80AB','--on-primary':'#3E1F2C','--primary-container':'#FFD1DC','--on-primary-container':'#4A1525','--secondary':'#69F0AE','--on-secondary':'#003D20','--secondary-container':'#D4FCE6','--on-secondary-container':'#004D26','--tertiary':'#B388FF','--bg':'#FFF9FB','--on-bg':'#382A33','--surface':'#FFFFFF','--surface-low':'#FFF0F5','--surface-container':'#FFD1DC','--surface-high':'#FBC2D4','--on-surface-variant':'#5A4450','--outline':'#5A4450','--outline-variant':'rgba(90,68,80,0.3)','--error':'#DC2626'}},
-  RETRO_90S_TOON:{id:'RETRO_90S_TOON',displayName:'Retro 90s Toon',subtitle:'Hijau toska, oranye & kontras biru dongker',isCartoon:true,isDark:false,swatches:['#00BFA5','#FF6D00','#FFD740'],vars:{'--primary':'#00BFA5','--on-primary':'#00382E','--primary-container':'#A7F3D0','--on-primary-container':'#004D40','--secondary':'#FF6D00','--on-secondary':'#FFFFFF','--secondary-container':'#FFE0B2','--on-secondary-container':'#E65100','--tertiary':'#FFD740','--bg':'#FFFEEF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#FFF9D6','--surface-container':'#FFF176','--surface-high':'#FFE082','--on-surface-variant':'#102A43','--outline':'#102A43','--outline-variant':'rgba(16,42,67,0.35)','--error':'#DC2626'}},
-  COZY_GHIBLI:{id:'COZY_GHIBLI',displayName:'Cozy Ghibli',subtitle:'Hijau daun tenang, biru langit & cokelat gading',isCartoon:true,isDark:false,swatches:['#43A047','#29B6F6','#6D4C41'],vars:{'--primary':'#43A047','--on-primary':'#FFFFFF','--primary-container':'#C8E6C9','--on-primary-container':'#1B5E20','--secondary':'#29B6F6','--on-secondary':'#003049','--secondary-container':'#B3E5FC','--on-secondary-container':'#01579B','--tertiary':'#6D4C41','--bg':'#FAF8F0','--on-bg':'#2C2A26','--surface':'#FFFFFF','--surface-low':'#F2EFE4','--surface-container':'#E6F2E6','--surface-high':'#C8E6C9','--on-surface-variant':'#4E4239','--outline':'#3E2723','--outline-variant':'rgba(62,39,35,0.3)','--error':'#DC2626'}},
-  CYBER_MANGA_DARK:{id:'CYBER_MANGA_DARK',displayName:'Cyber Manga Dark',subtitle:'Latar tinta gelap dengan cyan neon & magenta',isCartoon:true,isDark:true,swatches:['#00E5FF','#FF2A6D','#12151C'],vars:{'--primary':'#00E5FF','--on-primary':'#002F36','--primary-container':'#004D5A','--on-primary-container':'#80F2FF','--secondary':'#FF2A6D','--on-secondary':'#FFFFFF','--secondary-container':'#660024','--on-secondary-container':'#FFB3C6','--tertiary':'#7928CA','--bg':'#12151C','--on-bg':'#E2E8F0','--surface':'#181C26','--surface-low':'#151923','--surface-container':'#1F2636','--surface-high':'#283146','--on-surface-variant':'#94A3B8','--outline':'#00E5FF','--outline-variant':'rgba(0,229,255,0.3)','--error':'#F87171'}},
+  KAWAII_PASTEL:{id:'KAWAII_PASTEL',displayName:'Kawaii Pastel',subtitle:'Pink sakura, mint segar & ungu lavender',isCartoon:true,isDark:false,swatches:['#C2185B','#69F0AE','#B388FF'],vars:{'--primary':'#C2185B','--on-primary':'#FFFFFF','--primary-container':'#FFD1DC','--on-primary-container':'#4A1525','--secondary':'#69F0AE','--on-secondary':'#003D20','--secondary-container':'#D4FCE6','--on-secondary-container':'#004D26','--tertiary':'#B388FF','--bg':'#FFF9FB','--on-bg':'#382A33','--surface':'#FFFFFF','--surface-low':'#FFF0F5','--surface-container':'#FFD1DC','--surface-high':'#FBC2D4','--on-surface-variant':'#5A4450','--outline':'#5A4450','--outline-variant':'rgba(90,68,80,0.3)','--error':'#B91C1C'}},
+  RETRO_90S_TOON:{id:'RETRO_90S_TOON',displayName:'Retro 90s Toon',subtitle:'Hijau toska, oranye & kontras biru dongker',isCartoon:true,isDark:false,swatches:['#00796B','#BF360C','#FFD740'],vars:{'--primary':'#00796B','--on-primary':'#FFFFFF','--primary-container':'#A7F3D0','--on-primary-container':'#004D40','--secondary':'#BF360C','--on-secondary':'#FFFFFF','--secondary-container':'#FFE0B2','--on-secondary-container':'#A62B00','--tertiary':'#FFD740','--bg':'#FFFEEF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#FFF9D6','--surface-container':'#FFF176','--surface-high':'#FFE082','--on-surface-variant':'#102A43','--outline':'#102A43','--outline-variant':'rgba(16,42,67,0.35)','--error':'#B91C1C'}},
+  COZY_GHIBLI:{id:'COZY_GHIBLI',displayName:'Cozy Ghibli',subtitle:'Hijau daun tenang, biru langit & cokelat gading',isCartoon:true,isDark:false,swatches:['#27692B','#29B6F6','#6D4C41'],vars:{'--primary':'#27692B','--on-primary':'#FFFFFF','--primary-container':'#C8E6C9','--on-primary-container':'#1B5E20','--secondary':'#29B6F6','--on-secondary':'#003049','--secondary-container':'#B3E5FC','--on-secondary-container':'#01579B','--tertiary':'#6D4C41','--bg':'#FAF8F0','--on-bg':'#2C2A26','--surface':'#FFFFFF','--surface-low':'#F2EFE4','--surface-container':'#E6F2E6','--surface-high':'#C8E6C9','--on-surface-variant':'#4E4239','--outline':'#3E2723','--outline-variant':'rgba(62,39,35,0.3)','--error':'#B91C1C'}},
+  CYBER_MANGA_DARK:{id:'CYBER_MANGA_DARK',displayName:'Cyber Manga Dark',subtitle:'Latar tinta gelap dengan cyan neon & magenta',isCartoon:true,isDark:true,swatches:['#00E5FF','#FF2A6D','#12151C'],vars:{'--primary':'#00E5FF','--on-primary':'#002F36','--primary-container':'#004D5A','--on-primary-container':'#80F2FF','--secondary':'#FF2A6D','--on-secondary':'#2B0014','--secondary-container':'#660024','--on-secondary-container':'#FFB3C6','--tertiary':'#7928CA','--bg':'#12151C','--on-bg':'#E2E8F0','--surface':'#181C26','--surface-low':'#151923','--surface-container':'#1F2636','--surface-high':'#283146','--on-surface-variant':'#94A3B8','--outline':'#00E5FF','--outline-variant':'rgba(0,229,255,0.3)','--error':'#F87171'}},
   CARTOON_BLACK_NOIR:{id:'CARTOON_BLACK_NOIR',displayName:'Cartoon Manga Noir',subtitle:'Tinta hitam pekat manga monokrom & garis putih tegas',isCartoon:true,isDark:true,swatches:['#FFFFFF','#FFD600','#0A0A0D'],vars:{'--primary':'#FFFFFF','--on-primary':'#0F0F12','--primary-container':'#282832','--on-primary-container':'#FFFFFF','--secondary':'#FFD600','--on-secondary':'#121214','--secondary-container':'#332D00','--on-secondary-container':'#FFF176','--tertiary':'#FF3D00','--bg':'#0A0A0D','--on-bg':'#F8FAFC','--surface':'#15151A','--surface-low':'#0F0F14','--surface-container':'#1B1B22','--surface-high':'#262630','--on-surface-variant':'#CBD5E1','--outline':'#E2E8F0','--outline-variant':'rgba(226,232,240,0.35)','--error':'#F87171'}},
   CARTOON_MIDNIGHT_POP:{id:'CARTOON_MIDNIGHT_POP',displayName:'Cartoon Midnight Pop',subtitle:'Latar hitam malam dengan aksen kuning & biru komik',isCartoon:true,isDark:true,swatches:['#38BDF8','#FFD600','#0F141F'],vars:{'--primary':'#38BDF8','--on-primary':'#082F49','--primary-container':'#0369A1','--on-primary-container':'#E0F2FE','--secondary':'#FFD600','--on-secondary':'#121214','--secondary-container':'#423700','--on-secondary-container':'#FEF08A','--tertiary':'#FF5252','--bg':'#0F141F','--on-bg':'#F1F5F9','--surface':'#182030','--surface-low':'#131A26','--surface-container':'#1F283B','--surface-high':'#2A364E','--on-surface-variant':'#94A3B8','--outline':'#FFD600','--outline-variant':'rgba(255,214,0,0.35)','--error':'#F87171'}},
   CARTOON_SHADOW_PURPLE:{id:'CARTOON_SHADOW_PURPLE',displayName:'Cartoon Shadow Purple',subtitle:'Hitam bayangan pekat dengan aksen ungu & pink kartun',isCartoon:true,isDark:true,swatches:['#C084FC','#F472B6','#0D0B14'],vars:{'--primary':'#C084FC','--on-primary':'#3B0764','--primary-container':'#6B21A8','--on-primary-container':'#F3E8FF','--secondary':'#F472B6','--on-secondary':'#500724','--secondary-container':'#701A40','--on-secondary-container':'#FCE7F3','--tertiary':'#2DD4BF','--bg':'#0D0B14','--on-bg':'#F8FAFC','--surface':'#171424','--surface-low':'#120E1C','--surface-container':'#1F1830','--surface-high':'#2D2345','--on-surface-variant':'#C4B5FD','--outline':'#C084FC','--outline-variant':'rgba(192,132,252,0.35)','--error':'#F87171'}},
-  OCEAN_ADVENTURE:{id:'OCEAN_ADVENTURE',displayName:'Ocean Adventure',subtitle:'Biru laut dalam, pasir keemasan & koral',isCartoon:true,isDark:false,swatches:['#0277BD','#FFB300','#FF7043'],vars:{'--primary':'#0277BD','--on-primary':'#FFFFFF','--primary-container':'#B3E5FC','--on-primary-container':'#01579B','--secondary':'#FFB300','--on-secondary':'#3E2723','--secondary-container':'#FFECB3','--on-secondary-container':'#FF6F00','--tertiary':'#FF7043','--bg':'#F4FAFF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#E6F4FE','--surface-container':'#D0ECFD','--surface-high':'#B3E5FC','--on-surface-variant':'#01579B','--outline':'#01579B','--outline-variant':'rgba(1,87,155,0.3)','--error':'#DC2626'}},
-  SENJA_JOGJA:{id:'SENJA_JOGJA',displayName:'Senja Jogja',subtitle:'Oranye senja, krem hangat & teal Jogja',isCartoon:true,isDark:false,swatches:['#C2410C','#D97706','#0F766E'],vars:{'--primary':'#C2410C','--on-primary':'#FFFFFF','--primary-container':'#FFEDD5','--on-primary-container':'#7C2D12','--secondary':'#D97706','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#0F766E','--bg':'#FFF7ED','--on-bg':'#292524','--surface':'#FFFFFF','--surface-low':'#FFEDD5','--surface-container':'#FFE7CC','--surface-high':'#FDBA74','--on-surface-variant':'#57534E','--outline':'#292524','--outline-variant':'rgba(41,37,36,0.35)','--error':'#DC2626'}},
-  MATCHA_KYOTO:{id:'MATCHA_KYOTO',displayName:'Matcha Kyoto',subtitle:'Hijau matcha, krem bambu & cokelat kayu',isCartoon:true,isDark:false,swatches:['#4D7C0F','#A3E635','#78350F'],vars:{'--primary':'#4D7C0F','--on-primary':'#FFFFFF','--primary-container':'#D9F99D','--on-primary-container':'#1A2E05','--secondary':'#65A30D','--on-secondary':'#FFFFFF','--secondary-container':'#ECFCCB','--on-secondary-container':'#365314','--tertiary':'#78350F','--bg':'#F7FEE7','--on-bg':'#1A2E05','--surface':'#FFFFFF','--surface-low':'#ECFCCB','--surface-container':'#D9F99D','--surface-high':'#BEF264','--on-surface-variant':'#3F6212','--outline':'#1A2E05','--outline-variant':'rgba(26,46,5,0.35)','--error':'#DC2626'}},
+  OCEAN_ADVENTURE:{id:'OCEAN_ADVENTURE',displayName:'Ocean Adventure',subtitle:'Biru laut dalam, pasir keemasan & koral',isCartoon:true,isDark:false,swatches:['#01579B','#FFB300','#FF7043'],vars:{'--primary':'#01579B','--on-primary':'#FFFFFF','--primary-container':'#B3E5FC','--on-primary-container':'#01579B','--secondary':'#FFB300','--on-secondary':'#3E2723','--secondary-container':'#FFECB3','--on-secondary-container':'#A62B00','--tertiary':'#FF7043','--bg':'#F4FAFF','--on-bg':'#102A43','--surface':'#FFFFFF','--surface-low':'#E6F4FE','--surface-container':'#D0ECFD','--surface-high':'#B3E5FC','--on-surface-variant':'#01579B','--outline':'#01579B','--outline-variant':'rgba(1,87,155,0.3)','--error':'#B91C1C'}},
+  SENJA_JOGJA:{id:'SENJA_JOGJA',displayName:'Senja Jogja',subtitle:'Oranye senja, krem hangat & teal Jogja',isCartoon:true,isDark:false,swatches:['#C2410C','#D97706','#0F766E'],vars:{'--primary':'#C2410C','--on-primary':'#FFFFFF','--primary-container':'#FFEDD5','--on-primary-container':'#7C2D12','--secondary':'#B45309','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#0F766E','--bg':'#FFF7ED','--on-bg':'#292524','--surface':'#FFFFFF','--surface-low':'#FFEDD5','--surface-container':'#FFE7CC','--surface-high':'#FDBA74','--on-surface-variant':'#57534E','--outline':'#292524','--outline-variant':'rgba(41,37,36,0.35)','--error':'#B91C1C'}},
+  MATCHA_KYOTO:{id:'MATCHA_KYOTO',displayName:'Matcha Kyoto',subtitle:'Hijau matcha, krem bambu & cokelat kayu',isCartoon:true,isDark:false,swatches:['#4D7C0F','#A3E635','#78350F'],vars:{'--primary':'#4D7C0F','--on-primary':'#FFFFFF','--primary-container':'#D9F99D','--on-primary-container':'#1A2E05','--secondary':'#4D7C0F','--on-secondary':'#FFFFFF','--secondary-container':'#ECFCCB','--on-secondary-container':'#365314','--tertiary':'#78350F','--bg':'#F7FEE7','--on-bg':'#1A2E05','--surface':'#FFFFFF','--surface-low':'#ECFCCB','--surface-container':'#D9F99D','--surface-high':'#BEF264','--on-surface-variant':'#3F6212','--outline':'#1A2E05','--outline-variant':'rgba(26,46,5,0.35)','--error':'#B91C1C'}},
   SAKURA_YORU:{id:'SAKURA_YORU',displayName:'Sakura Yoru',subtitle:'Malam sakura: pink lembut & ungu di latar gelap',isCartoon:true,isDark:true,swatches:['#F9A8D4','#C084FC','#FDA4AF'],vars:{'--primary':'#F9A8D4','--on-primary':'#3B0A2A','--primary-container':'#831843','--on-primary-container':'#FCE7F3','--secondary':'#C084FC','--on-secondary':'#3B0764','--secondary-container':'#6B21A8','--on-secondary-container':'#F3E8FF','--tertiary':'#FDA4AF','--bg':'#1E1220','--on-bg':'#FDF2F8','--surface':'#2A1A28','--surface-low':'#1E1220','--surface-container':'#3B2340','--surface-high':'#4A2C4E','--on-surface-variant':'#E9D5FF','--outline':'#F9A8D4','--outline-variant':'rgba(249,168,212,0.35)','--error':'#F87171'}},
   HUJAN_TOKYO:{id:'HUJAN_TOKYO',displayName:'Hujan Tokyo',subtitle:'Biru hujan, abu langit & ungu senja yang kalem',isCartoon:false,isDark:true,swatches:['#38BDF8','#818CF8','#94A3B8'],vars:{'--primary':'#38BDF8','--on-primary':'#082F49','--primary-container':'#0C4A6E','--on-primary-container':'#E0F2FE','--secondary':'#818CF8','--on-secondary':'#1E1B4B','--secondary-container':'#312E81','--on-secondary-container':'#E0E7FF','--tertiary':'#94A3B8','--bg':'#0F172A','--on-bg':'#E2E8F0','--surface':'#1E293B','--surface-low':'#0F172A','--surface-container':'#273449','--surface-high':'#334155','--on-surface-variant':'#94A3B8','--outline':'#38BDF8','--outline-variant':'rgba(56,189,248,0.3)','--error':'#F87171'}},
-  KERTAS_SEPIA:{id:'KERTAS_SEPIA',displayName:'Kertas Sepia',subtitle:'Kertas tua, cokelat tinta & abu hangat untuk baca panjang',isCartoon:false,isDark:false,swatches:['#92400E','#B45309','#57534E'],vars:{'--primary':'#92400E','--on-primary':'#FFFFFF','--primary-container':'#F5E6C8','--on-primary-container':'#451A03','--secondary':'#B45309','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#57534E','--bg':'#F5EFE6','--on-bg':'#3F2D20','--surface':'#FFFBEB','--surface-low':'#F5EFE6','--surface-container':'#EDE3D3','--surface-high':'#E0D3BC','--on-surface-variant':'#57534E','--outline':'#78716C','--outline-variant':'rgba(87,83,78,0.35)','--error':'#DC2626'}},
-  AMAZON:{id:'AMAZON',displayName:'Amazon',subtitle:'Oranye khas Amazon, biru navy & biru tautan',isCartoon:false,isDark:false,swatches:['#FF9900','#232F3E','#146EB4'],vars:{'--primary':'#FF9900','--on-primary':'#131921','--primary-container':'#FFE8CC','--on-primary-container':'#7C2D12','--secondary':'#232F3E','--on-secondary':'#FFFFFF','--secondary-container':'#D5DBDB','--on-secondary-container':'#131921','--tertiary':'#146EB4','--bg':'#EAEDED','--on-bg':'#131921','--surface':'#FFFFFF','--surface-low':'#F1F3F3','--surface-container':'#EAEDED','--surface-high':'#D5DBDB','--on-surface-variant':'#565959','--outline':'#131921','--outline-variant':'rgba(19,25,33,0.3)','--error':'#B12704'}}
+  KERTAS_SEPIA:{id:'KERTAS_SEPIA',displayName:'Kertas Sepia',subtitle:'Kertas tua, cokelat tinta & abu hangat untuk baca panjang',isCartoon:false,isDark:false,swatches:['#92400E','#B45309','#57534E'],vars:{'--primary':'#92400E','--on-primary':'#FFFFFF','--primary-container':'#F5E6C8','--on-primary-container':'#451A03','--secondary':'#B45309','--on-secondary':'#FFFFFF','--secondary-container':'#FEF3C7','--on-secondary-container':'#78350F','--tertiary':'#57534E','--bg':'#F5EFE6','--on-bg':'#3F2D20','--surface':'#FFFBEB','--surface-low':'#F5EFE6','--surface-container':'#EDE3D3','--surface-high':'#E0D3BC','--on-surface-variant':'#57534E','--outline':'#78716C','--outline-variant':'rgba(87,83,78,0.35)','--error':'#B91C1C'}},
+  ORANGE_NAVY:{id:'ORANGE_NAVY',displayName:'Oranye Pelabuhan',subtitle:'Oranye hangat dan biru navy untuk layar terang',isCartoon:false,isDark:false,swatches:['#9A4A00','#232F3E','#FF9900'],vars:{'--primary':'#9A4A00','--on-primary':'#FFFFFF','--primary-container':'#FFE8CC','--on-primary-container':'#7C2D12','--secondary':'#232F3E','--on-secondary':'#FFFFFF','--secondary-container':'#D5DBDB','--on-secondary-container':'#131921','--tertiary':'#146EB4','--bg':'#EAEDED','--on-bg':'#131921','--surface':'#FFFFFF','--surface-low':'#F1F3F3','--surface-container':'#EAEDED','--surface-high':'#D5DBDB','--on-surface-variant':'#565959','--outline':'#131921','--outline-variant':'rgba(19,25,33,0.3)','--error':'#B12704'}}
 };
 const THEME_LIST=Object.values(THEMES);
 
@@ -831,18 +868,18 @@ const THEME_LIST=Object.values(THEMES);
    PROVIDER PRESETS
    ======================================== */
 window.PROVIDERS = [
-{id:'gmail',name:'Gmail',domains:['gmail.com','googlemail.com'],imapHost:'imap.gmail.com',imapPort:993,imapSecure:true,smtpHost:'smtp.gmail.com',smtpPort:465,smtpSecure:true,notes:'App Password may be required.'},
+{id:'gmail',name:'Gmail',domains:['gmail.com','googlemail.com'],imapHost:'imap.gmail.com',imapPort:993,imapSecure:true,smtpHost:'smtp.gmail.com',smtpPort:465,smtpSecure:true,notes:'Mungkin perlu kata sandi aplikasi (App Password).'},
 {id:'outlook',name:'Outlook / Hotmail',domains:['outlook.com','hotmail.com','live.com'],imapHost:'outlook.office365.com',imapPort:993,imapSecure:true,smtpHost:'smtp.office365.com',smtpPort:587,smtpSecure:false},
-{id:'icloud',name:'iCloud',domains:['icloud.com','me.com','mac.com'],imapHost:'imap.mail.me.com',imapPort:993,imapSecure:true,smtpHost:'smtp.mail.me.com',smtpPort:587,smtpSecure:false,notes:'Apple app-specific password required.'},
+{id:'icloud',name:'iCloud',domains:['icloud.com','me.com','mac.com'],imapHost:'imap.mail.me.com',imapPort:993,imapSecure:true,smtpHost:'smtp.mail.me.com',smtpPort:587,smtpSecure:false,notes:'Perlu kata sandi khusus aplikasi dari Apple.'},
 {id:'yahoo-jp',name:'Yahoo! JAPAN',domains:['yahoo.co.jp'],imapHost:'imap.mail.yahoo.co.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.mail.yahoo.co.jp',smtpPort:465,smtpSecure:true},
 {id:'yahoo-com',name:'Yahoo Mail',domains:['yahoo.com'],imapHost:'imap.mail.yahoo.com',imapPort:993,imapSecure:true,smtpHost:'smtp.mail.yahoo.com',smtpPort:465,smtpSecure:true},
 {id:'ttcn',name:'TTCN',domains:['mx3.ttcn.ne.jp','mx6.ttcn.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'dti',name:'DTI',domains:['dti.ne.jp','dti2.ne.jp','fides.dti.ne.jp','mars.dti.ne.jp','zephyr.dti.ne.jp','river.dti.ne.jp','aurora.dti.ne.jp','mica.dti.ne.jp','vesta.dti.ne.jp','saturn.dti.ne.jp','sky.dti2.ne.jp','snow.dti2.ne.jp'],matchSubdomains:true,imapHost:'imap.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'jcom',name:'J:COM / ZAQ',domains:['jcom.zaq.ne.jp'],imapHost:'imap.jcom.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtpa.jcom.zaq.ne.jp',smtpPort:465,smtpSecure:true},
-{id:'zaq',name:'ZAQ / TANET',domains:['oct.zaq.ne.jp','tanet.ne.jp','zaq.ne.jp'],matchSubdomains:true,imapHost:'imap-f.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'imap-f.zaq.ne.jp is a candidate for oct.zaq.ne.jp and used for TANET/ZAQ regional manuals.'},
+{id:'zaq',name:'ZAQ / TANET',domains:['oct.zaq.ne.jp','tanet.ne.jp','zaq.ne.jp'],matchSubdomains:true,imapHost:'imap-f.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'imap-f.zaq.ne.jp adalah kandidat untuk oct.zaq.ne.jp dan dipakai pada panduan regional TANET/ZAQ.'},
 {id:'tcn-catv',name:'Tokyo Cable Network (TCN)',domains:['tcn-catv.ne.jp'],imapHost:'imap.tcn-catv.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'dream',name:'Dream.jp',domains:['dream.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
-{id:'mb-point',name:'MB Point',domains:['mb.point.ne.jp','mh.point.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true,notes:'Server mapping needs confirmation with MB Point.'},
+{id:'mb-point',name:'MB Point',domains:['mb.point.ne.jp','mh.point.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true,notes:'Pemetaan server perlu dikonfirmasi ke MB Point.'},
 {id:'biglobe',name:'BIGLOBE',domains:['biglobe.ne.jp'],imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'ocn',name:'OCN',domains:['ocn.ne.jp'],imapHost:'imap.ocn.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.ocn.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'so-net',name:'So-net',domains:['so-net.ne.jp'],imapHost:'imap.so-net.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.so-net.ne.jp',smtpPort:465,smtpSecure:true},
@@ -851,48 +888,48 @@ window.PROVIDERS = [
 {id:'katch',name:'KATCH',domains:['katch.ne.jp'],imapHost:'imap.katch.ne.jp',imapPort:993,imapSecure:true,smtpHost:'imap.katch.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'btv',name:'BTV',domains:['btvm.ne.jp'],imapHost:'imap.btvm.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.btvm.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'mineo',name:'mineo',domains:['mineo.jp'],imapHost:'imaps.mineo.jp',imapPort:993,imapSecure:true,smtpHost:'smtps.mineo.jp',smtpPort:465,smtpSecure:true},
-{id:'t-online',name:'T-Online / Telekom',domains:['t-online.de','magenta.de'],imapHost:'secureimap.t-online.de',imapPort:993,imapSecure:true,smtpHost:'securesmtp.t-online.de',smtpPort:465,smtpSecure:true,notes:'Use your email program password, not your normal Telekom login password. Since Nov 2026, Telekom restricts IMAP/POP3 access to Germany, Austria and Switzerland — logins from other countries or from cloud servers (e.g. Railway) may be blocked by Telekom.'},
-{id:'web-de',name:'WEB.DE',domains:['web.de'],imapHost:'imap.web.de',imapPort:993,imapSecure:true,smtpHost:'smtp.web.de',smtpPort:587,smtpSecure:false,notes:'Enable IMAP access in WEB.DE account settings.'},
-{id:'web-de-com',name:'WEB.DE (web.de.com)',domains:['web.de.com'],imapHost:'imap.web.de',imapPort:993,imapSecure:true,smtpHost:'smtp.web.de',smtpPort:587,smtpSecure:false,notes:'Server mapping is unverified. Confirm that this domain is hosted by WEB.DE.'},
-{id:'gmx-de',name:'GMX Germany',domains:['gmx.de','gmx.net'],imapHost:'imap.gmx.net',imapPort:993,imapSecure:true,smtpHost:'mail.gmx.net',smtpPort:465,smtpSecure:true,notes:'Enable IMAP access in GMX account settings.'},
-{id:'gmx-com',name:'GMX International',domains:['gmx.com'],imapHost:'imap.gmx.com',imapPort:993,imapSecure:true,smtpHost:'mail.gmx.com',smtpPort:465,smtpSecure:true,notes:'Enable IMAP access in GMX account settings.'},
-{id:'online-de',name:'online.de',domains:['online.de'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Server settings need confirmation from the email provider.'},
+{id:'t-online',name:'T-Online / Telekom',domains:['t-online.de','magenta.de'],imapHost:'secureimap.t-online.de',imapPort:993,imapSecure:true,smtpHost:'securesmtp.t-online.de',smtpPort:465,smtpSecure:true,notes:'Gunakan kata sandi program email, bukan kata sandi login Telekom biasa. Sejak November 2026, Telekom membatasi akses IMAP/POP3 ke Jerman, Austria, dan Swiss. Login dari negara lain atau server cloud (misalnya Railway) dapat diblokir Telekom.'},
+{id:'web-de',name:'WEB.DE',domains:['web.de'],imapHost:'imap.web.de',imapPort:993,imapSecure:true,smtpHost:'smtp.web.de',smtpPort:587,smtpSecure:false,notes:'Aktifkan akses IMAP di pengaturan akun WEB.DE.'},
+{id:'web-de-com',name:'WEB.DE (web.de.com)',domains:['web.de.com'],imapHost:'imap.web.de',imapPort:993,imapSecure:true,smtpHost:'smtp.web.de',smtpPort:587,smtpSecure:false,notes:'Pemetaan server belum terverifikasi. Pastikan domain ini dihosting WEB.DE.'},
+{id:'gmx-de',name:'GMX Germany',domains:['gmx.de','gmx.net'],imapHost:'imap.gmx.net',imapPort:993,imapSecure:true,smtpHost:'mail.gmx.net',smtpPort:465,smtpSecure:true,notes:'Aktifkan akses IMAP di pengaturan akun GMX.'},
+{id:'gmx-com',name:'GMX International',domains:['gmx.com'],imapHost:'imap.gmx.com',imapPort:993,imapSecure:true,smtpHost:'mail.gmx.com',smtpPort:465,smtpSecure:true,notes:'Aktifkan akses IMAP di pengaturan akun GMX.'},
+{id:'online-de',name:'online.de',domains:['online.de'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Pengaturan server perlu dikonfirmasi ke provider email.'},
 {id:'toukai',name:'Toukai',domains:['toukai.me'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'kanto',name:'Kanto',domains:['kanto.me'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
-{id:'cty-net',name:'CTY-NET',domains:['m5.cty-net.ne.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'IMAP server needs confirmation from CTY.'},
+{id:'cty-net',name:'CTY-NET',domains:['m5.cty-net.ne.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Server IMAP perlu dikonfirmasi ke CTY.'},
 {id:'nir',name:'FamilyNet / NIR',domains:['pwt.nir.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'sunbathe',name:'Sunbathe',domains:['sunbathe.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
-{id:'384',name:'384.jp',domains:['384.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'MX is mx.mose-mail.jp; IMAP/SMTP not confirmed.'},
+{id:'384',name:'384.jp',domains:['384.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'MX adalah mx.mose-mail.jp; IMAP/SMTP belum terkonfirmasi.'},
 {id:'actinc',name:'ACTINC',domains:['actinc.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'bb4u',name:'BB4U',domains:['pycm.bb4u.ne.jp'],imapHost:'mbox.mose-mail.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.mose-mail.jp',smtpPort:465,smtpSecure:true},
 {id:'heavytees',name:'Heavytees',domains:['heavytees.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
-{id:'mesh',name:'BIGLOBE MESH',domains:['mesh.ne.jp'],matchSubdomains:true,imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true,notes:'Legacy MESH accounts may require completed BIGLOBE migration.'},
+{id:'mesh',name:'BIGLOBE MESH',domains:['mesh.ne.jp'],matchSubdomains:true,imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true,notes:'Akun MESH lama mungkin harus menyelesaikan migrasi BIGLOBE.'},
 {id:'smilewedding',name:'Smile Wedding',domains:['smilewedding.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'soutbank',name:'Soutbank',domains:['soutbank.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
-{id:'rakuten',name:'Rakuten',domains:['rakuten.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Mailbox service not confirmed for this domain.'},
+{id:'rakuten',name:'Rakuten',domains:['rakuten.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Layanan kotak surat belum terkonfirmasi untuk domain ini.'},
 {id:'speednet',name:'Speednet',domains:['spn1.speednet.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true},
-{id:'em-net',name:'e-mansion / EM-NET',domains:['ce.em-net.ne.jp'],imapHost:'imap.em-net.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.ce.em-net.ne.jp',smtpPort:465,smtpSecure:true,notes:'Confirm the SMTP server name for your account.'},
-{id:'kcn-m4',name:'KCN m4',domains:['m4.kcn.ne.jp'],imapHost:'m4.kcn.ne.jp',imapPort:993,imapSecure:true,smtpHost:'m4.kcn.ne.jp',smtpPort:465,smtpSecure:true,notes:'Example server only. Confirm against your KCN registration details.'},
+{id:'em-net',name:'e-mansion / EM-NET',domains:['ce.em-net.ne.jp'],imapHost:'imap.em-net.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.ce.em-net.ne.jp',smtpPort:465,smtpSecure:true,notes:'Konfirmasikan nama server SMTP untuk akun Anda.'},
+{id:'kcn-m4',name:'KCN m4',domains:['m4.kcn.ne.jp'],imapHost:'m4.kcn.ne.jp',imapPort:993,imapSecure:true,smtpHost:'m4.kcn.ne.jp',smtpPort:465,smtpSecure:true,notes:'Ini hanya contoh server. Cocokkan dengan data pendaftaran KCN Anda.'},
 {id:'enjoy',name:'ENJOY',domains:['enjoy.ne.jp'],imapHost:'imaps.enjoy.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtps.enjoy.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'stupid',name:'Stupid.jp',domains:['stupid.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
 {id:'myad',name:'BIGLOBE Myad',domains:['myad.jp'],imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true},
-{id:'mjct',name:'MJCT',domains:['mjct.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Custom IMAP server required; no authoritative public IMAP hostname confirmed.'},
+{id:'mjct',name:'MJCT',domains:['mjct.co.jp'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Perlu server IMAP khusus; belum ada nama host IMAP publik yang terkonfirmasi.'},
 {id:'plala',name:'Plala',domains:['plala.or.jp'],matchSubdomains:true,imapHost:'imap.plala.or.jp',imapPort:993,imapSecure:true,smtpHost:'secure.plala.or.jp',smtpPort:465,smtpSecure:true},
 {id:'eonet',name:'eo / eonet',domains:['eonet.ne.jp'],matchSubdomains:true,imapHost:'imaps.eonet.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtps.eonet.ne.jp',smtpPort:465,smtpSecure:true},
-{id:'bb-excite',name:'BB.excite Mail',domains:['sky.bbexcite.jp','star.bbexcite.jp','love.bbexcite.jp','happy.bbexcite.jp','dream.bbexcite.jp','mail.bbexcite.jp'],imapHost:'mbox.mose-mail.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.mose-mail.jp',smtpPort:465,smtpSecure:true,notes:'Existing BB.excite Mail accounts.'},
-{id:'t-com',name:'@T COM',domains:['t-com.ne.jp'],matchSubdomains:true,imapHost:'imaps.t-com.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtps.t-com.ne.jp',smtpPort:465,smtpSecure:true,notes:'IMAP requires a prior mail specification change/activation.'},
-{id:'iijmio',name:'IIJmio Safety Mail',domains:['iijmio-mail.jp','mio.jp','miomio.jp','miobox.jp','e23.jp','x-il.jp'],imapHost:'imap.iijmio-mail.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.iijmio-mail.jp',smtpPort:465,smtpSecure:true,notes:'Requires an active IIJmio Safety Mail account.'},
-{id:'iij4u',name:'IIJ4U',domains:['iij4u.or.jp'],imapHost:'imap.iij4u.or.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.iij4u.or.jp',smtpPort:465,smtpSecure:true,notes:'Legacy IIJ4U email service.'},
+{id:'bb-excite',name:'BB.excite Mail',domains:['sky.bbexcite.jp','star.bbexcite.jp','love.bbexcite.jp','happy.bbexcite.jp','dream.bbexcite.jp','mail.bbexcite.jp'],imapHost:'mbox.mose-mail.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.mose-mail.jp',smtpPort:465,smtpSecure:true,notes:'Untuk akun BB.excite Mail yang sudah ada.'},
+{id:'t-com',name:'@T COM',domains:['t-com.ne.jp'],matchSubdomains:true,imapHost:'imaps.t-com.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtps.t-com.ne.jp',smtpPort:465,smtpSecure:true,notes:'IMAP memerlukan perubahan spesifikasi atau aktivasi email terlebih dahulu.'},
+{id:'iijmio',name:'IIJmio Safety Mail',domains:['iijmio-mail.jp','mio.jp','miomio.jp','miobox.jp','e23.jp','x-il.jp'],imapHost:'imap.iijmio-mail.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.iijmio-mail.jp',smtpPort:465,smtpSecure:true,notes:'Perlu akun IIJmio Safety Mail yang aktif.'},
+{id:'iij4u',name:'IIJ4U',domains:['iij4u.or.jp'],imapHost:'imap.iij4u.or.jp',imapPort:993,imapSecure:true,smtpHost:'mbox.iij4u.or.jp',smtpPort:465,smtpSecure:true,notes:'Layanan email IIJ4U lama.'},
 {id:'asahi-net',name:'ASAHI Net',domains:['asahi-net.or.jp','asahinet.jp','asahi-net.co.jp'],imapHost:'imap.asahi-net.jp',imapPort:993,imapSecure:true,smtpHost:'mail.asahi-net.or.jp',smtpPort:465,smtpSecure:true},
 {id:'tikitiki',name:'TikiTiki',domains:['tiki.ne.jp','et.tiki.ne.jp','wt.tiki.ne.jp'],matchSubdomains:true,imapHost:'mail.tiki.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.tiki.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'interlink-mail',name:'INTERLINK Mail',domains:['imail.moe','imail.earth'],imapHost:'imail.moe',imapPort:993,imapSecure:true,smtpHost:'imail.moe',smtpPort:587,smtpSecure:false},
-{id:'kcn',name:'KCN (account-specific)',domains:['kcn.jp','kcn.ne.jp'],matchSubdomains:true,imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Server address varies by account.'},
-{id:'docomo',name:'NTT Docomo Mail',domains:['docomo.ne.jp'],imapHost:'imap.spmode.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.spmode.ne.jp',smtpPort:465,smtpSecure:true,notes:'Requires d account ID and IMAP-specific password.'},
+{id:'kcn',name:'KCN (account-specific)',domains:['kcn.jp','kcn.ne.jp'],matchSubdomains:true,imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Alamat server berbeda untuk tiap akun.'},
+{id:'docomo',name:'NTT Docomo Mail',domains:['docomo.ne.jp'],imapHost:'imap.spmode.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.spmode.ne.jp',smtpPort:465,smtpSecure:true,notes:'Perlu ID akun d dan kata sandi khusus IMAP.'},
 {id:'softbank',name:'SoftBank E-Mail(i)',domains:['i.softbank.jp'],imapHost:'imap.softbank.jp',imapPort:993,imapSecure:true,smtpHost:'smtp.softbank.jp',smtpPort:465,smtpSecure:true},
 {id:'ymobile',name:'Y!mobile Mail',domains:['yahoo.ne.jp'],imapHost:'ymobileimap.mail.yahoo.ne.jp',imapPort:993,imapSecure:true,smtpHost:'ymobilesmtp.mail.yahoo.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'rakumail',name:'Rakuten Mobile RakuMail',domains:['rakumail.jp'],imapHost:'mail.rakumail.jp',imapPort:993,imapSecure:true,smtpHost:'mail.rakumail.jp',smtpPort:465,smtpSecure:true},
-{id:'au-mail',name:'au Mail / ezweb',domains:['ezweb.ne.jp','au.com'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Obtain account-specific IMAP/SMTP host from au My Page.'},
-{id:'manual',name:'Lainnya / Manual (Auto-Detect)',domains:[],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true}
+{id:'au-mail',name:'au Mail / ezweb',domains:['ezweb.ne.jp','au.com'],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'Ambil host IMAP/SMTP khusus akun Anda dari au My Page.'},
+{id:'manual',name:'Lainnya / Manual (Deteksi Otomatis)',domains:[],imapHost:'',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true}
 ];
 
 window.detectProvider=function(email){
@@ -917,7 +954,7 @@ const state={
   searchMode:false,searchQuery:'',searchScope:'CURRENT',searchIncludeBody:false,searchDurationMs:0,
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),
-  page:1,pageSize:30,totalMessages:0,totalPages:0,
+  page:1,pageSize:30,totalMessages:0,totalPages:0,syncFailed:false,
   themeId:'CARTOON_POP',selectedAvatarColor:AVATAR_COLORS[0]
 };
 
@@ -946,6 +983,38 @@ function toast(message){
   clearTimeout(toast.timer);
   toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3600);
 }
+let lastFocusedBeforeModal=null;
+function modalFocusables(el){
+  return [...el.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+    .filter(x=>x.offsetParent!==null||x===document.activeElement);
+}
+function showModal(id){
+  const el=$(id);if(!el)return;
+  lastFocusedBeforeModal=document.activeElement;
+  el.classList.remove('hidden');
+  const first=modalFocusables(el)[0];
+  if(first)setTimeout(()=>first.focus(),30);
+}
+function hideModal(id){
+  const el=$(id);if(!el)return;
+  el.classList.add('hidden');
+  if(lastFocusedBeforeModal&&document.contains(lastFocusedBeforeModal))lastFocusedBeforeModal.focus();
+  lastFocusedBeforeModal=null;
+}
+function openModalId(){
+  return ['providerModal','composeModal','themeModal'].find(id=>!$(id).classList.contains('hidden'))||null;
+}
+document.addEventListener('keydown',e=>{
+  const id=openModalId();
+  if(!id)return;
+  if(e.key==='Escape'){e.preventDefault();goBackOr(()=>hideModal(id));return}
+  if(e.key!=='Tab')return;
+  const items=modalFocusables($(id));
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
 function formatShortTime(d){
   if(!d)return '';
   try{
@@ -975,9 +1044,10 @@ function colorForString(str){
 }
 
 /* ========================================
-   18-THEME ENGINE
+   THEME ENGINE
    ======================================== */
 function applyThemeById(themeId){
+  if(themeId==='AMAZON')themeId='ORANGE_NAVY';
   let t=THEMES[themeId]||THEMES.CARTOON_POP;
   state.themeId=t.id;
   if(t.id==='SYSTEM'){
@@ -988,9 +1058,6 @@ function applyThemeById(themeId){
   root.dataset.dark=t.isDark?'true':'false';
   for(const [k,v] of Object.entries(t.vars||{}))root.style.setProperty(k,v);
   localStorage.setItem('danke_v3_theme',state.themeId);
-  const isAmazon=state.themeId==='AMAZON';
-  document.querySelectorAll('.amazon-brand').forEach(el=>el.classList.toggle('show',isAmazon));
-  document.querySelectorAll('[data-danke-brand]').forEach(el=>el.classList.toggle('hidden',isAmazon));
   const metaTheme=document.querySelector('meta[name="theme-color"]');
   if(metaTheme&&t.vars?.['--primary'])metaTheme.setAttribute('content',t.vars['--primary']);
   renderThemeGrid();
@@ -998,16 +1065,21 @@ function applyThemeById(themeId){
 function renderThemeGrid(){
   const grid=$('themeGrid');
   if(!grid)return;
-  grid.innerHTML=THEME_LIST.map(t=>{
+  const identityIds=['CARTOON_POP','LIGHT','DARK','SYSTEM'];
+  const groups=[
+    {label:'Identitas Danke Mail',items:THEME_LIST.filter(t=>identityIds.includes(t.id))},
+    {label:'Variasi',items:THEME_LIST.filter(t=>!identityIds.includes(t.id))}
+  ];
+  grid.innerHTML=groups.map(g=>`<div class="theme-group-label">${esc(g.label)}</div>`+g.items.map(t=>{
     const active=state.themeId===t.id;
-    return `<button type="button" class="theme-card ${active?'active':''}" data-theme-id="${t.id}">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <strong style="font-size:13.5px">${esc(t.displayName)}${active?' ✓':''}</strong>
-        <div class="swatch-row">${t.swatches.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>
-      </div>
-      <span style="font-size:11.5px;opacity:.82">${esc(t.subtitle)}</span>
+    return `<button type="button" class="theme-card ${active?'active':''}" data-theme-id="${t.id}" aria-pressed="${active?'true':'false'}">
+      <span class="theme-card-head">
+        <strong class="theme-card-name">${esc(t.displayName)}${active?' ✓':''}</strong>
+        <span class="swatch-row" aria-hidden="true">${t.swatches.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</span>
+      </span>
+      <span class="theme-card-subtitle">${esc(t.subtitle)}</span>
     </button>`;
-  }).join('');
+  }).join('')).join('');
   grid.querySelectorAll('[data-theme-id]').forEach(btn=>btn.addEventListener('click',()=>{
     applyThemeById(btn.dataset.themeId);
     const chosen=THEMES[btn.dataset.themeId];
@@ -1017,11 +1089,10 @@ function renderThemeGrid(){
 function openThemeModal(){
   renderThemeGrid();
   if($('themeModal').classList.contains('hidden'))pushUiHistory('themeModal');
-  $('themeModal').classList.remove('hidden');
+  showModal('themeModal');
 }
 applyThemeById(localStorage.getItem('danke_v3_theme')||'CARTOON_POP');
 $('themeBtn').onclick=openThemeModal;
-$('quickThemeBtn').onclick=openThemeModal;
 $('loginThemeBtn').onclick=openThemeModal;
 
 /* ========================================
@@ -1082,28 +1153,33 @@ function setManualExpanded(open){
   manualExpanded=Boolean(open);
   $('manualServerBody').classList.toggle('hidden',!manualExpanded);
   $('manualToggleArrow').textContent=manualExpanded?'▴':'▾';
+  $('manualToggleBtn').setAttribute('aria-expanded',String(manualExpanded));
 }
 setManualExpanded(false);
 $('manualToggleBtn').onclick=()=>setManualExpanded(!manualExpanded);
 
 function renderAvatarColorDots(){
   const box=$('avatarColorDots');
-  box.innerHTML=AVATAR_COLORS.map(c=>`<button type="button" class="color-dot ${state.selectedAvatarColor===c?'active':''}" data-av-color="${c}" style="background:${c}">${state.selectedAvatarColor===c?'✓':''}</button>`).join('');
+  box.innerHTML=AVATAR_COLORS.map(c=>`<button type="button" class="color-dot ${state.selectedAvatarColor===c?'active':''}" data-av-color="${c}" style="background:${c}" aria-label="Warna profil ${c}" aria-pressed="${state.selectedAvatarColor===c?'true':'false'}">${state.selectedAvatarColor===c?'<span aria-hidden="true">✓</span>':''}</button>`).join('');
   box.querySelectorAll('[data-av-color]').forEach(b=>b.onclick=()=>{state.selectedAvatarColor=b.dataset.avColor;renderAvatarColorDots()});
 }
 renderAvatarColorDots();
 
 $('togglePwdBtn').onclick=()=>{
   const inp=$('password');
-  inp.type=inp.type==='password'?'text':'password';
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  $('togglePwdBtn').setAttribute('aria-pressed',String(show));
+  $('togglePwdBtn').setAttribute('aria-label',show?'Sembunyikan kata sandi':'Tampilkan kata sandi');
+  $('togglePwdBtn').title=show?'Sembunyikan kata sandi':'Tampilkan kata sandi';
 };
 $('loginBackBtn').onclick=()=>{if(activeAccount())goBackOr(() => showDashboard())};
 
 function syncSecurityChips(){
   const imapSec=$('imapSecure').value==='true';
-  $('imapSecChips').querySelectorAll('[data-imap-sec]').forEach(b=>b.classList.toggle('active',(b.dataset.imapSec==='true')===imapSec));
+  $('imapSecChips').querySelectorAll('[data-imap-sec]').forEach(b=>{const on=(b.dataset.imapSec==='true')===imapSec;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
   const smtpSec=$('smtpSecure').value==='true';
-  $('smtpSecChips').querySelectorAll('[data-smtp-sec]').forEach(b=>b.classList.toggle('active',(b.dataset.smtpSec==='true')===smtpSec));
+  $('smtpSecChips').querySelectorAll('[data-smtp-sec]').forEach(b=>{const on=(b.dataset.smtpSec==='true')===smtpSec;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
 $('imapSecChips').querySelectorAll('[data-imap-sec]').forEach(b=>b.onclick=()=>{
   const isSsl=b.dataset.imapSec==='true';
@@ -1130,7 +1206,7 @@ function extractEmailDomain(email){
 function setProviderNote(text,status=''){
   const note=$('providerNote');
   if(!note)return;
-  note.innerHTML=`<span>${esc(text)}</span>`;
+  const noteText=$('providerNoteText');if(noteText)noteText.textContent=text;
   note.classList.remove('detecting','detected','not-found');
   if(status)note.classList.add(status);
 }
@@ -1142,7 +1218,7 @@ function renderImapCandidates(candidates){
   const curHost=$('imapHost').value.trim().toLowerCase(),curPort=Number($('imapPort').value)||993;
   box.innerHTML=candidates.map((c,i)=>{
     const active=c.host.toLowerCase()===curHost&&Number(c.port)===curPort;
-    return `<button type="button" class="candidate-chip ${active?'active':''}" data-imap-cand="${i}">${esc(c.host)}:${esc(c.port)} (${c.secure!==false?'SSL':'STARTTLS'})</button>`;
+    return `<button type="button" class="candidate-chip ${active?'active':''}" data-imap-cand="${i}" aria-pressed="${active?'true':'false'}">${esc(c.host)}:${esc(c.port)} (${c.secure!==false?'SSL':'STARTTLS'})</button>`;
   }).join('');
   box.classList.remove('hidden');
   box.querySelectorAll('[data-imap-cand]').forEach(btn=>btn.onclick=()=>{
@@ -1159,7 +1235,7 @@ function renderSmtpCandidates(candidates){
   const curHost=$('smtpHost').value.trim().toLowerCase(),curPort=Number($('smtpPort').value)||465;
   box.innerHTML=candidates.map((c,i)=>{
     const active=c.host.toLowerCase()===curHost&&Number(c.port)===curPort;
-    return `<button type="button" class="candidate-chip ${active?'active':''}" data-smtp-cand="${i}">${esc(c.host)}:${esc(c.port)} (${c.secure!==false?'SSL':'STARTTLS'})</button>`;
+    return `<button type="button" class="candidate-chip ${active?'active':''}" data-smtp-cand="${i}" aria-pressed="${active?'true':'false'}">${esc(c.host)}:${esc(c.port)} (${c.secure!==false?'SSL':'STARTTLS'})</button>`;
   }).join('');
   box.classList.remove('hidden');
   box.querySelectorAll('[data-smtp-cand]').forEach(btn=>btn.onclick=()=>{
@@ -1198,9 +1274,9 @@ function applyAutoDetectResult(data,provider,forceOverwrite=false){
   const parts=[];
   if(hasImap&&(shouldSetImap||!presetHasImap))parts.push(`IMAP: ${data.imap.host}:${data.imap.port||993} (${data.imap.secure!==false?'SSL/TLS':'STARTTLS'})`);
   else if(presetHasImap)parts.push(`IMAP preset: ${provider.imapHost}`);
-  if(hasSmtp)parts.push(`SMTP: ${data.smtp.host}:${data.smtp.port||465} (${data.smtp.secure!==false?'SSL/TLS':'STARTTLS'})${data.smtp.inferred?' · DNS fallback':''}`);
-  const via=data.sourceLabel?` · via ${data.sourceLabel}`:'';
-  setProviderNote(`Auto-detect${provInfo}: ${parts.join(' · ')}${via}`,'detected');
+  if(hasSmtp)parts.push(`SMTP: ${data.smtp.host}:${data.smtp.port||465} (${data.smtp.secure!==false?'SSL/TLS':'STARTTLS'})${data.smtp.inferred?' · cadangan DNS':''}`);
+  const via=data.sourceLabel?` · melalui ${data.sourceLabel}`:'';
+  setProviderNote(`Deteksi otomatis${provInfo}: ${parts.join(' · ')}${via}`,'detected');
   renderImapCandidates(presetHasImap&&!forceOverwrite?[]:(data.candidates||[]));
   renderSmtpCandidates(data.smtpCandidates||[]);
   if((data.candidates||[]).length>1||(data.smtpCandidates||[]).length>1)setManualExpanded(true);
@@ -1241,7 +1317,7 @@ async function runAutoDetect(email,{force=false,forceOverwrite=false}={}){
     return data;
   }catch(err){
     if(err.name==='AbortError'||seq!==autoDetectSeq)return null;
-    setProviderNote(`Auto-detect gagal (${err.message||'network error'}). Silakan isi di Pengaturan Server Manual.`,'not-found');
+    setProviderNote(`Deteksi otomatis gagal (${err.message||'jaringan bermasalah'}). Silakan isi di Pengaturan Server Manual.`,'not-found');
     if(force)toast(err.message||'Gagal mendeteksi server.');
     return null;
   }finally{
@@ -1260,7 +1336,7 @@ function fillProviderSelect(){
 function selectedProvider(){return window.PROVIDERS.find(p=>p.id===$('provider').value)||window.PROVIDERS[window.PROVIDERS.length-1]}
 function updateProviderPickerDisplay(p){
   $('providerPickerName').textContent=p?.name||'Pilih Provider Email';
-  $('providerPickerDomains').textContent=(p?.domains&&p.domains.length)?p.domains.slice(0,3).join(', '):'Auto-deteksi atau konfigurasi manual IMAP & SMTP';
+  $('providerPickerDomains').textContent=(p?.domains&&p.domains.length)?p.domains.slice(0,3).join(', '):'Deteksi otomatis atau konfigurasi manual IMAP dan SMTP';
 }
 function applyProvider(p){
   if(!p)return;
@@ -1277,10 +1353,10 @@ function renderProviderModalList(q=''){
   const curId=$('provider').value;
   $('providerModalList').innerHTML=list.map(p=>{
     const active=p.id===curId;
-    const doms=(p.domains||[]).length?p.domains.slice(0,3).join(', '):'Pengaturan manual / auto-detect';
-    return `<button type="button" class="nav-item ${active?'active':''}" data-pick-prov="${p.id}" style="padding:10px 12px;justify-content:space-between">
-      <div style="min-width:0"><div style="font-weight:700;font-size:13.5px">${esc(p.name)}</div><div style="font-size:11.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(doms)}</div></div>
-      ${active?'<span>✓</span>':''}
+    const doms=(p.domains||[]).length?p.domains.slice(0,3).join(', '):'Pengaturan manual atau deteksi otomatis';
+    return `<button type="button" class="nav-item provider-item ${active?'active':''}" data-pick-prov="${p.id}" aria-pressed="${active?'true':'false'}">
+      <div class="grow"><div class="provider-item-name">${esc(p.name)}</div><div class="provider-item-domains">${esc(doms)}</div></div>
+      ${active?'<span aria-hidden="true">✓</span>':''}
     </button>`;
   }).join('');
   $('providerModalList').querySelectorAll('[data-pick-prov]').forEach(btn=>btn.onclick=()=>{
@@ -1288,14 +1364,14 @@ function renderProviderModalList(q=''){
     cancelPendingAutoDetect();userEditedImap=false;userEditedSmtp=false;
     applyProvider(found);
     if(found&&!found.imapHost)setManualExpanded(true);
-    $('providerModal').classList.add('hidden');
+    hideModal('providerModal');
   });
 }
 $('providerPickerBtn').onclick=()=>{
   $('providerSearchInput').value='';
   renderProviderModalList('');
   if($('providerModal').classList.contains('hidden'))pushUiHistory('providerModal');
-  $('providerModal').classList.remove('hidden');
+  showModal('providerModal');
   setTimeout(()=>$('providerSearchInput').focus(),40);
 };
 $('providerSearchInput').addEventListener('input',e=>renderProviderModalList(e.target.value));
@@ -1393,7 +1469,7 @@ function renderAccountsSidebar(){
   const box=$('accountList');
   box.innerHTML=state.accounts.map(a=>{
     const active=a.id===state.activeId;
-    return `<button type="button" class="nav-item ${active?'active':''}" data-acc-id="${esc(a.id)}" title="${esc(a.email)}">
+    return `<button type="button" class="nav-item ${active?'active':''}" data-acc-id="${esc(a.id)}" title="${esc(a.email)}" ${active?'aria-current="true"':''}>
       <span class="account-dot" style="background:${esc(a.avatarColor||AVATAR_COLORS[0])}"></span>
       <span class="nav-item-text">${esc(a.displayName||a.email)}</span>
     </button>`;
@@ -1442,13 +1518,13 @@ function folderType(f){
 }
 function folderIconSvg(type){
   const icons={
-    inbox:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
-    sent:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>',
-    drafts:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
-    archive:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
-    spam:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
-    trash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
-    folder:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
+    inbox:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+    sent:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>',
+    drafts:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+    archive:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+    spam:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+    trash:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+    folder:'<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
   };
   return icons[type]||icons.folder;
 }
@@ -1475,8 +1551,8 @@ function renderFolders(){
   const list=$('folderList');
   list.innerHTML=state.folders.map((f,i)=>{
     const type=folderType(f),active=state.currentFolder===f.path&&!state.searchMode;
-    return `<button type="button" class="nav-item ${active?'active':''}" data-folder-idx="${i}">
-      <span style="display:flex;flex-shrink:0">${folderIconSvg(type)}</span>
+    return `<button type="button" class="nav-item ${active?'active':''}" data-folder-idx="${i}" ${active?'aria-current="page"':''}>
+      <span class="row" aria-hidden="true">${folderIconSvg(type)}</span>
       <span class="nav-item-text">${esc(friendlyFolderName(f))}</span>
     </button>`;
   }).join('');
@@ -1502,6 +1578,9 @@ function populateSearchFolderSelect(){
 function setSyncing(on){
   $('refreshBtn').disabled=on;
   $('refreshIcon').classList.toggle('spin',on);
+  const status=$('syncStatus');
+  if(status)status.textContent=on?'Menyinkronkan...':(state.syncFailed?'Sinkronisasi gagal':'Siap');
+  $('mailList').setAttribute('aria-busy',String(on));
 }
 function updatePagination(){
   const total=Number(state.totalMessages)||0,page=Number(state.page)||1,size=Number(state.pageSize)||30;
@@ -1520,8 +1599,9 @@ function setPaginationData(data){
   updatePagination();
 }
 function syncFilterChips(){
-  $('filterRow').querySelectorAll('[data-filter]').forEach(c=>c.classList.toggle('active',c.dataset.filter===state.filter));
+  $('filterRow').querySelectorAll('[data-filter]').forEach(c=>{const on=c.dataset.filter===state.filter;c.classList.toggle('active',on);c.setAttribute('aria-pressed',String(on))});
   $('toggleSelectModeBtn').classList.toggle('active',state.selectMode);
+  $('toggleSelectModeBtn').setAttribute('aria-pressed',String(state.selectMode));
   $('bulkBar').classList.toggle('hidden',!state.selectMode);
 }
 $('filterRow').querySelectorAll('[data-filter]').forEach(chip=>chip.onclick=()=>{
@@ -1557,8 +1637,8 @@ async function loadInbox(page=1,forceRefresh=false){
   if(cached){
     state.messages=cached.messages||[];setPaginationData(cached);renderMessages();return;
   }
-  setSyncing(true);
-  $('mailList').innerHTML='<div class="empty-state"><strong style="color:var(--on-bg)">Memuat pesan...</strong></div>';
+  state.syncFailed=false;setSyncing(true);
+  $('mailList').innerHTML='<div class="empty-state" role="status"><strong>Memuat pesan...</strong></div>';
   try{
     const params=new URLSearchParams({folder:state.currentFolder,page:String(state.page),limit:String(state.pageSize)});
     if(forceRefresh)params.set('refresh','1');
@@ -1568,8 +1648,9 @@ async function loadInbox(page=1,forceRefresh=false){
     setTimedCache(state.inboxCache,cacheKey,data);
     setPaginationData(data);renderMessages();
   }catch(err){
-    state.messages=[];state.totalMessages=0;state.totalPages=0;updatePagination();
-    $('mailList').innerHTML=`<div class="empty-state"><strong style="color:var(--error)">Gagal memuat email</strong><span style="font-size:12.5px">${esc(err.message)}</span></div>`;
+    state.messages=[];state.totalMessages=0;state.totalPages=0;state.syncFailed=true;updatePagination();
+    $('mailList').innerHTML=`<div class="empty-state" role="alert"><strong class="text-error">Gagal memuat email</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-inbox>Coba lagi</button></div>`;
+    $('mailList').querySelector('[data-retry-inbox]')?.addEventListener('click',()=>loadInbox(state.page,true));
   }finally{setSyncing(false)}
 }
 
@@ -1577,7 +1658,7 @@ function renderMessages(){
   const list=$('mailList');
   const items=filteredMessages();
   if(!items.length){
-    list.innerHTML='<div class="empty-state"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><strong style="color:var(--on-bg)">Tidak ada email di sini</strong><span style="font-size:12.5px">Semua pesan sudah bersih atau coba ubah filter pencarian.</span></div>';
+    list.innerHTML='<div class="empty-state" role="status"><svg aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><strong>Tidak ada email di sini</strong><span class="state-text">Semua pesan sudah bersih atau coba ubah filter pencarian.</span></div>';
     return;
   }
   list.innerHTML=items.map(m=>{
@@ -1591,33 +1672,38 @@ function renderMessages(){
     const flagged=Boolean(m.flagged)||flags.includes('\\Flagged');
     const isActive=state.activeMessageKey===key;
     const avBg=colorForString(sender.email||sender.name);
-    const snippet=sender.email?`${sender.email}`:(m.to||'');
-    return `<div class="msg-card ${unread?'unread':''} ${isActive?'selected':''}" data-msg-key="${esc(key)}" data-msg-uid="${esc(uid)}" data-msg-folder="${esc(folder)}">
-      ${state.selectMode?`<input type="checkbox" class="msg-check" data-select-key="${esc(key)}" ${state.selected.has(key)?'checked':''}>`:''}
-      <div class="msg-avatar" style="background:${avBg}">${esc(sender.initials)}</div>
+    const metaParts=[
+      unread?'<span class="unread-dot" aria-hidden="true"></span><span class="sr-only">Belum dibaca</span>':'',
+      state.searchMode?`<span class="folder-tag">${esc(folder)}</span>`:'',
+      m.hasAttachments?'<span class="attachment-mark"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Ada lampiran</span>':''
+    ].filter(Boolean).join('');
+    return `<div class="msg-card ${unread?'unread':''} ${isActive?'selected':''}" data-msg-key="${esc(key)}" data-msg-uid="${esc(uid)}" data-msg-folder="${esc(folder)}" role="button" tabindex="0" aria-label="Buka email dari ${esc(sender.name)}: ${esc(subject)}">
+      ${state.selectMode?`<label class="msg-check-wrap"><input type="checkbox" class="msg-check" data-select-key="${esc(key)}" ${state.selected.has(key)?'checked':''} aria-label="Pilih email dari ${esc(sender.name)}"></label>`:''}
+      <div class="msg-avatar" style="background:${avBg}" aria-hidden="true">${esc(sender.initials)}</div>
       <div class="msg-body">
         <div class="msg-top">
           <span class="msg-sender">${esc(sender.name)}</span>
           <span class="msg-time">${esc(time)}</span>
-        </div>
-        <div class="msg-subject">${esc(subject)}</div>
-        <div class="msg-snippet">${esc(snippet)}</div>
-        <div class="msg-meta">
-          ${unread?'<span class="unread-dot" title="Belum dibaca"></span>':''}
-          ${state.searchMode?`<span class="folder-tag">${esc(folder)}</span>`:''}
-          ${m.hasAttachments?'<span title="Ada lampiran" style="font-size:12px;color:var(--on-surface-variant)">📎</span>':''}
-          <button type="button" class="icon-btn" data-star-uid="${esc(uid)}" data-star-folder="${esc(folder)}" data-starred="${flagged?'1':'0'}" style="width:24px;height:24px;margin-left:auto" title="${flagged?'Hapus Bintang':'Beri Bintang'}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="${flagged?'#D97706':'none'}" stroke="${flagged?'#D97706':'var(--on-surface-variant)'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <button type="button" class="icon-btn msg-star" data-star-uid="${esc(uid)}" data-star-folder="${esc(folder)}" data-starred="${flagged?'1':'0'}" title="${flagged?'Hapus bintang':'Beri bintang'}" aria-label="${flagged?'Hapus bintang dari':'Beri bintang pada'} email dari ${esc(sender.name)}" aria-pressed="${flagged?'true':'false'}">
+            <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="${flagged?'#B45309':'none'}" stroke="${flagged?'#B45309':'var(--on-surface-variant)'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </button>
         </div>
+        <div class="msg-subject">${esc(subject)}</div>
+        ${metaParts?`<div class="msg-meta">${metaParts}</div>`:''}
       </div>
     </div>`;
   }).join('');
 
-  list.querySelectorAll('.msg-card').forEach(card=>card.addEventListener('click',e=>{
-    if(e.target.closest('input[type="checkbox"]')||e.target.closest('[data-star-uid]'))return;
-    openMessage(card.dataset.msgUid,card.dataset.msgFolder);
-  }));
+  list.querySelectorAll('.msg-card').forEach(card=>{
+    card.addEventListener('click',e=>{
+      if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]'))return;
+      openMessage(card.dataset.msgUid,card.dataset.msgFolder);
+    });
+    card.addEventListener('keydown',e=>{
+      if(e.target!==card)return;
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openMessage(card.dataset.msgUid,card.dataset.msgFolder)}
+    });
+  });
   list.querySelectorAll('[data-select-key]').forEach(cb=>cb.addEventListener('change',()=>{
     if(cb.checked)state.selected.add(cb.dataset.selectKey);else state.selected.delete(cb.dataset.selectKey);
   }));
@@ -1661,10 +1747,11 @@ function saveSearchHistory(q){
 function renderSearchHistory(){
   const box=$('searchHistory'),h=getSearchHistory();
   if(!h.length){box.classList.add('hidden');box.innerHTML='';return}
-  box.innerHTML=h.map((q,i)=>`<div class="search-history-item" data-h-idx="${i}"><span>◷</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q)}</span><button type="button" class="icon-btn" data-h-del="${i}" style="width:22px;height:22px">✕</button></div>`).join('');
-  box.querySelectorAll('[data-h-idx]').forEach(el=>el.onclick=e=>{
-    if(e.target.closest('[data-h-del]'))return;
-    $('searchInput').value=h[Number(el.dataset.hIdx)];box.classList.add('hidden');doSearch(1);
+  box.innerHTML=h.map((q,i)=>`<div class="search-history-item" data-h-idx="${i}" role="button" tabindex="0" aria-label="Cari lagi: ${esc(q)}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="history-query">${esc(q)}</span><button type="button" class="icon-btn" data-h-del="${i}" title="Hapus riwayat pencarian" aria-label="Hapus riwayat pencarian ${esc(q)}"><span aria-hidden="true">✕</span></button></div>`).join('');
+  box.querySelectorAll('[data-h-idx]').forEach(el=>{
+    const run=()=>{$('searchInput').value=h[Number(el.dataset.hIdx)];box.classList.add('hidden');doSearch(1)};
+    el.onclick=e=>{if(e.target.closest('[data-h-del]'))return;run()};
+    el.onkeydown=e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();run()}};
   });
   box.querySelectorAll('[data-h-del]').forEach(btn=>btn.onclick=e=>{
     e.stopPropagation();const arr=getSearchHistory();arr.splice(Number(btn.dataset.hDel),1);
@@ -1692,6 +1779,11 @@ function clearSearch(){
 }
 $('clearSearchBtn').onclick=clearSearch;
 $('clearSearchBannerBtn').onclick=clearSearch;
+$('searchAdvancedToggleBtn').onclick=()=>{
+  const box=$('searchAdvanced');
+  const open=box.classList.toggle('hidden')===false;
+  $('searchAdvancedToggleBtn').setAttribute('aria-expanded',String(open));
+};
 
 async function doSearch(page=1,forceRefresh=false){
   const q=$('searchInput').value.trim();
@@ -1711,13 +1803,13 @@ async function doSearch(page=1,forceRefresh=false){
   const cached=!forceRefresh?getTimedCache(state.searchCache,cacheKey):null;
   if(cached){
     state.messages=cached.messages||[];setPaginationData(cached);
-    $('searchBannerText').textContent=`Ditemukan ${cached.total||0} email untuk "${q}" (cache)`;
+    $('searchBannerText').textContent=`Ditemukan ${cached.total||0} email untuk "${q}"`;
     $('searchBanner').classList.remove('hidden');
     renderMessages();return;
   }
-  setSyncing(true);
+  state.syncFailed=false;setSyncing(true);
   $('searchBtn').disabled=true;$('searchBtn').textContent='Mencari...';
-  $('mailList').innerHTML=`<div class="empty-state"><strong style="color:var(--on-bg)">Mencari "${esc(q)}"...</strong><span style="font-size:12px">${includeBody?'Memindai header & isi pesan...':'Pencarian cepat header (subjek & pengirim)...'}</span></div>`;
+  $('mailList').innerHTML=`<div class="empty-state" role="status"><strong>Mencari "${esc(q)}"...</strong><span class="state-text">${includeBody?'Memindai header & isi pesan...':'Pencarian cepat header (subjek & pengirim)...'}</span></div>`;
   try{
     const params=new URLSearchParams({q,folder:targetFolder,page:String(state.page),limit:String(state.pageSize)});
     if(includeBody)params.set('includeBody','1');
@@ -1732,8 +1824,9 @@ async function doSearch(page=1,forceRefresh=false){
     $('searchBanner').classList.remove('hidden');
     renderMessages();
   }catch(err){
-    state.messages=[];state.totalMessages=0;state.totalPages=0;updatePagination();
-    $('mailList').innerHTML=`<div class="empty-state"><strong style="color:var(--error)">Pencarian gagal</strong><span style="font-size:12.5px">${esc(err.message)}</span></div>`;
+    state.messages=[];state.totalMessages=0;state.totalPages=0;state.syncFailed=true;updatePagination();
+    $('mailList').innerHTML=`<div class="empty-state" role="alert"><strong class="text-error">Pencarian gagal</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-search>Coba lagi</button></div>`;
+    $('mailList').querySelector('[data-retry-search]')?.addEventListener('click',()=>doSearch(state.page,true));
   }finally{
     setSyncing(false);$('searchBtn').disabled=false;$('searchBtn').textContent='Cari';
   }
@@ -1750,9 +1843,9 @@ $('refreshBtn').onclick=()=>{clearListCachesForActiveAccount();if(state.searchMo
 function renderEmptyDetail(){
   $('dashboard').classList.remove('mobile-reading');
   $('messageView').innerHTML=`<div class="empty-state">
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-    <h3 style="color:var(--on-bg)">Pilih email untuk membaca</h3>
-    <p style="max-width:320px;font-size:13.5px">Klik salah satu pesan di daftar sebelah kiri untuk melihat isi pesan atau membalas email.</p>
+    <svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <h2 class="empty-detail-title">Pilih email untuk membaca</h2>
+    <p class="empty-detail-text">Pilih salah satu pesan di daftar untuk melihat isi pesan atau membalas email.</p>
   </div>`;
 }
 
@@ -1777,7 +1870,7 @@ async function openMessage(uid,folder){
   const cached=state.messageCache.get(cacheKey);
   if(cached){state.currentMessage={...cached,flagged};renderMessage();return}
 
-  $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="btn btn-outline mobile-only" id="backMobileLoading">← Kembali</button><span style="font-size:13px;font-weight:600">Memuat isi email lengkap dari server...</span></div><div class="empty-state"><strong style="color:var(--on-bg)">Mengambil isi email...</strong></div>`;
+  $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="btn btn-outline mobile-only" id="backMobileLoading">← Kembali</button></div><div class="empty-state" role="status"><strong>Mengambil isi email...</strong></div>`;
   $('backMobileLoading')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
 
   try{
@@ -1788,8 +1881,9 @@ async function openMessage(uid,folder){
     while(state.messageCache.size>100)state.messageCache.delete(state.messageCache.keys().next().value);
     renderMessage();
   }catch(err){
-    $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="btn btn-outline mobile-only" id="backMobileErr">← Kembali</button></div><div class="empty-state"><strong style="color:var(--error)">Gagal membuka email</strong><span style="font-size:13px">${esc(err.message)}</span></div>`;
+    $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="btn btn-outline mobile-only" id="backMobileErr">← Kembali</button></div><div class="empty-state" role="alert"><strong class="text-error">Gagal membuka email</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-message>Coba lagi</button></div>`;
     $('backMobileErr')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
+    $('messageView').querySelector('[data-retry-message]')?.addEventListener('click',()=>openMessage(uid,msgFolder));
   }
 }
 
@@ -1819,30 +1913,30 @@ function renderMessage(){
     </div>
     <div class="detail-scroll">
       <div>
-        <div class="detail-subject">${esc(m.subject||'(Tanpa Subjek)')}</div>
-        <div style="font-size:12.5px;color:var(--on-surface-variant);margin-top:4px">${esc(m.folder)} • ${esc(activeAccount()?.email||'')}</div>
+        <h2 class="detail-subject">${esc(m.subject||'(Tanpa Subjek)')}</h2>
+        <div class="detail-folder-text">${esc(m.folder)} • ${esc(activeAccount()?.email||'')}</div>
       </div>
 
       <div class="thread-msg-card">
         <div class="msg-detail-head">
           <div class="msg-detail-sender-wrap">
-            <div class="msg-avatar" style="background:${avBg}">${esc(sender.initials)}</div>
+            <div class="msg-avatar" style="background:${avBg}" aria-hidden="true">${esc(sender.initials)}</div>
             <div class="msg-detail-sender-info">
               <div class="msg-detail-sender-name">${esc(sender.name)} ${sender.email?`<span class="msg-detail-sender-email">&lt;${esc(sender.email)}&gt;</span>`:''}</div>
               <div class="msg-detail-recipients">Kepada: ${esc(m.to||'-')}${m.cc?` • Cc: ${esc(m.cc)}`:''}</div>
             </div>
           </div>
           <div class="msg-detail-meta">
-            <span style="font-size:12px;color:var(--on-surface-variant)">${esc(formatFullTime(m.date))}</span>
-            <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus Bintang':'Beri Bintang'}">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="${m.flagged?'#D97706':'none'}" stroke="${m.flagged?'#D97706':'currentColor'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="detail-meta-text">${esc(formatFullTime(m.date))}</span>
+            <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus bintang':'Beri bintang'}" aria-label="${m.flagged?'Hapus bintang dari email ini':'Beri bintang pada email ini'}" aria-pressed="${m.flagged?'true':'false'}">
+              <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="${m.flagged?'#B45309':'none'}" stroke="${m.flagged?'#B45309':'currentColor'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </button>
           </div>
         </div>
 
         ${hasExtImages&&!state.allowExternalImages?`<div class="tracker-banner">
           <span><strong>Pelacak &amp; gambar eksternal diblokir</strong> demi privasi Anda.</span>
-          <button type="button" class="btn btn-outline" id="allowImagesBtn" style="padding:4px 10px;font-size:11.5px">Tampilkan Gambar</button>
+          <button type="button" class="btn btn-outline" id="allowImagesBtn">Tampilkan Gambar</button>
         </div>`:''}
 
         <div class="email-body-wrap" id="messageBody"></div>
@@ -1864,6 +1958,7 @@ function renderMessage(){
     $('composeCc').value=mode==='REPLY_ALL'?(m.cc||''):'';
     $('composeBcc').value='';
     $('composeCcWrap').classList.toggle('hidden',!(mode==='REPLY_ALL'&&m.cc));
+    $('toggleCcBtn').setAttribute('aria-expanded',String(Boolean(mode==='REPLY_ALL'&&m.cc)));
     $('composeSubject').value=(mode==='FORWARD'?'Fwd: ':'Re: ')+subj;
     $('composeText').value=quote;
     openCompose(true);
@@ -1875,12 +1970,13 @@ function renderMessage(){
   const body=$('messageBody');
   if(displayHtml){
     const iframe=document.createElement('iframe');
+    iframe.title='Isi email';
     iframe.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
     iframe.addEventListener('load',()=>{
       try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
       try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
     });
-    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.6 Inter,Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:#1E88E5}</style></head><body>'+displayHtml+'</body></html>';
+    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 "Plus Jakarta Sans",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#0B5FA5;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
     body.appendChild(iframe);
   }else{
     const pre=document.createElement('pre');
@@ -1908,7 +2004,8 @@ async function actionMessages(action,items){
     }
     clearListCachesForActiveAccount();
     state.selected.clear();
-    toast('Aksi berhasil dilakukan.');
+    const doneLabels={read:'ditandai sudah dibaca',unread:'ditandai belum dibaca',delete:'dipindahkan ke Sampah',archive:'diarsipkan',star:'diberi bintang',unstar:'bintangnya dihapus'};
+    toast(`${items.length} email ${doneLabels[action]||'selesai diproses'}.`);
     if(state.searchMode)await doSearch(state.page,true);else await loadInbox(state.page,true);
   }catch(err){toast(err.message)}
 }
@@ -1926,16 +2023,20 @@ function openCompose(keepFields=false){
     $('composeTitle').textContent='Tulis Email';
     $('composeForm').reset();
     $('composeCcWrap').classList.add('hidden');
+    $('toggleCcBtn').setAttribute('aria-expanded','false');
   }
   $('composeSmtpHost').value=a.smtpHost||'';
   $('composeSmtpPort').value=a.smtpPort||465;
   $('composeSmtpSecure').value=String(a.smtpSecure!==false);
   if($('composeModal').classList.contains('hidden'))pushUiHistory('composeModal');
-  $('composeModal').classList.remove('hidden');
+  showModal('composeModal');
   closeSidebar(true);
 }
 $('composeBtn').onclick=()=>openCompose(false);
-$('toggleCcBtn').onclick=()=>$('composeCcWrap').classList.toggle('hidden');
+$('toggleCcBtn').onclick=()=>{
+  const open=$('composeCcWrap').classList.toggle('hidden')===false;
+  $('toggleCcBtn').setAttribute('aria-expanded',String(open));
+};
 $('composeForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const a=activeAccount();if(!a)return;
@@ -1948,7 +2049,7 @@ $('composeForm').addEventListener('submit',async e=>{
       subject:$('composeSubject').value,text:$('composeText').value,
       smtpHost,smtpPort:Number($('composeSmtpPort').value)||465,smtpSecure:$('composeSmtpSecure').value==='true'
     })});
-    $('composeModal').classList.add('hidden');$('composeForm').reset();
+    hideModal('composeModal');$('composeForm').reset();
     toast('Email berhasil dikirim.');
   }catch(err){toast(err.message)}
   finally{btn.disabled=false;btn.textContent='Kirim Email'}
@@ -1980,9 +2081,9 @@ window.handleAndroidBack=function(fromNative=false){
     history.back();
     return true;
   }
-  if(!$('providerModal').classList.contains('hidden')){$('providerModal').classList.add('hidden');return true}
-  if(!$('composeModal').classList.contains('hidden')){$('composeModal').classList.add('hidden');return true}
-  if(!$('themeModal').classList.contains('hidden')){$('themeModal').classList.add('hidden');return true}
+  if(!$('providerModal').classList.contains('hidden')){hideModal('providerModal');return true}
+  if(!$('composeModal').classList.contains('hidden')){hideModal('composeModal');return true}
+  if(!$('themeModal').classList.contains('hidden')){hideModal('themeModal');return true}
   if($('sidebar').classList.contains('open')){closeSidebar(true);return true}
   if(!$('loginPage').classList.contains('hidden')&&activeAccount()){showDashboard();return true}
   if($('dashboard').classList.contains('mobile-reading')){$('dashboard').classList.remove('mobile-reading');return true}
@@ -1996,17 +2097,17 @@ window.addEventListener('popstate',()=>{
   try{window.handleAndroidBack()}finally{handlingPopState=false}
 });
 
-document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>goBackOr(()=>$(btn.dataset.close).classList.add('hidden')));
-document.querySelectorAll('.modal-backdrop').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)goBackOr(()=>bg.classList.add('hidden'))}));
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>goBackOr(()=>hideModal(btn.dataset.close)));
+document.querySelectorAll('.modal-backdrop').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)goBackOr(()=>hideModal(bg.id))}));
 function openSidebar(){
   if(!$('sidebar').classList.contains('open'))pushUiHistory('sidebar');
-  $('sidebar').classList.add('open');$('sidebarOverlay').classList.add('active');
+  $('sidebar').classList.add('open');$('sidebarOverlay').classList.add('active');$('menuBtn').setAttribute('aria-expanded','true');
 }
 function closeSidebar(silent=false){
   if(!silent&&$('sidebar').classList.contains('open')&&history.state?.dankeView==='sidebar'){
     history.back();return;
   }
-  $('sidebar').classList.remove('open');$('sidebarOverlay').classList.remove('active');
+  $('sidebar').classList.remove('open');$('sidebarOverlay').classList.remove('active');$('menuBtn').setAttribute('aria-expanded','false');
 }
 $('menuBtn').onclick=openSidebar;
 $('sidebarClose').onclick=()=>closeSidebar(false);
@@ -2026,7 +2127,7 @@ $('sidebarOverlay').onclick=()=>closeSidebar(false);
   if(activeAccount()){
     showDashboard();renderAccountsSidebar();renderEmptyDetail();
     try{await loadFolders();await loadInbox(1)}
-    catch(err){console.error('Restore session:',err);toast(err.message+' — Silakan login ulang jika sesi berakhir.')}
+    catch(err){console.error('Restore session:',err);toast('Sesi berakhir. Silakan login ulang.')}
   }else{
     showLogin(false);
   }
