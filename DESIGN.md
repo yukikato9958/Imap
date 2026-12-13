@@ -81,7 +81,8 @@ menebak identitas produk dari nol setiap kali.
   Kembali, Balas, Semua, Teruskan, Arsip, Belum, Hapus. Semuanya terlihat
   sekaligus di mobile, tanpa geser horizontal. Balas menonjol dengan aksen
   primary, Hapus berwarna error.
-- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Draf, Lainnya)
+- Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Lainnya, Akun).
+  Tombol Akun membuka drawer untuk ganti atau tambah akun.
   yang memakai fungsi folder yang sama dengan drawer dan disembunyikan
   saat membaca email. Tidak ada tombol Tulis melayang yang menghalangi
   daftar; menulis email dari drawer.
