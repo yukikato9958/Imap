@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6001D2">
+<meta name="theme-color" content="#1E40AF">
 <title>Danke Mail</title>
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
@@ -17,26 +17,26 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
-  --primary:#6001D2;
+  --primary:#1E40AF;
   --on-primary:#FFFFFF;
-  --primary-container:#EFE7FF;
-  --on-primary-container:#3D0085;
-  --secondary:#5B5B66;
+  --primary-container:#E3EAFB;
+  --on-primary-container:#17275C;
+  --secondary:#0F766E;
   --on-secondary:#FFFFFF;
-  --secondary-container:#ECECF1;
-  --on-secondary-container:#2E2E38;
-  --tertiary:#0F766E;
+  --secondary-container:#D7F0EC;
+  --on-secondary-container:#07332E;
+  --tertiary:#9A3412;
   --bg:#FFFFFF;
-  --on-bg:#1D1D1F;
+  --on-bg:#1C1E26;
   --surface:#FFFFFF;
-  --surface-low:#F5F0FF;
-  --surface-container:#EFE7FF;
-  --surface-high:#E2D5FF;
-  --on-surface-variant:#5B5B66;
-  --outline:#8A8A96;
-  --outline-variant:#E4E4EA;
+  --surface-low:#FFFFFF;
+  --surface-container:#F4F4F6;
+  --surface-high:#E3EAFB;
+  --on-surface-variant:#51596B;
+  --outline:#808798;
+  --outline-variant:#E3E0D8;
   --error:#B3261E;
-  --r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
+--r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
   --success:#166534;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -135,7 +135,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 
 .chip{
   padding:9px 14px;min-height:44px;border-radius:99px;font-size:13px;font-weight:500;
-  border:1px solid transparent;background:var(--surface-low);
+  border:1px solid var(--outline-variant);background:var(--surface-low);
   color:var(--on-bg);cursor:pointer;white-space:nowrap;transition:background .12s
 }
 .chip:hover{background:var(--surface-low)}
@@ -996,8 +996,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 /* Tema: satu layout untuk semua, palet berbeda, kontras teks utama lulus AA. */
 const AVATAR_COLORS=['#6001D2','#0F766E','#9A3412','#1D4ED8','#BE123C','#0369A1'];
 const THEMES={
-  UNGU:{id:'UNGU',displayName:'Ungu Danke',subtitle:'Ungu pekat, lavender lembut, permukaan putih bersih',isCartoon:false,isDark:false,swatches:['#6001D2', '#EFE7FF', '#FFFFFF'],vars:{'--primary':'#6001D2','--on-primary':'#FFFFFF','--primary-container':'#EFE7FF','--on-primary-container':'#3D0085','--secondary':'#5B5B66','--on-secondary':'#FFFFFF','--secondary-container':'#ECECF1','--on-secondary-container':'#2E2E38','--tertiary':'#0F766E','--bg':'#FFFFFF','--on-bg':'#1D1D1F','--surface':'#FFFFFF','--surface-low':'#F5F0FF','--surface-container':'#EFE7FF','--surface-high':'#E2D5FF','--on-surface-variant':'#5B5B66','--outline':'#8A8A96','--outline-variant':'#E4E4EA','--error':'#B3261E'}},
-  LIGHT:{id:'LIGHT',displayName:'Terang Klasik',subtitle:'Putih alabaster dengan biru dongker yang tenang',isCartoon:false,isDark:false,swatches:['#1E40AF', '#E3EAFB', '#FFFFFF'],vars:{'--primary':'#1E40AF','--on-primary':'#FFFFFF','--primary-container':'#E3EAFB','--on-primary-container':'#17275C','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#D7F0EC','--on-secondary-container':'#07332E','--tertiary':'#9A3412','--bg':'#FBFAF7','--on-bg':'#1C1E26','--surface':'#FFFFFF','--surface-low':'#F4F2ED','--surface-container':'#ECE9E2','--surface-high':'#DEDAD1','--on-surface-variant':'#51596B','--outline':'#808798','--outline-variant':'#E3E0D8','--error':'#B3261E'}},
+  UNGU:{id:'UNGU',displayName:'Ungu Danke',subtitle:'Ungu pekat di atas putih bersih',isCartoon:false,isDark:false,swatches:['#6001D2', '#EFE7FF', '#FFFFFF'],vars:{'--primary':'#6001D2','--on-primary':'#FFFFFF','--primary-container':'#EFE7FF','--on-primary-container':'#3D0085','--secondary':'#5B5B66','--on-secondary':'#FFFFFF','--secondary-container':'#ECECF1','--on-secondary-container':'#2E2E38','--tertiary':'#0F766E','--bg':'#FFFFFF','--on-bg':'#1D1D1F','--surface':'#FFFFFF','--surface-low':'#FFFFFF','--surface-container':'#F4F4F6','--surface-high':'#E2D5FF','--on-surface-variant':'#5B5B66','--outline':'#8A8A96','--outline-variant':'#E4E4EA','--error':'#B3261E'}},
+  LIGHT:{id:'LIGHT',displayName:'Terang Klasik',subtitle:'Biru dongker di atas putih bersih',isCartoon:false,isDark:false,swatches:['#1E40AF', '#E3EAFB', '#FFFFFF'],vars:{'--primary':'#1E40AF','--on-primary':'#FFFFFF','--primary-container':'#E3EAFB','--on-primary-container':'#17275C','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#D7F0EC','--on-secondary-container':'#07332E','--tertiary':'#9A3412','--bg':'#FFFFFF','--on-bg':'#1C1E26','--surface':'#FFFFFF','--surface-low':'#FFFFFF','--surface-container':'#F4F4F6','--surface-high':'#E3EAFB','--on-surface-variant':'#51596B','--outline':'#808798','--outline-variant':'#E3E0D8','--error':'#B3261E'}},
   DARK:{id:'DARK',displayName:'Gelap Klasik',subtitle:'Arang gelap dengan biru muda untuk malam hari',isCartoon:false,isDark:true,swatches:['#A8C0FF', '#1B2030', '#0F1219'],vars:{'--primary':'#A8C0FF','--on-primary':'#10204F','--primary-container':'#26355F','--on-primary-container':'#DCE6FF','--secondary':'#7DD3C8','--on-secondary':'#00332C','--secondary-container':'#134E4A','--on-secondary-container':'#CFF7EF','--tertiary':'#FBBF24','--bg':'#0F1219','--on-bg':'#ECEFF4','--surface':'#151923','--surface-low':'#1A1F2B','--surface-container':'#202634','--surface-high':'#2A3142','--on-surface-variant':'#A7B0C2','--outline':'#636C7D','--outline-variant':'#2A3142','--error':'#F28B82'}},
   SYSTEM:{id:'SYSTEM',displayName:'Ikuti Sistem',subtitle:'Otomatis mengikuti tema terang atau gelap perangkat',isCartoon:false,isDark:null,swatches:['#6001D2', '#1B2030', '#FFFFFF']},
   CARTOON_POP:{id:'CARTOON_POP',displayName:'Kartun Pop',subtitle:'Kuning lembut dan biru cerah, tetap rapi dibaca',isCartoon:false,isDark:false,swatches:['#0B5FA5', '#FFF3B0', '#FFFFFF'],vars:{'--primary':'#0B5FA5','--on-primary':'#FFFFFF','--primary-container':'#FFF3B0','--on-primary-container':'#4A3A00','--secondary':'#8A6D00','--on-secondary':'#FFFFFF','--secondary-container':'#FFF8D6','--on-secondary-container':'#4A3A00','--tertiary':'#C2410C','--bg':'#FFFDF5','--on-bg':'#23211A','--surface':'#FFFFFF','--surface-low':'#FFFBEB','--surface-container':'#FFF3C4','--surface-high':'#FFE9A8','--on-surface-variant':'#57534A','--outline':'#948E7F','--outline-variant':'#E9E2CE','--error':'#B3261E'}},
@@ -1108,7 +1108,7 @@ const state={
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),
   page:1,pageSize:30,totalMessages:0,totalPages:0,syncFailed:false,loadingMore:false,loadMoreFailed:false,
-  themeId:'UNGU',selectedAvatarColor:AVATAR_COLORS[0]
+  themeId:'LIGHT',selectedAvatarColor:AVATAR_COLORS[0]
 };
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1203,7 +1203,7 @@ function senderAvatarHtml(sender){
 /* Mesin tema */
 function applyThemeById(themeId){
   if(themeId==='AMAZON')themeId='ORANGE_NAVY';
-  let t=THEMES[themeId]||THEMES.UNGU;
+  let t=THEMES[themeId]||THEMES.LIGHT;
   state.themeId=t.id;
   if(t.id==='SYSTEM'){
     t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?THEMES.DARK:THEMES.LIGHT;
@@ -1215,6 +1215,7 @@ function applyThemeById(themeId){
   localStorage.setItem('danke_v3_theme',state.themeId);
   localStorage.setItem('danke_theme_ungu_migrated','1');
   localStorage.setItem('danke_theme_ungu_default_v2','1');
+  localStorage.setItem('danke_theme_terang_default_v3','1');
   const metaTheme=document.querySelector('meta[name="theme-color"]');
   if(metaTheme&&t.vars?.['--primary'])metaTheme.setAttribute('content',t.vars['--primary']);
   renderThemeGrid();
@@ -1249,11 +1250,11 @@ function openThemeModal(){
   showModal('themeModal');
 }
 const storedTheme=localStorage.getItem('danke_v3_theme');
-const unguDefaultV2=localStorage.getItem('danke_theme_ungu_default_v2');
-// Migrasi v2: semua pengguna pindah sekali ke Ungu Danke sebagai tema bawaan,
-// apa pun tema tersimpan sebelumnya. applyThemeById memasang penanda v2, jadi
+const terangDefaultV3=localStorage.getItem('danke_theme_terang_default_v3');
+// Migrasi v3: semua pengguna pindah sekali ke Terang Klasik sebagai tema bawaan,
+// apa pun tema tersimpan sebelumnya. applyThemeById memasang penanda v3, jadi
 // pilihan tema eksplisit setelah migrasi ini tetap dihormati pada kunjungan berikut.
-applyThemeById(!unguDefaultV2?'UNGU':(storedTheme||'UNGU'));
+applyThemeById(!terangDefaultV3?'LIGHT':(storedTheme||'LIGHT'));
 $('themeBtn').onclick=openThemeModal;
 $('loginThemeBtn').onclick=openThemeModal;
 

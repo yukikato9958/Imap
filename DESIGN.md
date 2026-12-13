@@ -13,8 +13,8 @@ menebak identitas produk dari nol setiap kali.
   dipakai setiap hari. Kejelasan daftar pesan dan isi email selalu menang
   atas dekorasi.
 - Motif identitas: ungu pekat sebagai aksen tunggal, permukaan putih bersih,
-  lavender lembut untuk pencarian, keadaan aktif, dan baris belum dibaca.
-- Tema bawaan resmi adalah Ungu Danke. Terang Klasik, Gelap Klasik, dan
+  putih bersih dengan aksen ungu lembut untuk pencarian, keadaan aktif, dan baris belum dibaca.
+- Tema bawaan resmi adalah Terang Klasik. Terang Klasik, Gelap Klasik, dan
   Ikuti Sistem adalah varian identitas. Tema lain adalah variasi palet
   pilihan pengguna dengan layout yang sama persis, bukan layout berbeda.
 
@@ -31,10 +31,10 @@ menebak identitas produk dari nol setiap kali.
 
 - Primary: `#6001D2`, teks di atasnya putih. Dipakai untuk aksi utama,
   chip filter aktif, titik belum dibaca, bintang aktif, dan penanda fokus.
-- Lavender: `#F5F0FF` untuk permukaan rendah (pencarian pill, baris belum
-  dibaca, sidebar), `#EFE7FF` untuk wadah primary (navigasi aktif, email
-  terpilih, banner gambar eksternal). Lavender tidak menjadi latar semua
-  permukaan.
+- Latar putih bersih: permukaan rendah `#FFFFFF` (pencarian pill, baris
+  belum dibaca, sidebar) dengan garis pemisah tipis, wadah primary
+  `#EFE7FF` hanya untuk penanda aktif dan terpilih. Tidak ada semburat
+  lavender pada latar.
 - Permukaan: latar dan kartu `#FFFFFF`. Garis pemisah `#E4E4EA`.
 - Teks: `#1D1D1F` di atas permukaan terang. Teks pendukung `#5B5B66`.
 - Error: `#B3261E`. Sukses: `#166534`.
@@ -125,20 +125,19 @@ menebak identitas produk dari nol setiap kali.
 
 ## Tema
 
-- Daftar tema final: Ungu Danke (bawaan), Terang Klasik, Gelap Klasik,
+- Daftar tema final: Terang Klasik (bawaan), Ungu Danke, Gelap Klasik,
   Ikuti Sistem, Kartun Pop, Sakura Pastel, Toska Retro, Hutan Tenang,
   Neon Malam, Hitam Putih, Biru Malam, Ungu Gelap, Biru Laut, Senja Jogja,
   Matcha, Sakura Malam, Hujan Kota, Kertas Sepia, Oranye Pelabuhan.
 - Semua tema memakai layout, skala, dan komponen yang sama. Yang berubah
   hanya palet. Tidak ada tema yang meniru nama atau merek produk lain.
-- Ungu Danke adalah tema bawaan untuk pengguna baru. Migrasi v2
-  (penanda `danke_theme_ungu_default_v2`) memindahkan semua pengguna lama
-  ke Ungu Danke sekali pada kunjungan pertama setelah pembaruan, apa pun
-  tema tersimpan sebelumnya, termasuk Kartun Pop dan tema gelap. Setelah
-  migrasi itu, pilihan tema eksplisit pengguna dihormati dan tidak dipaksa
-  balik, termasuk bila pengguna memilih kembali Kartun Pop. Semua tema
-  tetap tersedia untuk dipilih. Nilai lama AMAZON tetap dimigrasi ke
-  Oranye Pelabuhan bila dipilih atau tersimpan sesudah migrasi v2.
+- Terang Klasik adalah tema bawaan untuk pengguna baru, biru dongker di
+  atas latar putih bersih. Migrasi v3 (penanda
+  `danke_theme_terang_default_v3`) memindahkan semua pengguna lama ke
+  Terang Klasik sekali pada kunjungan pertama setelah pembaruan, apa pun
+  tema tersimpan sebelumnya. Setelah migrasi itu, pilihan tema eksplisit
+  pengguna dihormati dan tidak dipaksa balik. Semua tema tetap tersedia
+  untuk dipilih, termasuk Ungu Danke.
 
 ## Aturan yang dipakai
 
