@@ -1187,6 +1187,7 @@ function applyThemeById(themeId){
   for(const [k,v] of Object.entries(t.vars||{}))root.style.setProperty(k,v);
   localStorage.setItem('danke_v3_theme',state.themeId);
   localStorage.setItem('danke_theme_ungu_migrated','1');
+  localStorage.setItem('danke_theme_ungu_default_v2','1');
   const metaTheme=document.querySelector('meta[name="theme-color"]');
   if(metaTheme&&t.vars?.['--primary'])metaTheme.setAttribute('content',t.vars['--primary']);
   renderThemeGrid();
@@ -1221,10 +1222,11 @@ function openThemeModal(){
   showModal('themeModal');
 }
 const storedTheme=localStorage.getItem('danke_v3_theme');
-const themeMigrated=localStorage.getItem('danke_theme_ungu_migrated');
-// Pengguna lama yang masih di tema bawaan sebelumnya pindah sekali ke Ungu Danke.
-// Pilihan tema eksplisit setelah itu tetap dihormati, termasuk Kartun Pop.
-applyThemeById(!themeMigrated&&(!storedTheme||storedTheme==='CARTOON_POP')?'UNGU':(storedTheme||'UNGU'));
+const unguDefaultV2=localStorage.getItem('danke_theme_ungu_default_v2');
+// Migrasi v2: semua pengguna pindah sekali ke Ungu Danke sebagai tema bawaan,
+// apa pun tema tersimpan sebelumnya. applyThemeById memasang penanda v2, jadi
+// pilihan tema eksplisit setelah migrasi ini tetap dihormati pada kunjungan berikut.
+applyThemeById(!unguDefaultV2?'UNGU':(storedTheme||'UNGU'));
 $('themeBtn').onclick=openThemeModal;
 $('loginThemeBtn').onclick=openThemeModal;
 

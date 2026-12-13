@@ -119,11 +119,14 @@ menebak identitas produk dari nol setiap kali.
   Matcha, Sakura Malam, Hujan Kota, Kertas Sepia, Oranye Pelabuhan.
 - Semua tema memakai layout, skala, dan komponen yang sama. Yang berubah
   hanya palet. Tidak ada tema yang meniru nama atau merek produk lain.
-- Nilai tema tersimpan pengguna lama tetap terbaca. Pengguna yang masih di
-  tema bawaan sebelumnya (Cartoon Pop) dipindah sekali ke Ungu Danke lewat
-  penanda migrasi; pilihan tema eksplisit setelah itu dihormati, termasuk
-  bila pengguna memilih kembali Kartun Pop. Nilai lama AMAZON tetap
-  dimigrasi ke Oranye Pelabuhan.
+- Ungu Danke adalah tema bawaan untuk pengguna baru. Migrasi v2
+  (penanda `danke_theme_ungu_default_v2`) memindahkan semua pengguna lama
+  ke Ungu Danke sekali pada kunjungan pertama setelah pembaruan, apa pun
+  tema tersimpan sebelumnya, termasuk Kartun Pop dan tema gelap. Setelah
+  migrasi itu, pilihan tema eksplisit pengguna dihormati dan tidak dipaksa
+  balik, termasuk bila pengguna memilih kembali Kartun Pop. Semua tema
+  tetap tersedia untuk dipilih. Nilai lama AMAZON tetap dimigrasi ke
+  Oranye Pelabuhan bila dipilih atau tersimpan sesudah migrasi v2.
 
 ## Aturan yang dipakai
 
