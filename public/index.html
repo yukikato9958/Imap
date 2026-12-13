@@ -1739,7 +1739,8 @@ function renderBottomNav(){
   const nav=$('bottomNav');if(!nav)return;
   const items=[
     {type:'inbox',label:'Kotak Masuk'},
-    {type:'sent',label:'Terkirim'}
+    {type:'sent',label:'Terkirim'},
+    {type:'trash',label:'Sampah'}
   ];
   nav.innerHTML=items.map(item=>{
     const folder=state.folders.find(f=>folderType(f)===item.type);
@@ -1747,10 +1748,7 @@ function renderBottomNav(){
     return `<button type="button" class="bottom-nav-btn ${active?'active':''}" data-bottom-folder="${item.type}" ${folder?'':'disabled'} ${active?'aria-current="page"':''}>
       ${folderIconSvg(item.type,'icon')}<span>${item.label}</span>
     </button>`;
-  }).join('')+`<button type="button" class="bottom-nav-btn" id="bottomMoreBtn" aria-label="Buka menu folder dan pengaturan">
-      ${icon('menu')}<span>Lainnya</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun">
+  }).join('')+`<button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun">
       ${icon('user')}<span>Akun</span>
     </button>`;
   nav.querySelectorAll('[data-bottom-folder]').forEach(btn=>btn.onclick=()=>{
@@ -1762,8 +1760,6 @@ function renderBottomNav(){
     $('dashboard').classList.remove('mobile-reading');
     syncFilterChips();renderFolders();loadInbox(1);
   });
-  const more=$('bottomMoreBtn');
-  if(more)more.onclick=()=>$('menuBtn').click();
   const account=$('bottomAccountBtn');
   if(account)account.onclick=openAccountModal;
 }
