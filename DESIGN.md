@@ -80,7 +80,13 @@ menebak identitas produk dari nol setiap kali.
   dan tulis yang sama dengan drawer, dan disembunyikan saat membaca email.
 - Target sentuh semua kontrol minimal 44x44px.
 - Layout: tiga pane di desktop, rel ikon pada lebar tablet 861 sampai
-  1024px, satu pane dengan drawer di bawah 861px. Tidak ada overflow
+  1024px, satu pane dengan drawer di bawah 861px. Di browser mobile
+  dengan viewport pendek (display-mode browser, tinggi maksimal 820px)
+  kerangka dirapatkan: tanpa padding atas paksa, header dan pencarian
+  ringkas, tombol folder pencarian sejajar kotak pencarian, pagination
+  dan navigasi bawah lebih pendek, supaya daftar email mulai lebih
+  tinggi. Mode standalone/PWA tidak dirapatkan karena tampilannya sudah
+  pas di layar penuh. Tidak ada overflow
   horizontal di lebar mana pun, termasuk isi email HTML dari pengirim:
   gambar dan tabel email dibatasi max-width 100 persen dan teks panjang
   membungkus.
@@ -113,11 +119,14 @@ menebak identitas produk dari nol setiap kali.
   Matcha, Sakura Malam, Hujan Kota, Kertas Sepia, Oranye Pelabuhan.
 - Semua tema memakai layout, skala, dan komponen yang sama. Yang berubah
   hanya palet. Tidak ada tema yang meniru nama atau merek produk lain.
-- Nilai tema tersimpan pengguna lama tetap terbaca. Pengguna yang masih di
-  tema bawaan sebelumnya (Cartoon Pop) dipindah sekali ke Ungu Danke lewat
-  penanda migrasi; pilihan tema eksplisit setelah itu dihormati, termasuk
-  bila pengguna memilih kembali Kartun Pop. Nilai lama AMAZON tetap
-  dimigrasi ke Oranye Pelabuhan.
+- Ungu Danke adalah tema bawaan untuk pengguna baru. Migrasi v2
+  (penanda `danke_theme_ungu_default_v2`) memindahkan semua pengguna lama
+  ke Ungu Danke sekali pada kunjungan pertama setelah pembaruan, apa pun
+  tema tersimpan sebelumnya, termasuk Kartun Pop dan tema gelap. Setelah
+  migrasi itu, pilihan tema eksplisit pengguna dihormati dan tidak dipaksa
+  balik, termasuk bila pengguna memilih kembali Kartun Pop. Semua tema
+  tetap tersedia untuk dipilih. Nilai lama AMAZON tetap dimigrasi ke
+  Oranye Pelabuhan bila dipilih atau tersimpan sesudah migrasi v2.
 
 ## Aturan yang dipakai
 
