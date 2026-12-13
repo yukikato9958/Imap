@@ -384,6 +384,9 @@ button:disabled,select:disabled{cursor:not-allowed}
   background:#fff;opacity:0;transition:opacity .15s ease;pointer-events:none
 }
 .msg-avatar.has-logo .msg-avatar-logo{opacity:1}
+/* Favicon layanan ikon umumnya hanya 16px. Ditampilkan lebih kecil di
+   tengah lingkaran supaya tidak dipaksa membesar sampai pecah. */
+.msg-avatar-logo.is-small{padding:7px}
 .msg-body{flex:1;min-width:0}
 .msg-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .msg-sender{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
@@ -1278,9 +1281,27 @@ function senderLogoDomain(email){
   if(domain.endsWith('.ne.jp'))return '';
   return domain;
 }
-/* Hasil ikon diingat selama sesi saja, termasuk yang gagal, supaya
-   domain yang sama tidak diminta berulang. Tidak disimpan ke penyimpanan
-   lokal karena daftar domain pengirim adalah data kotak surat pengguna. */
+/* Kandidat domain ikon, dari yang paling spesifik ke domain induk merek.
+   Domain regional seperti amazon.co.jp, shopee.co.id, atau paypal.de
+   sering tidak punya ikon sendiri di layanan favicon, sedangkan domain
+   induknya punya. Hanya domain kandidat yang dikirim, bukan alamat email. */
+function senderLogoCandidates(domain){
+  const labels=String(domain||'').split('.');
+  const candidates=[domain];
+  let brand='';
+  if(MULTI_PART_SUFFIXES.has(labels.slice(-2).join('.')))brand=labels[labels.length-3]||'';
+  else if(labels.length===2&&labels[1].length===2)brand=labels[0];
+  if(brand&&!PERSONAL_MAIL_BRANDS.has(brand)){
+    const parent=brand+'.com';
+    if(parent!==domain&&!PERSONAL_MAIL_DOMAINS.has(parent))candidates.push(parent);
+  }
+  return candidates;
+}
+/* Hasil ikon diingat selama sesi saja per domain kandidat, termasuk yang
+   gagal dan yang kecil, supaya rantai cadangan tidak diminta berulang dan
+   kegagalan satu domain tidak mengunci kandidat berikutnya. Tidak disimpan
+   ke penyimpanan lokal karena daftar domain pengirim adalah data kotak
+   surat pengguna. Nilai cache: 'ok', 'kecil', atau 'gagal'. */
 const senderLogoCache=new Map();
 function senderAvatarHtml(sender){
   const domain=senderLogoDomain(sender.email);
@@ -1297,8 +1318,9 @@ function hydrateSenderLogos(root=document){
   }
   root.querySelectorAll('[data-logo-domain]').forEach(avatar=>{
     const domain=avatar.dataset.logoDomain;
-    if(!domain||senderLogoCache.get(domain)==='gagal')return;
-    if(avatar.querySelector('.msg-avatar-logo'))return;
+    if(!domain||avatar.querySelector('.msg-avatar-logo'))return;
+    const candidates=senderLogoCandidates(domain);
+    if(candidates.every(c=>senderLogoCache.get(c)==='gagal'))return;
     const img=document.createElement('img');
     img.className='msg-avatar-logo';
     img.alt='';
@@ -1308,25 +1330,62 @@ function hydrateSenderLogos(root=document){
     img.referrerPolicy='no-referrer';
     img.width=38;
     img.height=38;
-    img.addEventListener('load',()=>{
-      if(!state.senderLogosEnabled||!img.isConnected)return;
-      /* Favicon di bawah 24px terlihat pecah di avatar 38px,
-         inisial berwarna lebih bersih daripada logo buram. */
-      if(img.naturalWidth<24||img.naturalHeight<24){
-        senderLogoCache.set(domain,'gagal');
-        img.remove();
-        return;
-      }
-      senderLogoCache.set(domain,'ok');
+    let index=0;
+    let smallFallback='';
+    const showLogo=(candidate,small)=>{
+      senderLogoCache.set(candidate,small?'kecil':'ok');
+      img.classList.toggle('is-small',small);
       avatar.classList.add('has-logo');
-    },{once:true});
-    img.addEventListener('error',()=>{
-      senderLogoCache.set(domain,'gagal');
+    };
+    const giveUp=()=>{
       avatar.classList.remove('has-logo');
       img.remove();
-    },{once:true});
-    img.src='https://icons.duckduckgo.com/ip3/'+encodeURIComponent(domain)+'.ico';
+    };
+    const tryNext=()=>{
+      while(index<candidates.length&&senderLogoCache.get(candidates[index])==='gagal')index++;
+      if(index>=candidates.length){
+        /* Semua kandidat gagal atau kecil. Ikon kecil yang sempat termuat
+           tetap lebih membantu mengenali pengirim daripada inisial saja,
+           jadi dipakai sebagai pilihan terakhir. */
+        if(smallFallback){
+          if(img.dataset.logoCandidate===smallFallback){showLogo(smallFallback,true);return}
+          index=candidates.length;
+          img.dataset.logoCandidate=smallFallback;
+          img.src='https://icons.duckduckgo.com/ip3/'+encodeURIComponent(smallFallback)+'.ico';
+          return;
+        }
+        giveUp();
+        return;
+      }
+      const candidate=candidates[index++];
+      img.dataset.logoCandidate=candidate;
+      img.src='https://icons.duckduckgo.com/ip3/'+encodeURIComponent(candidate)+'.ico';
+    };
+    img.addEventListener('load',()=>{
+      if(!state.senderLogosEnabled||!img.isConnected)return;
+      const candidate=img.dataset.logoCandidate;
+      /* Layanan ikon umumnya mengembalikan favicon 16px. Menolaknya
+         mentah-mentah membuat hampir semua logo tidak pernah tampil,
+         jadi ikon kecil diterima, tetapi kandidat berikutnya yang
+         mungkin lebih besar tetap dicoba lebih dulu. Ikon di bawah
+         16px terlalu pecah dan dianggap gagal. */
+      if(img.naturalWidth>=24&&img.naturalHeight>=24){showLogo(candidate,false);return}
+      if(img.naturalWidth>=16&&img.naturalHeight>=16){
+        senderLogoCache.set(candidate,'kecil');
+        if(index<candidates.length){smallFallback=candidate;tryNext();return}
+        showLogo(candidate,true);
+        return;
+      }
+      senderLogoCache.set(candidate,'gagal');
+      tryNext();
+    });
+    img.addEventListener('error',()=>{
+      if(!img.isConnected)return;
+      senderLogoCache.set(img.dataset.logoCandidate,'gagal');
+      tryNext();
+    });
     avatar.appendChild(img);
+    tryNext();
   });
 }
 

@@ -127,14 +127,23 @@ menebak identitas produk dari nol setiap kali.
   utama pengirim saja, misalnya subdomain layanan memakai domain utamanya
   termasuk pola amazon.co.jp dan amazon.co.uk. Alamat email lengkap tidak
   dikirim. Permintaan ikon memakai referrerpolicy no-referrer, dimuat
-  malas, dan hasil berhasil atau gagal diingat selama sesi saja supaya
-  domain yang sama tidak diminta berulang. Daftar domain pengirim tidak
-  disimpan ke penyimpanan lokal.
+  malas, dan hasil berhasil, kecil, atau gagal diingat selama sesi saja
+  per domain kandidat supaya rantai cadangan tidak diminta berulang dan
+  kegagalan satu domain tidak mengunci kandidat berikutnya. Daftar domain
+  pengirim tidak disimpan ke penyimpanan lokal.
+- Bila ikon domain regional gagal atau hanya kecil, domain induk mereknya
+  dicoba sebagai cadangan, misalnya amazon.co.jp jatuh ke amazon.com,
+  shopee.co.id ke shopee.com, dan paypal.de ke paypal.com. Layanan ikon
+  umumnya mengembalikan favicon 16px, jadi ikon 16px tetap diterima dan
+  ditampilkan lebih kecil di tengah lingkaran supaya tidak pecah, bukan
+  ditolak mentah-mentah. Ikon yang lebih besar dari kandidat mana pun
+  selalu didahulukan, dan ikon kecil hanya menjadi pilihan terakhir
+  sebelum inisial.
 - Domain email umum dan ISP perorangan, misalnya Gmail, Yahoo, Outlook,
   iCloud, Proton, dan sejenisnya, tetap memakai avatar inisial berwarna,
   karena logo yang tersedia adalah logo penyedia kotak surat, bukan
-  identitas orangnya. Inisial juga menjadi fallback bila logo gagal
-  dimuat, terlalu kecil sehingga pecah, atau fitur dimatikan. Ukuran
+  identitas orangnya. Inisial juga menjadi fallback bila semua kandidat
+  logo gagal dimuat atau ikonnya di bawah 16px, atau fitur dimatikan. Ukuran
   avatar tidak berubah dalam keadaan apa pun, jadi daftar tidak melompat.
 - Logo duduk di lingkaran putih netral berborder tipis supaya terbaca di
   tema terang dan gelap. Gambar logo bersifat dekoratif di samping nama
