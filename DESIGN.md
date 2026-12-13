@@ -38,9 +38,8 @@ menebak identitas produk dari nol setiap kali.
 - Permukaan: latar dan kartu `#FFFFFF`. Garis pemisah `#E4E4EA`.
 - Teks: `#1D1D1F` di atas permukaan terang. Teks pendukung `#5B5B66`.
 - Error: `#B3261E`. Sukses: `#166534`.
-- Avatar pengirim memakai lingkaran berwarna per pengirim dari palet tetap
-  yang lulus kontras teks putih di atasnya, atau logo domain pengirim
-  sesuai aturan logo pengirim di bawah.
+- Avatar pengirim selalu memakai inisial pada lingkaran berwarna per
+  pengirim dari palet tetap yang lulus kontras teks putih di atasnya.
 - Semua pasangan teks tema wajib memenuhi kontras WCAG AA 4,5:1 untuk teks
   normal, termasuk teks pendukung di atas wadah primary dan permukaan
   rendah. Tema baru atau perubahan warna harus diuji sebelum dirilis.
@@ -75,22 +74,27 @@ menebak identitas produk dari nol setiap kali.
   garis pemisah tipis, dan satu aksen ungu.
 - Daftar email tanpa kartu: baris rapat dipisah garis tipis, avatar
   lingkaran 38px, subjek satu baris dengan elipsis, bintang dan titik
-  belum dibaca di baris subjek. Minimal lima email terlihat di layar
-  mobile 390x844.
+  belum dibaca di baris subjek. Header daftar mobile ringkas: pencarian dan tombol Folder sejajar,
+  chip filter satu baris yang bisa digeser, supaya email yang terlihat
+  di layar mobile 390x844 lebih banyak.
 - Toolbar baca email berupa baris ikon ringkas dengan label kecil:
   Kembali, Balas, Semua, Teruskan, Arsip, Belum, Hapus. Semuanya terlihat
   sekaligus di mobile, tanpa geser horizontal. Balas menonjol dengan aksen
   primary, Hapus berwarna error.
 - Di mobile ada navigasi bawah (Kotak Masuk, Terkirim, Draf, Lainnya) dan
-  tombol Tulis melayang di atas pagination. Keduanya memakai fungsi folder
+  tombol Tulis melayang. Keduanya memakai fungsi folder
   dan tulis yang sama dengan drawer, dan disembunyikan saat membaca email.
+- Daftar email memakai tombol Muat lebih banyak email di akhir daftar,
+  bukan pagination halaman dan bukan footer tetap yang menghalangi daftar. Sekali tekan menambah 30 email berikutnya ke daftar yang sama
+  tanpa melompatkan scroll, dengan keterangan jumlah yang sudah tampil.
+  Ganti folder, pencarian, atau filter memulai daftar dari awal.
 - Target sentuh semua kontrol minimal 44x44px.
 - Layout: tiga pane di desktop, rel ikon pada lebar tablet 861 sampai
   1024px, satu pane dengan drawer di bawah 861px. Di browser mobile
   dengan viewport pendek (display-mode browser, tinggi maksimal 820px)
   kerangka dirapatkan: tanpa padding atas paksa, header dan pencarian
-  ringkas, tombol folder pencarian sejajar kotak pencarian, pagination
-  dan navigasi bawah lebih pendek, supaya daftar email mulai lebih
+  ringkas, tombol folder pencarian sejajar kotak pencarian dan
+  navigasi bawah lebih pendek, supaya daftar email mulai lebih
   tinggi. Mode standalone/PWA tidak dirapatkan karena tampilannya sudah
   pas di layar penuh. Tidak ada overflow
   horizontal di lebar mana pun, termasuk isi email HTML dari pengirim:
@@ -116,42 +120,6 @@ menebak identitas produk dari nol setiap kali.
   ikon, karena bentuknya berubah mengikuti font perangkat.
 - Tombol muat ulang memakai satu busur panah yang berputar saat
   sinkronisasi, berhenti berputar pada prefers-reduced-motion.
-
-## Logo pengirim
-
-- Avatar pengirim layanan atau perusahaan boleh menampilkan logo domain
-  pengirim di lingkaran avatar yang sama ukurannya, di daftar email, hasil
-  pencarian, dan halaman baca email. Tujuannya membantu mengenali pengirim
-  sekilas. Logo tidak pernah dianggap bukti pengirim asli.
-- Logo diambil dari layanan ikon favicon DuckDuckGo berdasarkan domain
-  utama pengirim saja, misalnya subdomain layanan memakai domain utamanya
-  termasuk pola amazon.co.jp dan amazon.co.uk. Alamat email lengkap tidak
-  dikirim. Permintaan ikon memakai referrerpolicy no-referrer, dimuat
-  malas, dan hasil berhasil, kecil, atau gagal diingat selama sesi saja
-  per domain kandidat supaya rantai cadangan tidak diminta berulang dan
-  kegagalan satu domain tidak mengunci kandidat berikutnya. Daftar domain
-  pengirim tidak disimpan ke penyimpanan lokal.
-- Bila ikon domain regional gagal atau hanya kecil, domain induk mereknya
-  dicoba sebagai cadangan, misalnya amazon.co.jp jatuh ke amazon.com,
-  shopee.co.id ke shopee.com, dan paypal.de ke paypal.com. Layanan ikon
-  umumnya mengembalikan favicon 16px, jadi ikon 16px tetap diterima dan
-  ditampilkan lebih kecil di tengah lingkaran supaya tidak pecah, bukan
-  ditolak mentah-mentah. Ikon yang lebih besar dari kandidat mana pun
-  selalu didahulukan, dan ikon kecil hanya menjadi pilihan terakhir
-  sebelum inisial.
-- Domain email umum dan ISP perorangan, misalnya Gmail, Yahoo, Outlook,
-  iCloud, Proton, dan sejenisnya, tetap memakai avatar inisial berwarna,
-  karena logo yang tersedia adalah logo penyedia kotak surat, bukan
-  identitas orangnya. Inisial juga menjadi fallback bila semua kandidat
-  logo gagal dimuat atau ikonnya di bawah 16px, atau fitur dimatikan. Ukuran
-  avatar tidak berubah dalam keadaan apa pun, jadi daftar tidak melompat.
-- Logo duduk di lingkaran putih netral berborder tipis supaya terbaca di
-  tema terang dan gelap. Gambar logo bersifat dekoratif di samping nama
-  pengirim, jadi alt kosong dan disembunyikan dari teknologi bantu.
-- Pengaturan "Tampilkan logo pengirim" ada di drawer dekat pilihan tema,
-  bukan sebagai baris di daftar email, supaya daftar tetap bersih. Bawaan
-  aktif, pilihan pengguna tersimpan, dan mengubahnya langsung berlaku
-  tanpa memuat ulang halaman.
 
 ## Tema
 
