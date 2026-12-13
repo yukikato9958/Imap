@@ -444,6 +444,26 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;align-items:center;justify-content:flex-end;gap:10px;background:var(--surface)
 }
 
+/* Opsi akun: ganti akun atau tambah akun */
+.modal-card-account{max-width:440px}
+.account-option-list{display:flex;flex-direction:column;gap:8px}
+.account-option{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;
+  border:1px solid var(--outline-variant);border-radius:var(--r-card);background:var(--surface);
+  color:var(--on-bg);cursor:pointer;text-align:left
+}
+.account-option:hover{background:var(--surface-low)}
+.account-option.active{border:2px solid var(--primary);background:var(--primary-container);color:var(--on-primary-container)}
+.account-option-avatar{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;color:#fff;flex-shrink:0
+}
+.account-option-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.account-option-name{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-option-email{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-option.active .account-option-email{color:inherit}
+.account-add-btn{width:100%;min-height:52px;justify-content:center}
+
 /* Grid pilihan tema */
 .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .theme-group-label{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--on-surface-variant);margin-top:6px}
@@ -950,6 +970,26 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   </div>
 </div>
 
+<!-- Modal opsi akun -->
+<div class="modal-backdrop hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+  <div class="modal-card modal-card-account">
+    <div class="modal-header">
+      <div class="row">
+        <svg class="icon icon-primary" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>
+        <h2 id="accountModalTitle" class="modal-title">Akun email</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close="accountModal" title="Tutup" aria-label="Tutup opsi akun"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="account-option-list" id="accountOptionList"></div>
+      <button type="button" class="btn btn-primary account-add-btn" id="accountModalAddBtn">
+        <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+        <span>Tambah akun</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
@@ -1115,7 +1155,7 @@ function hideModal(id){
   lastFocusedBeforeModal=null;
 }
 function openModalId(){
-  return ['providerModal','composeModal','themeModal'].find(id=>!$(id).classList.contains('hidden'))||null;
+  return ['providerModal','composeModal','themeModal','accountModal'].find(id=>!$(id).classList.contains('hidden'))||null;
 }
 document.addEventListener('keydown',e=>{
   const id=openModalId();
@@ -1590,16 +1630,38 @@ function renderAccountsSidebar(){
       <span class="nav-item-text">${esc(a.displayName||a.email)}</span>
     </button>`;
   }).join('');
-  box.querySelectorAll('[data-acc-id]').forEach(btn=>btn.onclick=()=>{
-    const id=btn.dataset.accId;
-    if(id===state.activeId){closeSidebar();return}
-    state.activeId=id;state.currentFolder='INBOX';state.page=1;state.searchMode=false;state.searchQuery='';
-    state.filter='ALL';state.selected.clear();state.currentMessage=null;state.activeMessageKey='';
-    $('searchInput').value='';$('searchBanner').classList.add('hidden');$('clearSearchBtn').classList.add('hidden');
-    saveAccounts();renderAccountsSidebar();renderEmptyDetail();closeSidebar();
-    loadFolders().then(()=>loadInbox(1)).catch(e=>toast(e.message));
-  });
+  box.querySelectorAll('[data-acc-id]').forEach(btn=>btn.onclick=()=>switchAccount(btn.dataset.accId));
 }
+
+function switchAccount(id){
+  if(id===state.activeId){closeSidebar(true);hideModal('accountModal');return}
+  state.activeId=id;state.currentFolder='INBOX';state.page=1;state.searchMode=false;state.searchQuery='';
+  state.filter='ALL';state.selected.clear();state.currentMessage=null;state.activeMessageKey='';
+  $('searchInput').value='';$('searchBanner').classList.add('hidden');$('clearSearchBtn').classList.add('hidden');
+  saveAccounts();renderAccountsSidebar();renderEmptyDetail();closeSidebar(true);hideModal('accountModal');
+  $('dashboard').classList.remove('mobile-reading');
+  loadFolders().then(()=>loadInbox(1)).catch(e=>toast(e.message));
+}
+function openAccountModal(){
+  const list=$('accountOptionList');
+  list.innerHTML=state.accounts.map(a=>{
+    const active=a.id===state.activeId;
+    const label=a.displayName||a.email;
+    const initials=label.replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
+    return `<button type="button" class="account-option ${active?'active':''}" data-switch-account="${esc(a.id)}" aria-label="Ganti ke akun ${esc(a.email)}" ${active?'aria-current="true"':''}>
+      <span class="account-option-avatar" style="background:${esc(a.avatarColor||AVATAR_COLORS[0])}" aria-hidden="true">${esc(initials)}</span>
+      <span class="account-option-text">
+        <span class="account-option-name">${esc(label)}</span>
+        <span class="account-option-email">${a.displayName?esc(a.email)+(active?' · Sedang aktif':''):(active?'Sedang aktif':'Ketuk untuk beralih')}</span>
+      </span>
+      ${active?checkBadge:''}
+    </button>`;
+  }).join('');
+  list.querySelectorAll('[data-switch-account]').forEach(btn=>btn.onclick=()=>switchAccount(btn.dataset.switchAccount));
+  if($('accountModal').classList.contains('hidden'))pushUiHistory('accountModal');
+  showModal('accountModal');
+}
+$('accountModalAddBtn').onclick=()=>{hideModal('accountModal');$('addAccountBtn').click()};
 
 $('addAccountBtn').onclick=()=>{
   lastEmailDomain='';userEditedImap=false;userEditedSmtp=false;cancelPendingAutoDetect();
@@ -1703,7 +1765,7 @@ function renderBottomNav(){
   const more=$('bottomMoreBtn');
   if(more)more.onclick=()=>$('menuBtn').click();
   const account=$('bottomAccountBtn');
-  if(account)account.onclick=()=>$('menuBtn').click();
+  if(account)account.onclick=openAccountModal;
 }
 function populateSearchFolderSelect(){
   const sel=$('searchFolderSelect');
@@ -2258,6 +2320,7 @@ window.handleAndroidBack=function(fromNative=false){
   if(!$('providerModal').classList.contains('hidden')){hideModal('providerModal');return true}
   if(!$('composeModal').classList.contains('hidden')){hideModal('composeModal');return true}
   if(!$('themeModal').classList.contains('hidden')){hideModal('themeModal');return true}
+  if(!$('accountModal').classList.contains('hidden')){hideModal('accountModal');return true}
   if($('sidebar').classList.contains('open')){closeSidebar(true);return true}
   if(!$('loginPage').classList.contains('hidden')&&activeAccount()){showDashboard();return true}
   if($('dashboard').classList.contains('mobile-reading')){$('dashboard').classList.remove('mobile-reading');return true}
