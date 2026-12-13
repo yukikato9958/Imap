@@ -80,7 +80,13 @@ menebak identitas produk dari nol setiap kali.
   dan tulis yang sama dengan drawer, dan disembunyikan saat membaca email.
 - Target sentuh semua kontrol minimal 44x44px.
 - Layout: tiga pane di desktop, rel ikon pada lebar tablet 861 sampai
-  1024px, satu pane dengan drawer di bawah 861px. Tidak ada overflow
+  1024px, satu pane dengan drawer di bawah 861px. Di browser mobile
+  dengan viewport pendek (display-mode browser, tinggi maksimal 820px)
+  kerangka dirapatkan: tanpa padding atas paksa, header dan pencarian
+  ringkas, tombol folder pencarian sejajar kotak pencarian, pagination
+  dan navigasi bawah lebih pendek, supaya daftar email mulai lebih
+  tinggi. Mode standalone/PWA tidak dirapatkan karena tampilannya sudah
+  pas di layar penuh. Tidak ada overflow
   horizontal di lebar mana pun, termasuk isi email HTML dari pengirim:
   gambar dan tabel email dibatasi max-width 100 persen dan teks panjang
   membungkus.
