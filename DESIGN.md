@@ -96,7 +96,9 @@ di atas gradasi halus.
 - Skala radius: input dan kontrol 12px, baris email dan banner 16px,
   panel desktop 22px, modal 22px. Bentuk pill untuk pencarian, chip,
   tombol aksi utama, navigasi aktif, toolbar baca email, dan kapsul
-  navigasi bawah mobile.
+  navigasi bawah mobile. Toolbar baca email adalah kapsul liquid
+  glass transparan di atas, di bawah baris kembali/tema/bintang;
+  kapsul navigasi bawah disembunyikan saat membaca email.
 - Tanpa border tebal dan bayangan keras. Hierarki dibangun dengan
   permukaan kaca, spasi, garis tipis, dan aksen biru royal.
 - Daftar email berupa panel kaca membulat 16px berjarak kecil antar

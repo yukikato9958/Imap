@@ -397,7 +397,7 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
    disorot/difokuskan/ditekan dan label Balas ikut menyusut. */
 .detail-toolbar{
   position:absolute;left:50%;transform:translateX(-50%);z-index:60;
-  bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  top:calc(66px + env(safe-area-inset-top,0px));
   display:flex;align-items:center;gap:2px;padding:6px;max-width:calc(100% - 24px);
   background:var(--surface);border:1px solid var(--outline-variant);border-radius:99px;
   box-shadow:0 10px 32px rgba(20,24,40,.16),0 2px 8px rgba(20,24,40,.10)
@@ -427,7 +427,7 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
 }
 .toolbar-btn.is-danger:hover,.toolbar-btn.is-danger:focus-visible,.toolbar-btn.is-danger:active{color:var(--error)}
 .detail-scroll{
-  flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 22px 116px;width:100%;max-width:880px;margin:0 auto;
+  flex:1;overflow-y:auto;overflow-x:hidden;padding:78px 22px 32px;width:100%;max-width:880px;margin:0 auto;
   display:flex;flex-direction:column;gap:16px
 }
 .detail-subject{font-size:20px;font-weight:700;line-height:1.3;word-break:break-word}
@@ -620,9 +620,10 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   .detail-pane{display:none;height:100%;min-height:0}
   .app-shell.mobile-reading .list-pane{display:none}
   .app-shell.mobile-reading .detail-pane{display:flex}
+  .app-shell.mobile-reading .bottom-nav{display:none}
   .detail-topbar{padding:10px 14px 0}
-  .detail-toolbar{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-  .detail-scroll{padding:10px 16px 112px}
+  .detail-toolbar{top:calc(62px + env(safe-area-inset-top,0px))}
+  .detail-scroll{padding:74px 16px 32px}
   .detail-subject{font-size:18px}
   .msg-detail-head{flex-direction:row;flex-wrap:nowrap;gap:8px}
   .msg-detail-sender-wrap{flex:1;min-width:0}
@@ -723,9 +724,12 @@ html[data-dark="true"] .msg-card{box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1
 }
 .msg-avatar,.account-option-avatar{border-radius:14px}
 .detail-toolbar{
-  background:var(--surface-high);border:1px solid var(--glass-border);
-  box-shadow:var(--glass-shadow);
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.20),0 18px 40px rgba(0,0,0,.28);
+  backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);
+  -webkit-backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);
 }
+html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
 .toolbar-btn.is-default,.toolbar-btn:hover,.toolbar-btn:focus-visible,.toolbar-btn:active{background:var(--surface-container)}
 .modal-backdrop{background:rgba(10,14,24,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .modal-card{background:var(--surface-high);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
