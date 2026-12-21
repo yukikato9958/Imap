@@ -36,6 +36,8 @@
   --outline:#A3A3A3;
   --outline-variant:#E8E8E8;
   --error:#111111;
+  --on-error:#FFFFFF;
+  --selected:#0071E3;
 --r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
   --success:#111111;
 }
@@ -83,7 +85,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .btn-primary:hover:not(:disabled){filter:brightness(1.08)}
 .btn-ghost{background:transparent;color:var(--on-bg)}
 .btn-ghost:hover{background:var(--surface-low)}
-.btn-danger{background:var(--error);color:#fff}
+.btn-danger{background:var(--error);color:var(--on-error)}
 .btn-outline{background:var(--surface);border:1px solid var(--outline-variant);color:var(--on-bg)}
 .btn-outline:hover:not(:disabled){background:var(--surface-low)}
 
@@ -326,7 +328,8 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 }
 .filter-row{display:flex;gap:5px;flex-wrap:nowrap}
 .filter-row .chip{flex:0 0 auto;padding:7px 10px;font-size:12px}
-.filter-row .chip-select{border-style:dashed;color:var(--on-surface-variant)}
+.filter-row .chip-select{border:1.5px dashed var(--outline);background:transparent;color:var(--on-surface-variant)}
+.bulk-count{font-size:12.5px;font-weight:700;white-space:nowrap;padding:0 2px}
 .filter-row .chip-select.active{border-style:solid;color:var(--on-primary)}
 .bulk-bar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -342,8 +345,9 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
   cursor:pointer;transition:background .12s ease;position:relative
 }
 .msg-card:hover{background:var(--surface-low)}
-.msg-card.selected{background:var(--primary);color:var(--on-primary);margin:4px 8px;border-radius:12px;border-bottom-color:transparent}
-.msg-card.selected .msg-time,.msg-card.selected .msg-snippet,.msg-card.selected .msg-star{color:var(--on-primary);opacity:.75}
+.msg-card.selected{background:var(--selected);color:var(--on-primary);margin:4px 8px;border-radius:12px;border-bottom-color:transparent}
+.msg-card.selected .msg-time,.msg-card.selected .msg-snippet,.msg-card.selected .msg-star,.msg-card.selected .attachment-mark{color:var(--on-primary);opacity:.95}
+.msg-card.selected .msg-star[aria-pressed="true"]{color:var(--on-primary)}
 .msg-card.selected .unread-dot{background:var(--on-primary)}
 .traffic-dots{display:flex;gap:8px;padding:6px 6px 10px}
 .traffic-dots span{width:12px;height:12px;border-radius:50%}
@@ -380,7 +384,7 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 /* Pane isi email */
 .detail-pane{position:relative;display:flex;flex-direction:column;background:var(--surface);overflow:hidden;min-width:0}
 .detail-topbar{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px 0;flex-shrink:0}
-.detail-topbar .icon-btn{width:42px;height:42px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface)}
+.detail-topbar .icon-btn{width:44px;height:44px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface)}
 .detail-topbar>.icon-btn:first-child{margin-right:auto}
 .detail-topbar .theme-toggle-btn{margin-right:8px}
 html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4)}
@@ -453,6 +457,47 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   text-align:center;padding:36px 20px;gap:10px;color:var(--on-surface-variant)
 }
 
+/* Lencana jumlah belum dibaca */
+.unread-badge{
+  margin-left:auto;flex-shrink:0;min-width:22px;height:22px;padding:0 6px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:99px;
+  background:var(--primary);color:var(--on-primary);font-size:11.5px;font-weight:700;line-height:1
+}
+.nav-item{position:relative}
+.bottom-nav-btn{position:relative}
+.bottom-nav-btn .unread-badge{position:absolute;top:3px;right:calc(50% - 24px);margin:0}
+.bottom-nav-btn.is-compose{color:var(--on-primary);background:var(--primary);border-radius:99px;margin:2px;font-weight:700}
+.bottom-nav-btn.is-compose:active{background:var(--selected)}
+
+/* Lampiran di detail dan formulir tulis */
+.attachment-list{display:flex;flex-direction:column;gap:6px}
+.attachment-list-title{font-size:12.5px;font-weight:700;color:var(--on-surface-variant)}
+.attachment-item{
+  display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;
+  border:1px solid var(--outline-variant);border-radius:var(--r-control);background:var(--surface-low);min-width:0
+}
+.attachment-item .icon{color:var(--primary)}
+.attachment-item-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.attachment-item-name{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attachment-item-size{font-size:12px;color:var(--on-surface-variant)}
+.compose-attach-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.compose-attach-note{font-size:12px;color:var(--on-surface-variant)}
+.compose-attach-chips{display:flex;flex-wrap:wrap;gap:6px}
+.compose-attach-chips:empty{display:none}
+.attach-chip{
+  display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:44px;
+  padding:4px 4px 4px 12px;border:1px solid var(--outline-variant);border-radius:99px;
+  background:var(--surface-low);font-size:12.5px
+}
+.attach-chip .icon{color:var(--primary)}
+.attach-chip-name{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.attach-chip-size{color:var(--on-surface-variant);white-space:nowrap}
+.attach-chip-remove{width:40px;height:40px;border-radius:50%}
+.compose-attach-total{font-size:12px;color:var(--on-surface-variant)}
+.draft-status{font-size:12px;color:var(--on-surface-variant);white-space:nowrap}
+.modal-footer{flex-wrap:wrap}
+.modal-footer-spacer{flex:1}
+
 /* Modal */
 .modal-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,.5);
@@ -496,7 +541,7 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
 /* Pilihan tema: segmented Terang/Gelap, tanpa modal */
 .theme-seg{display:flex;background:var(--surface-low);border:1px solid var(--outline-variant);border-radius:99px;padding:3px;gap:2px;margin:2px 0 6px}
 .theme-seg button{
-  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
   border:none;background:transparent;color:var(--on-surface-variant);border-radius:99px;
   padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer
 }
@@ -504,7 +549,7 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
 .theme-seg .icon{width:16px;height:16px}
 /* Tombol sinkron: lingkaran berborder, satu keluarga dengan tombol
    Kembali dan Bintang di toolbar pill */
-#refreshBtn{width:42px;height:42px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface);color:var(--on-bg)}
+#refreshBtn{width:44px;height:44px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface);color:var(--on-bg)}
 #refreshBtn:hover:not(:disabled){background:var(--surface-low)}
 
 /* Toast */
@@ -536,6 +581,7 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   .nav-item{justify-content:center;padding:10px}
   #composeBtn{width:44px;padding:10px}
   .account-dot{width:14px;height:14px}
+  .nav-item .unread-badge{position:absolute;top:2px;right:2px;margin:0}
 }
 @media(max-width:860px){
   .mobile-only{display:inline-flex}
@@ -587,11 +633,12 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   }
   .bottom-nav-btn{
     flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    background:transparent;border:none;color:var(--on-surface-variant);font-size:11px;font-weight:500;cursor:pointer
+    background:transparent;border:none;color:var(--on-surface-variant);font-size:12px;font-weight:500;cursor:pointer
   }
   .bottom-nav-btn.active{color:var(--primary);background:var(--primary-container);border-radius:99px;font-weight:700}
   .bottom-nav-btn:disabled{opacity:.45;cursor:not-allowed}
   .app-shell.mobile-reading .bottom-nav{display:none}
+  .modal-footer-spacer{flex-basis:100%;height:0}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 /* Browser mobile viewport pendek: bilah browser memakan ruang vertikal,
@@ -891,9 +938,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       </div>
 
       <div id="bulkBar" class="bulk-bar hidden">
-        <button type="button" class="btn btn-outline" id="selectAllBtn">Pilih semua</button>
-        <button type="button" class="btn btn-outline" id="readBtn">Dibaca</button>
-        <button type="button" class="btn btn-outline" id="unreadBtn">Belum dibaca</button>
+        <span class="bulk-count" id="bulkCount" role="status" aria-live="polite">0 dipilih</span>
+        <button type="button" class="btn btn-outline" id="selectAllBtn">Pilih semua yang tampil (0)</button>
+        <button type="button" class="btn btn-outline" id="readBtn">Tandai dibaca</button>
+        <button type="button" class="btn btn-outline" id="unreadBtn">Tandai belum</button>
         <button type="button" class="btn btn-danger" id="deleteBtn">Hapus</button>
       </div>
     </div>
@@ -961,6 +1009,19 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           <label class="field-label" for="composeText">Pesan</label>
           <textarea id="composeText" class="textarea" rows="8" placeholder="Tulis pesan kamu di sini" required></textarea>
         </div>
+        <div class="field-group">
+          <div class="compose-attach-row">
+            <button type="button" class="btn btn-outline" id="composeAttachBtn" aria-label="Lampirkan file">
+              <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-paperclip"/></svg>
+              <span>Lampirkan</span>
+            </button>
+            <span class="compose-attach-note">Maksimal 10 file, total 10 MB.</span>
+            <span class="compose-attach-total" id="composeAttachTotal" role="status"></span>
+          </div>
+          <input type="file" id="composeAttachInput" class="hidden" multiple aria-label="Pilih file lampiran">
+          <div class="compose-attach-chips" id="composeAttachChips"></div>
+          <span class="compose-attach-note hidden" id="composeAttachLocalNote">File dari perangkat tidak ikut tersimpan di draf. Lampirkan lagi bila halaman dimuat ulang.</span>
+        </div>
         <div class="compose-smtp-box">
           <button type="button" class="compose-smtp-toggle" id="composeSmtpToggleBtn" aria-expanded="false" aria-controls="composeSmtpBody">
             <span>Pengaturan pengiriman (SMTP)</span>
@@ -980,7 +1041,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" data-close="composeModal">Batal</button>
+        <span class="draft-status" id="draftStatus" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-ghost text-error hidden" id="discardDraftBtn">Buang draf</button>
+        <span class="modal-footer-spacer"></span>
+        <button type="button" class="btn btn-outline" data-close="composeModal">Tutup</button>
         <button type="submit" class="btn btn-primary" id="sendMailBtn">Kirim email</button>
       </div>
     </form>
@@ -1031,8 +1095,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 const AVATAR_COLORS=['#0A84FF','#0A5CB8','#12325A','#262626','#404040','#525252'];
 function accountColor(a,i){return AVATAR_COLORS.includes(a?.avatarColor)?a.avatarColor:AVATAR_COLORS[(i||0)%AVATAR_COLORS.length]}
 const THEMES={
-  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#E8F2FF','--on-primary-container':'#0A5CB8','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'#ECECEC','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#FFFFFF','--on-bg':'#171717','--surface':'#FFFFFF','--surface-low':'#F5F5F5','--surface-container':'#EFEFEF','--surface-high':'#EDEDED','--on-surface-variant':'#737373','--outline':'#A3A3A3','--outline-variant':'#E8E8E8','--error':'#111111'}},
-  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#12325A','--on-primary-container':'#B9D9FF','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'#262626','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#0A0A0A','--on-bg':'#F2F2F2','--surface':'#141414','--surface-low':'#1C1C1C','--surface-container':'#262626','--surface-high':'#262626','--on-surface-variant':'#A3A3A3','--outline':'#595959','--outline-variant':'#262626','--error':'#FAFAFA'}}
+  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#E8F2FF','--on-primary-container':'#0A5CB8','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'#ECECEC','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#FFFFFF','--on-bg':'#171717','--surface':'#FFFFFF','--surface-low':'#F5F5F5','--surface-container':'#EFEFEF','--surface-high':'#EDEDED','--on-surface-variant':'#737373','--outline':'#A3A3A3','--outline-variant':'#E8E8E8','--error':'#111111','--on-error':'#FFFFFF','--selected':'#0071E3'}},
+  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#12325A','--on-primary-container':'#B9D9FF','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'#262626','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#0A0A0A','--on-bg':'#F2F2F2','--surface':'#141414','--surface-low':'#1C1C1C','--surface-container':'#262626','--surface-high':'#262626','--on-surface-variant':'#A3A3A3','--outline':'#595959','--outline-variant':'#262626','--error':'#FAFAFA','--on-error':'#111111','--selected':'#0071E3'}}
 };
 /* Tema lama sebelum clean: yang gelap dipindah ke Gelap, sisanya ke Terang. */
 const LEGACY_DARK_THEMES=['DARK','CYBER_MANGA_DARK','CARTOON_BLACK_NOIR','CARTOON_MIDNIGHT_POP','CARTOON_SHADOW_PURPLE','SAKURA_YORU','HUJAN_TOKYO'];
@@ -1127,11 +1191,42 @@ const state={
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),snippetCache:new Map(),snippetPending:new Set(),
   page:1,pageSize:30,totalMessages:0,totalPages:0,syncFailed:false,loadingMore:false,loadMoreFailed:false,
-  themeId:'LIGHT',selectedAvatarColor:AVATAR_COLORS[0]
+  themeId:'LIGHT',selectedAvatarColor:AVATAR_COLORS[0],
+  unseenByFolder:{},composeMode:'NEW',composeAttachments:[]
 };
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const activeAccount=()=>state.accounts.find(a=>a.id===state.activeId);
+
+const MAX_ATTACHMENTS=10;
+const MAX_ATTACHMENT_TOTAL_BYTES=10*1024*1024;
+function formatBytes(bytes){
+  const n=Number(bytes)||0;
+  if(n<1024)return n+' B';
+  if(n<1024*1024)return (n/1024).toFixed(n<10*1024?1:0).replace('.',',')+' KB';
+  return (n/(1024*1024)).toFixed(n<10*1024*1024?1:0).replace('.',',')+' MB';
+}
+function inboxFolder(){return state.folders.find(f=>folderType(f)==='inbox')}
+function inboxUnseen(){
+  const f=inboxFolder();
+  if(!f)return null;
+  const n=state.unseenByFolder[f.path];
+  return Number.isFinite(n)?n:null;
+}
+function unreadBadgeHtml(count){
+  if(!Number.isFinite(count)||count<=0)return '';
+  const label=count>99?'99+':String(count);
+  return `<span class="unread-badge" title="${count} belum dibaca" aria-hidden="true">${label}</span>`;
+}
+function renderUnreadBadges(){renderAccountsSidebar();renderFolders()}
+function adjustInboxUnseen(delta){
+  const f=inboxFolder();
+  if(!f||!delta)return;
+  const current=state.unseenByFolder[f.path];
+  if(!Number.isFinite(current))return;
+  state.unseenByFolder[f.path]=Math.max(0,current+delta);
+  renderUnreadBadges();
+}
 
 function getTimedCache(map,key){
   const entry=map.get(key);
@@ -1659,11 +1754,15 @@ $('loginForm').addEventListener('submit',async e=>{
 /* Akun dan folder di sidebar */
 function renderAccountsSidebar(){
   const box=$('accountList');
+  const unseen=inboxUnseen();
   box.innerHTML=state.accounts.map(a=>{
     const active=a.id===state.activeId;
-    return `<button type="button" class="nav-item ${active?'active':''}" data-acc-id="${esc(a.id)}" title="${esc(a.email)}" aria-label="${esc(a.email)}" ${active?'aria-current="true"':''}>
+    const badge=active?unreadBadgeHtml(unseen):'';
+    const label=active&&unseen>0?`${a.email}, ${unseen} belum dibaca`:a.email;
+    return `<button type="button" class="nav-item ${active?'active':''}" data-acc-id="${esc(a.id)}" title="${esc(a.email)}" aria-label="${esc(label)}" ${active?'aria-current="true"':''}>
       <span class="account-dot" style="background:${esc(accountColor(a))}"></span>
       <span class="nav-item-text">${esc(a.displayName||a.email)}</span>
+      ${badge}
     </button>`;
   }).join('');
   box.querySelectorAll('[data-acc-id]').forEach(btn=>btn.onclick=()=>switchAccount(btn.dataset.accId));
@@ -1671,6 +1770,7 @@ function renderAccountsSidebar(){
 
 function switchAccount(id){
   if(id===state.activeId){closeSidebar(true);hideModal('accountModal');return}
+  clearComposeSession();
   state.activeId=id;state.currentFolder='INBOX';state.page=1;state.searchMode=false;state.searchQuery='';
   state.filter='ALL';state.selected.clear();state.currentMessage=null;state.activeMessageKey='';
   $('searchInput').value='';$('searchBanner').classList.add('hidden');$('clearSearchBtn').classList.add('hidden');
@@ -1709,6 +1809,8 @@ $('logoutBtn').onclick=async()=>{
   const a=activeAccount();if(!a)return;
   try{await api('/api/logout',{method:'POST',body:JSON.stringify({})})}catch{}
   localStorage.removeItem('danke_search_history_'+a.id);
+  localStorage.removeItem(draftKeyFor(a.id));
+  clearComposeSession();
   state.accounts=state.accounts.filter(x=>x.id!==state.activeId);
   state.activeId=state.accounts[0]?.id||null;
   saveAccounts();
@@ -1750,16 +1852,26 @@ async function loadFolders(){
   const data=await api('/api/folders');
   state.folders=Array.isArray(data)?data:(data.folders||[]);
   if(!state.folders.length)state.folders=[{name:'INBOX',path:'INBOX',specialUse:'\\Inbox'}];
+  state.unseenByFolder={};
+  state.folders.forEach(f=>{
+    if(Number.isFinite(Number(f.unseen))&&f.unseen!==null&&f.unseen!==undefined){
+      state.unseenByFolder[f.path]=Number(f.unseen);
+    }
+  });
   renderFolders();
+  renderAccountsSidebar();
   populateSearchFolderSelect();
 }
 function renderFolders(){
   const list=$('folderList');
   list.innerHTML=state.folders.map((f,i)=>{
     const type=folderType(f),active=state.currentFolder===f.path&&!state.searchMode;
-    return `<button type="button" class="nav-item ${active?'active':''}" data-folder-idx="${i}" aria-label="${esc(friendlyFolderName(f))}" ${active?'aria-current="page"':''}>
+    const unseen=type==='inbox'?state.unseenByFolder[f.path]:null;
+    const label=unseen>0?`${friendlyFolderName(f)}, ${unseen} belum dibaca`:friendlyFolderName(f);
+    return `<button type="button" class="nav-item ${active?'active':''}" data-folder-idx="${i}" aria-label="${esc(label)}" ${active?'aria-current="page"':''}>
       <span class="row" aria-hidden="true">${folderIconSvg(type)}</span>
       <span class="nav-item-text">${esc(friendlyFolderName(f))}</span>
+      ${unreadBadgeHtml(unseen)}
     </button>`;
   }).join('');
   list.querySelectorAll('[data-folder-idx]').forEach(btn=>btn.onclick=()=>{
@@ -1775,16 +1887,22 @@ function renderBottomNav(){
   const nav=$('bottomNav');if(!nav)return;
   const items=[
     {type:'inbox',label:'Kotak Masuk'},
-    {type:'sent',label:'Terkirim'},
-    {type:'trash',label:'Sampah'}
+    {type:'sent',label:'Terkirim'}
   ];
+  const unseen=inboxUnseen();
   nav.innerHTML=items.map(item=>{
     const folder=state.folders.find(f=>folderType(f)===item.type);
     const active=Boolean(folder)&&state.currentFolder===folder.path&&!state.searchMode;
-    return `<button type="button" class="bottom-nav-btn ${active?'active':''}" data-bottom-folder="${item.type}" ${folder?'':'disabled'} ${active?'aria-current="page"':''}>
-      ${folderIconSvg(item.type,'icon')}<span>${item.label}</span>
+    const badge=item.type==='inbox'?unreadBadgeHtml(unseen):'';
+    const label=item.type==='inbox'&&unseen>0?`${item.label}, ${unseen} belum dibaca`:item.label;
+    return `<button type="button" class="bottom-nav-btn ${active?'active':''}" data-bottom-folder="${item.type}" aria-label="${esc(label)}" ${folder?'':'disabled'} ${active?'aria-current="page"':''}>
+      ${folderIconSvg(item.type,'icon')}<span>${item.label}</span>${badge}
     </button>`;
-  }).join('')+`<button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun">
+  }).join('')
+  +`<button type="button" class="bottom-nav-btn is-compose" id="bottomComposeBtn" aria-label="Tulis email baru">
+      ${icon('square-pen')}<span>Tulis</span>
+    </button>`
+  +`<button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun">
       ${icon('user')}<span>Akun</span>
     </button>`;
   nav.querySelectorAll('[data-bottom-folder]').forEach(btn=>btn.onclick=()=>{
@@ -1796,6 +1914,8 @@ function renderBottomNav(){
     $('dashboard').classList.remove('mobile-reading');
     syncFilterChips();renderFolders();loadInbox(1);
   });
+  const compose=$('bottomComposeBtn');
+  if(compose)compose.onclick=()=>openCompose(false);
   const account=$('bottomAccountBtn');
   if(account)account.onclick=openAccountModal;
 }
@@ -1858,11 +1978,18 @@ function setPaginationData(data){
   state.page=Math.min(Math.max(1,Number(data.page)||state.page),maxPage);
   updateLoadMore();
 }
+function updateBulkBar(){
+  const countEl=$('bulkCount'),allBtn=$('selectAllBtn');
+  if(!countEl||!allBtn)return;
+  countEl.textContent=`${state.selected.size} dipilih`;
+  allBtn.textContent=`Pilih semua yang tampil (${filteredMessages().length})`;
+}
 function syncFilterChips(){
   $('filterRow').querySelectorAll('[data-filter]').forEach(c=>{const on=c.dataset.filter===state.filter;c.classList.toggle('active',on);c.setAttribute('aria-pressed',String(on))});
   $('toggleSelectModeBtn').classList.toggle('active',state.selectMode);
   $('toggleSelectModeBtn').setAttribute('aria-pressed',String(state.selectMode));
   $('bulkBar').classList.toggle('hidden',!state.selectMode);
+  updateBulkBar();
 }
 $('filterRow').querySelectorAll('[data-filter]').forEach(chip=>chip.onclick=()=>{
   state.filter=chip.dataset.filter;
@@ -1935,6 +2062,7 @@ function renderMessages(){
   if(!items.length){
     list.innerHTML=`<div class="empty-state" role="status">${icon('mail','icon icon-lg')}<strong>Tidak ada email di sini</strong><span class="state-text">Folder ini kosong, atau tidak ada email yang cocok dengan filter.</span></div>`+loadMoreHtml();
     bindLoadMore();
+    updateBulkBar();
     return;
   }
   list.innerHTML=items.map(m=>{
@@ -1983,12 +2111,14 @@ function renderMessages(){
   });
   list.querySelectorAll('[data-select-key]').forEach(cb=>cb.addEventListener('change',()=>{
     if(cb.checked)state.selected.add(cb.dataset.selectKey);else state.selected.delete(cb.dataset.selectKey);
+    updateBulkBar();
   }));
   list.querySelectorAll('[data-star-uid]').forEach(btn=>btn.addEventListener('click',async e=>{
     e.stopPropagation();
     const uid=Number(btn.dataset.starUid),folder=btn.dataset.starFolder,wasStarred=btn.dataset.starred==='1';
     await toggleStarMessage(uid,folder,wasStarred);
   }));
+  updateBulkBar();
   loadSnippets(items);
 }
 async function loadSnippets(items){
@@ -2142,7 +2272,11 @@ async function doSearch(page=1,forceRefresh=false,append=false){
   }
 }
 
-$('refreshBtn').onclick=()=>{clearListCachesForActiveAccount();if(state.searchMode)doSearch(1,true);else loadInbox(1,true)};
+$('refreshBtn').onclick=async()=>{
+  clearListCachesForActiveAccount();
+  try{await loadFolders()}catch{/* lencana lama tetap tampil bila status folder gagal */}
+  if(state.searchMode)doSearch(1,true);else loadInbox(1,true);
+};
 
 /* Membuka dan menampilkan isi email */
 function renderEmptyDetail(){
@@ -2165,11 +2299,14 @@ async function openMessage(uid,folder){
   if(!wasReading)pushUiHistory('message');
   const listMsg=state.messages.find(m=>Number(m.uid)===Number(uid)&&(m.folder||state.currentFolder)===msgFolder);
   const flagged=Boolean(listMsg&&(listMsg.flagged||(listMsg.flags||[]).includes('\\Flagged')));
+  const wasUnread=Boolean(listMsg&&!listMsg.seen&&
+    !(listMsg.flags||[]).includes('\\Seen')&&!state.messageCache.has(cacheKey));
   if(listMsg){
     listMsg.seen=true;
     if(!(listMsg.flags||[]).includes('\\Seen'))listMsg.flags=[...(listMsg.flags||[]),'\\Seen'];
   }
   renderMessages();
+  if(wasUnread&&msgFolder===inboxFolder()?.path)adjustInboxUnseen(-1);
   api('/api/message/action',{method:'POST',body:JSON.stringify({folder:msgFolder,uids:[Number(uid)],action:'read'})}).catch(()=>{});
 
   const cached=state.messageCache.get(cacheKey);
@@ -2189,6 +2326,37 @@ async function openMessage(uid,folder){
     $('messageView').innerHTML=`<div class="detail-topbar"><button type="button" class="icon-btn mobile-only" id="backMobileErr" title="Kembali" aria-label="Kembali">${icon('arrow-left')}</button></div><div class="empty-state" role="alert"><strong class="text-error">Gagal membuka email</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-message>Coba lagi</button></div>`;
     $('backMobileErr')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
     $('messageView').querySelector('[data-retry-message]')?.addEventListener('click',()=>openMessage(uid,msgFolder));
+  }
+}
+
+async function downloadAttachment(message,att,btn){
+  const original=btn.textContent;
+  btn.disabled=true;btn.textContent='Mengunduh...';
+  try{
+    const params=new URLSearchParams({folder:message.folder});
+    const response=await fetch(
+      '/api/message/'+encodeURIComponent(message.uid)+
+      '/attachments/'+encodeURIComponent(att.index)+'?'+params.toString(),
+      {headers:apiHeaders()}
+    );
+    if(!response.ok){
+      let data={};
+      try{data=await response.json()}catch{}
+      throw new Error(data.error||`Unduhan gagal (${response.status})`);
+    }
+    const blob=await response.blob();
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=att.filename||'lampiran';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(err){
+    toast(err.message||'Gagal mengunduh lampiran. Coba lagi.');
+  }finally{
+    btn.disabled=false;btn.textContent=original;
   }
 }
 
@@ -2232,7 +2400,20 @@ function renderMessage(){
           <button type="button" class="btn btn-outline" id="allowImagesBtn">Tampilkan gambar</button>
         </div>`:''}
 
+        ${(m.attachments||[]).length?`<div class="attachment-list">
+          <div class="attachment-list-title">Lampiran (${m.attachments.length})</div>
+          ${m.attachments.map(att=>`<div class="attachment-item">
+            ${icon('paperclip')}
+            <span class="attachment-item-text">
+              <span class="attachment-item-name" title="${esc(att.filename)}">${esc(att.filename)}</span>
+              <span class="attachment-item-size">${esc(formatBytes(att.size))}</span>
+            </span>
+            <button type="button" class="btn btn-outline" data-download-attachment="${esc(att.index)}" aria-label="Unduh lampiran ${esc(att.filename)}">Unduh</button>
+          </div>`).join('')}
+        </div>`:''}
+
         <div class="email-body-wrap" id="messageBody"></div>
+
       </div>
     </div>
     <div class="detail-toolbar" role="toolbar" aria-label="Aksi email">
@@ -2251,6 +2432,12 @@ function renderMessage(){
   $('deleteMessage').onclick=()=>actionMessages('delete',[{uid:m.uid,folder:m.folder}]).then(()=>{state.currentMessage=null;state.activeMessageKey='';renderEmptyDetail()});
   $('markUnreadMessage').onclick=()=>actionMessages('unread',[{uid:m.uid,folder:m.folder}]);
   $('allowImagesBtn')?.addEventListener('click',()=>{state.allowExternalImages=true;renderMessage()});
+  $('messageView').querySelectorAll('[data-download-attachment]').forEach(btn=>{
+    btn.onclick=()=>{
+      const att=(m.attachments||[]).find(a=>Number(a.index)===Number(btn.dataset.downloadAttachment));
+      if(att)downloadAttachment(m,att,btn);
+    };
+  });
 
   const openReplyModal=mode=>{
     const subj=(m.subject||'').replace(/^(Re|Fwd):\s*/i,'');
@@ -2263,6 +2450,13 @@ function renderMessage(){
     $('toggleCcBtn').setAttribute('aria-expanded',String(Boolean(mode==='REPLY_ALL'&&m.cc)));
     $('composeSubject').value=(mode==='FORWARD'?'Fwd: ':'Re: ')+subj;
     $('composeText').value=quote;
+    state.composeMode=mode;
+    state.composeAttachments=mode==='FORWARD'
+      ?(m.attachments||[]).map(att=>({
+          kind:'forwarded',folder:m.folder,uid:Number(m.uid),index:Number(att.index),
+          filename:att.filename,size:Number(att.size)||0,contentType:att.contentType||''
+        }))
+      :[];
     openCompose(true);
   };
   $('replyMessage').onclick=()=>openReplyModal('REPLY');
@@ -2308,6 +2502,7 @@ async function actionMessages(action,items){
       }
       clearListCachesForActiveAccount();
       if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);
+      try{await loadFolders()}catch{/* lencana disegarkan pada sinkron berikutnya */}
     }catch(err){toast(err.message);if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);}
   };
   if(!['archive','delete','read','unread'].includes(action)){await commit();toast(label,'success');return}
@@ -2329,8 +2524,20 @@ async function actionMessages(action,items){
       if(action==='read'){m.flags.push('\\Seen');m.seen=true}else{m.seen=false}
     });
   }
+  const unseenSnapshot={...state.unseenByFolder};
+  const inboxPath=inboxFolder()?.path;
+  let unseenDelta=0;
+  snapshot.forEach(m=>{
+    const key=(m.folder||state.currentFolder)+'::'+Number(m.uid??m.id);
+    if(!keys.has(key)||(m.folder||state.currentFolder)!==inboxPath)return;
+    const f=flagSnapshot.get(key);
+    const wasUnread=!(f&&f.seen)&&!((f&&f.flags)||[]).includes('\\Seen');
+    if(action==='unread'&&!wasUnread)unseenDelta++;
+    if(action!=='unread'&&wasUnread)unseenDelta--;
+  });
   state.selected.clear();
   renderMessages();
+  if(unseenDelta)adjustInboxUnseen(unseenDelta);
   toastUndo(label,()=>{
     state.messages=snapshot;
     state.messages.forEach(m=>{
@@ -2338,7 +2545,9 @@ async function actionMessages(action,items){
       const f=flagSnapshot.get(key);
       if(f){m.flags=f.flags;m.seen=f.seen}
     });
+    state.unseenByFolder=unseenSnapshot;
     renderMessages();
+    renderUnreadBadges();
     toast('Dibatalkan');
   },commit);
 }
@@ -2354,16 +2563,179 @@ $('deleteBtn').onclick=()=>{
 };
 $('confirmDeleteBtn').onclick=()=>{hideModal('deleteConfirmModal');actionMessages('delete',selectedItems())};
 
-/* Tulis dan kirim email */
+/* Tulis dan kirim email, lampiran, dan draf lokal per akun.
+   Draf hanya di perangkat ini (localStorage), bukan folder Draf IMAP.
+   File lokal tidak ikut tersimpan karena File tidak bisa disimpan di
+   localStorage; referensi lampiran asli untuk Teruskan ikut tersimpan. */
+function draftKeyFor(accountId){return 'danke_compose_draft_'+accountId}
+function draftKey(){const a=activeAccount();return a?draftKeyFor(a.id):null}
+function readDraft(){
+  const key=draftKey();
+  if(!key)return null;
+  try{
+    const draft=JSON.parse(localStorage.getItem(key)||'null');
+    return draft&&typeof draft==='object'?draft:null;
+  }catch{return null}
+}
+function composeValues(){
+  return {
+    title:$('composeTitle').textContent,
+    mode:state.composeMode,
+    to:$('composeTo').value,
+    cc:$('composeCc').value,
+    bcc:$('composeBcc').value,
+    subject:$('composeSubject').value,
+    text:$('composeText').value,
+    ccOpen:!$('composeCcWrap').classList.contains('hidden')
+  };
+}
+function composeHasContent(values){
+  return Boolean(values.to.trim()||values.cc.trim()||values.bcc.trim()||
+    values.subject.trim()||values.text.trim());
+}
+function forwardedComposeAttachments(){
+  return state.composeAttachments.filter(att=>att.kind==='forwarded');
+}
+function updateDraftUi(savedAt){
+  const status=$('draftStatus'),discard=$('discardDraftBtn');
+  if(savedAt){
+    const time=new Date(savedAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    status.textContent='Draf tersimpan '+time;
+  }else if(!readDraft()){
+    status.textContent='';
+  }
+  discard.classList.toggle('hidden',
+    !(composeHasContent(composeValues())||state.composeAttachments.length||readDraft()));
+}
+function saveDraftNow(){
+  const key=draftKey();
+  if(!key)return;
+  const values=composeValues();
+  const forwarded=forwardedComposeAttachments();
+  if(!composeHasContent(values)&&!forwarded.length){
+    localStorage.removeItem(key);
+    updateDraftUi(null);
+    return;
+  }
+  const savedAt=Date.now();
+  try{
+    localStorage.setItem(key,JSON.stringify({
+      ...values,
+      forwardedAttachments:forwarded.map(att=>({
+        folder:att.folder,uid:att.uid,index:att.index,
+        filename:att.filename,size:att.size,contentType:att.contentType
+      })),
+      savedAt
+    }));
+  }catch{
+    $('draftStatus').textContent='Draf gagal disimpan di perangkat ini';
+    return;
+  }
+  updateDraftUi(savedAt);
+}
+let draftSaveTimer=null;
+function scheduleDraftSave(){
+  clearTimeout(draftSaveTimer);
+  draftSaveTimer=setTimeout(saveDraftNow,500);
+  updateDraftUi(null);
+}
+function composeAttachmentTotal(){
+  return state.composeAttachments.reduce((sum,att)=>sum+(Number(att.size)||0),0);
+}
+function renderComposeAttachments(){
+  const box=$('composeAttachChips');
+  box.innerHTML=state.composeAttachments.map((att,i)=>`<span class="attach-chip">
+      ${icon('paperclip','icon icon-sm')}
+      <span class="attach-chip-name" title="${esc(att.filename)}">${esc(att.filename)}</span>
+      <span class="attach-chip-size">${esc(formatBytes(att.size))}</span>
+      <button type="button" class="icon-btn attach-chip-remove" data-remove-attachment="${i}" title="Hapus lampiran" aria-label="Hapus lampiran ${esc(att.filename)}">${icon('x','icon icon-sm')}</button>
+    </span>`).join('');
+  box.querySelectorAll('[data-remove-attachment]').forEach(btn=>{
+    btn.onclick=()=>{
+      state.composeAttachments.splice(Number(btn.dataset.removeAttachment),1);
+      renderComposeAttachments();
+      scheduleDraftSave();
+    };
+  });
+  const total=composeAttachmentTotal();
+  $('composeAttachTotal').textContent=state.composeAttachments.length
+    ?`Total ${formatBytes(total)} dari 10 MB · ${state.composeAttachments.length} file`
+    :'';
+  $('composeAttachLocalNote').classList.toggle('hidden',
+    !state.composeAttachments.some(att=>att.kind==='local'));
+  updateDraftUi(null);
+}
+function addLocalFiles(fileList){
+  const files=[...fileList];
+  if(!files.length)return;
+  if(state.composeAttachments.length+files.length>MAX_ATTACHMENTS){
+    toast(`Lampiran maksimal ${MAX_ATTACHMENTS} file. Kurangi dulu sebelum mengirim.`);
+    return;
+  }
+  const addedBytes=files.reduce((sum,file)=>sum+file.size,0);
+  if(composeAttachmentTotal()+addedBytes>MAX_ATTACHMENT_TOTAL_BYTES){
+    toast('Total lampiran melebihi 10 MB. Kurangi dulu sebelum mengirim.');
+    return;
+  }
+  files.forEach(file=>state.composeAttachments.push({
+    kind:'local',file,filename:file.name,size:file.size,
+    contentType:file.type||'application/octet-stream'
+  }));
+  renderComposeAttachments();
+  scheduleDraftSave();
+}
+function clearComposeForm(){
+  $('composeTitle').textContent='Tulis email';
+  state.composeMode='NEW';
+  state.composeAttachments=[];
+  $('composeForm').reset();
+  $('composeCcWrap').classList.add('hidden');
+  $('toggleCcBtn').setAttribute('aria-expanded','false');
+  $('composeSmtpBody').classList.add('hidden');
+  $('composeSmtpToggleBtn').setAttribute('aria-expanded','false');
+  $('composeAttachInput').value='';
+  renderComposeAttachments();
+  $('draftStatus').textContent='';
+  updateDraftUi(null);
+}
+function clearComposeSession(){
+  clearTimeout(draftSaveTimer);
+  if($('composeForm'))clearComposeForm();
+}
+function applyDraft(draft){
+  $('composeTitle').textContent=draft.title||'Tulis email';
+  state.composeMode=draft.mode||'NEW';
+  $('composeTo').value=draft.to||'';
+  $('composeCc').value=draft.cc||'';
+  $('composeBcc').value=draft.bcc||'';
+  $('composeSubject').value=draft.subject||'';
+  $('composeText').value=draft.text||'';
+  $('composeCcWrap').classList.toggle('hidden',!draft.ccOpen);
+  $('toggleCcBtn').setAttribute('aria-expanded',String(Boolean(draft.ccOpen)));
+  $('composeSmtpBody').classList.add('hidden');
+  $('composeSmtpToggleBtn').setAttribute('aria-expanded','false');
+  state.composeAttachments=(draft.forwardedAttachments||[]).map(att=>({
+    kind:'forwarded',folder:att.folder,uid:Number(att.uid),index:Number(att.index),
+    filename:att.filename,size:Number(att.size)||0,contentType:att.contentType||''
+  }));
+  renderComposeAttachments();
+  updateDraftUi(draft.savedAt||null);
+}
 function openCompose(keepFields=false){
   const a=activeAccount();if(!a)return;
-  if(!keepFields){
-    $('composeTitle').textContent='Tulis email';
-    $('composeForm').reset();
-    $('composeCcWrap').classList.add('hidden');
-    $('toggleCcBtn').setAttribute('aria-expanded','false');
-    $('composeSmtpBody').classList.add('hidden');
-    $('composeSmtpToggleBtn').setAttribute('aria-expanded','false');
+  if(keepFields){
+    /* Balas/Teruskan: field dan lampiran sudah disiapkan pemanggil. */
+    renderComposeAttachments();
+    updateDraftUi(null);
+  }else if(state.composeAttachments.some(att=>att.kind==='local')&&
+      composeHasContent(composeValues())){
+    /* Sesi yang sama: file lokal masih di memori, tampilkan apa adanya. */
+    renderComposeAttachments();
+    const draft=readDraft();
+    updateDraftUi(draft?.savedAt||null);
+  }else{
+    const draft=readDraft();
+    if(draft)applyDraft(draft);else clearComposeForm();
   }
   $('composeSmtpHost').value=a.smtpHost||'';
   $('composeSmtpPort').value=a.smtpPort||465;
@@ -2380,20 +2752,90 @@ $('composeSmtpToggleBtn').onclick=()=>{
 $('toggleCcBtn').onclick=()=>{
   const open=$('composeCcWrap').classList.toggle('hidden')===false;
   $('toggleCcBtn').setAttribute('aria-expanded',String(open));
+  scheduleDraftSave();
 };
+['composeTo','composeCc','composeBcc','composeSubject','composeText'].forEach(id=>{
+  $(id).addEventListener('input',scheduleDraftSave);
+});
+$('composeAttachBtn').onclick=()=>$('composeAttachInput').click();
+$('composeAttachInput').addEventListener('change',e=>{
+  addLocalFiles(e.target.files);
+  e.target.value='';
+});
+$('discardDraftBtn').onclick=()=>{
+  const key=draftKey();
+  const snapshot={
+    values:composeValues(),
+    attachments:[...state.composeAttachments],
+    draftRaw:key?localStorage.getItem(key):null
+  };
+  clearTimeout(draftSaveTimer);
+  if(key)localStorage.removeItem(key);
+  clearComposeForm();
+  toastUndo('Draf dibuang',()=>{
+    applyDraft({
+      ...snapshot.values,
+      forwardedAttachments:snapshot.attachments
+        .filter(att=>att.kind==='forwarded')
+        .map(att=>({folder:att.folder,uid:att.uid,index:att.index,
+          filename:att.filename,size:att.size,contentType:att.contentType})),
+      savedAt:Date.now()
+    });
+    /* File lokal sesi ini ikut kembali dari memori, bukan dari draf. */
+    state.composeAttachments=snapshot.attachments;
+    renderComposeAttachments();
+    if(key&&snapshot.draftRaw)localStorage.setItem(key,snapshot.draftRaw);
+    else saveDraftNow();
+    const draft=readDraft();
+    updateDraftUi(draft?.savedAt||Date.now());
+  },()=>{});
+};
+async function fileToBase64(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  let binary='';
+  const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk){
+    binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+  }
+  return btoa(binary);
+}
 $('composeForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const a=activeAccount();if(!a)return;
   const smtpHost=$('composeSmtpHost').value.trim();
   if(!smtpHost){toast('Isi SMTP host terlebih dahulu untuk mengirim email.');return}
+  if(state.composeAttachments.length>MAX_ATTACHMENTS){
+    toast(`Lampiran maksimal ${MAX_ATTACHMENTS} file. Kurangi dulu sebelum mengirim.`);
+    return;
+  }
+  if(composeAttachmentTotal()>MAX_ATTACHMENT_TOTAL_BYTES){
+    toast('Total lampiran melebihi 10 MB. Kurangi dulu sebelum mengirim.');
+    return;
+  }
   const btn=$('sendMailBtn');btn.disabled=true;btn.textContent='Mengirim...';
   try{
+    const localAttachments=[];
+    for(const att of state.composeAttachments.filter(item=>item.kind==='local')){
+      localAttachments.push({
+        filename:att.filename,
+        contentType:att.contentType,
+        contentBase64:await fileToBase64(att.file)
+      });
+    }
     await api('/api/send',{method:'POST',body:JSON.stringify({
       to:$('composeTo').value.trim(),cc:$('composeCc').value.trim(),bcc:$('composeBcc').value.trim(),
       subject:$('composeSubject').value,text:$('composeText').value,
-      smtpHost,smtpPort:Number($('composeSmtpPort').value)||465,smtpSecure:$('composeSmtpSecure').value==='true'
+      smtpHost,smtpPort:Number($('composeSmtpPort').value)||465,smtpSecure:$('composeSmtpSecure').value==='true',
+      attachments:localAttachments,
+      forwardedAttachments:forwardedComposeAttachments().map(att=>({
+        folder:att.folder,uid:att.uid,index:att.index
+      }))
     })});
-    hideModal('composeModal');$('composeForm').reset();
+    const key=draftKey();
+    clearTimeout(draftSaveTimer);
+    if(key)localStorage.removeItem(key);
+    hideModal('composeModal');
+    clearComposeForm();
     toast('Email berhasil dikirim.','success');
   }catch(err){toast(err.message)}
   finally{btn.disabled=false;btn.textContent='Kirim email'}
