@@ -11,7 +11,8 @@ const { simpleParser } = require('mailparser');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json({ limit: '10mb' }));
+/* 16mb: lampiran lokal maks 10 MB terkirim sebagai base64 (+-13,4 MB). */
+app.use(express.json({ limit: '16mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const SESSION_SECRET = process.env.SESSION_SECRET;
@@ -440,6 +441,157 @@ function clearMessageCache(config, folder, uids) {
 
 function normalizeFolder(value) {
     return String(value || 'INBOX').trim();
+}
+
+// ========================================
+// LAMPIRAN
+// ========================================
+
+const MAX_ATTACHMENTS = 10;
+const MAX_ATTACHMENT_TOTAL_BYTES = 10 * 1024 * 1024;
+
+function sanitizeFilename(value, fallback = 'lampiran') {
+    const base = String(value || '')
+        .split(/[\\/]/)
+        .pop()
+        .replace(/[\u0000-\u001f\u007f"]/g, '')
+        .trim()
+        .slice(0, 180);
+    return base || fallback;
+}
+
+function sanitizeContentType(value) {
+    const type = String(value || '').trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9!#$&^_.+-]*\/[a-z0-9][a-z0-9!#$&^_.+-]*$/.test(type)
+        ? type
+        : 'application/octet-stream';
+}
+
+/* Lampiran asli email: bagian berdisposisi attachment, atau berkas
+   bernama yang bukan gambar inline terkait (related/cid). Indeks di
+   daftar inilah yang dipakai klien untuk unduh dan teruskan. */
+function realAttachments(parsed) {
+    const list = Array.isArray(parsed?.attachments) ? parsed.attachments : [];
+    return list.filter(att => {
+        const disposition = String(att.contentDisposition || '').toLowerCase();
+        if (disposition === 'attachment') return true;
+        return Boolean(att.filename) && !att.related;
+    });
+}
+
+function attachmentMetadata(parsed) {
+    return realAttachments(parsed).map((att, index) => ({
+        index,
+        filename: sanitizeFilename(att.filename, `lampiran-${index + 1}`),
+        contentType: sanitizeContentType(att.contentType),
+        size: Number(att.size) || (att.content ? att.content.length : 0)
+    }));
+}
+
+async function fetchParsedMessage(client, folder, uid) {
+    const lock = await client.getMailboxLock(folder);
+    try {
+        const message = await client.fetchOne(uid, { source: true }, { uid: true });
+        if (!message || !message.source) {
+            const err = new Error('Email tidak ditemukan');
+            err.statusCode = 404;
+            throw err;
+        }
+        return await simpleParser(message.source, {
+            skipHtmlToText: true,
+            skipTextToHtml: true,
+            skipImageLinks: true
+        });
+    } finally {
+        lock.release();
+    }
+}
+
+function attachmentError(message) {
+    const err = new Error(message);
+    err.statusCode = 400;
+    return err;
+}
+
+/* Validasi lampiran dari klien dan siapkan untuk nodemailer.
+   Isi file tidak pernah dicatat ke log. */
+async function prepareSendAttachments(config, body) {
+    const local = Array.isArray(body?.attachments) ? body.attachments : [];
+    const forwarded = Array.isArray(body?.forwardedAttachments)
+        ? body.forwardedAttachments
+        : [];
+
+    if (local.length + forwarded.length > MAX_ATTACHMENTS) {
+        throw attachmentError(
+            `Lampiran maksimal ${MAX_ATTACHMENTS} file. Kurangi dulu sebelum mengirim.`
+        );
+    }
+
+    const prepared = [];
+    let totalBytes = 0;
+    const add = item => {
+        totalBytes += item.content.length;
+        if (totalBytes > MAX_ATTACHMENT_TOTAL_BYTES) {
+            throw attachmentError(
+                'Total lampiran melebihi 10 MB. Kurangi dulu sebelum mengirim.'
+            );
+        }
+        prepared.push(item);
+    };
+
+    for (const item of local) {
+        const base64 = String(item?.contentBase64 || '').replace(/\s+/g, '');
+        if (!base64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64) || base64.length % 4 === 1) {
+            throw attachmentError('Isi lampiran tidak valid. Lampirkan ulang file tersebut.');
+        }
+        const content = Buffer.from(base64, 'base64');
+        if (!content.length) {
+            throw attachmentError('Lampiran kosong tidak bisa dikirim.');
+        }
+        add({
+            filename: sanitizeFilename(item?.filename),
+            contentType: sanitizeContentType(item?.contentType),
+            content
+        });
+    }
+
+    if (forwarded.length) {
+        const groups = new Map();
+        for (const ref of forwarded) {
+            const uid = Number(ref?.uid);
+            const index = Number(ref?.index);
+            const folder = normalizeFolder(ref?.folder);
+            if (!Number.isSafeInteger(uid) || uid < 1 ||
+                !Number.isSafeInteger(index) || index < 0) {
+                throw attachmentError('Referensi lampiran terusan tidak valid.');
+            }
+            const key = `${folder}::${uid}`;
+            if (!groups.has(key)) groups.set(key, { folder, uid, indexes: [] });
+            groups.get(key).indexes.push(index);
+        }
+
+        await withImap(config, async client => {
+            for (const group of groups.values()) {
+                const parsed = await fetchParsedMessage(client, group.folder, group.uid);
+                const originals = realAttachments(parsed);
+                for (const index of group.indexes) {
+                    const att = originals[index];
+                    if (!att || !att.content) {
+                        throw attachmentError(
+                            'Lampiran asli tidak ditemukan. Buka emailnya lagi lalu teruskan ulang.'
+                        );
+                    }
+                    add({
+                        filename: sanitizeFilename(att.filename, `lampiran-${index + 1}`),
+                        contentType: sanitizeContentType(att.contentType),
+                        content: att.content
+                    });
+                }
+            }
+        });
+    }
+
+    return prepared;
 }
 
 function getPagination(query) {
@@ -1820,14 +1972,34 @@ app.get('/api/folders', async (req, res) => {
     try {
         const folders = await withImap(config, async client => {
             const list = await client.list();
+            const result = [];
 
-            return list.map(f => ({
-                name: f.name,
-                path: f.path,
-                delimiter: f.delimiter,
-                specialUse: f.specialUse || '',
-                flags: Array.from(f.flags || [])
-            }));
+            for (const f of list) {
+                /* Jumlah belum dibaca best-effort per folder: satu folder
+                   gagal status tidak menggagalkan daftar folder, lencana
+                   klien disembunyikan untuk folder itu (unseen null). */
+                let unseen = null;
+                if (isSelectable(f)) {
+                    try {
+                        const status = await client.status(f.path, { unseen: true });
+                        unseen = Number.isFinite(Number(status?.unseen))
+                            ? Number(status.unseen)
+                            : null;
+                    } catch {
+                        unseen = null;
+                    }
+                }
+                result.push({
+                    name: f.name,
+                    path: f.path,
+                    delimiter: f.delimiter,
+                    specialUse: f.specialUse || '',
+                    flags: Array.from(f.flags || []),
+                    unseen
+                });
+            }
+
+            return result;
         });
 
         res.json(folders);
@@ -2239,49 +2411,92 @@ app.get('/api/message/:uid', async (req, res) => {
 
     try {
         const result = await withImap(config, async client => {
-            const lock = await client.getMailboxLock(folder);
+            const parsed = await fetchParsedMessage(client, folder, uid);
 
-            try {
-                const message = await client.fetchOne(
-                    uid,
-                    { source: true },
-                    { uid: true }
-                );
+            const data = {
+                uid,
+                folder,
+                from: parsed.from?.text || '',
+                to: parsed.to?.text || '',
+                cc: parsed.cc?.text || '',
+                subject: parsed.subject || '(No subject)',
+                date: parsed.date || null,
+                text: parsed.text || '',
+                html: parsed.html || '',
+                attachments: attachmentMetadata(parsed)
+            };
 
-                if (!message || !message.source) {
-                    throw new Error('Message not found');
-                }
+            setCachedMessage(cacheKey, data);
 
-                const parsed = await simpleParser(message.source, {
-                    skipHtmlToText: true,
-                    skipTextToHtml: true,
-                    skipImageLinks: true
-                });
-
-                const data = {
-                    uid,
-                    folder,
-                    from: parsed.from?.text || '',
-                    to: parsed.to?.text || '',
-                    cc: parsed.cc?.text || '',
-                    subject: parsed.subject || '(No subject)',
-                    date: parsed.date || null,
-                    text: parsed.text || '',
-                    html: parsed.html || ''
-                };
-
-                setCachedMessage(cacheKey, data);
-
-                return data;
-            } finally {
-                lock.release();
-            }
+            return data;
         });
 
         res.set('X-Danke-Cache', 'MISS');
         res.json(result);
     } catch (err) {
         sendError(res, err, 'Memuat pesan');
+    }
+});
+
+// ========================================
+// UNDUH LAMPIRAN
+// ========================================
+
+app.get('/api/message/:uid/attachments/:index', async (req, res) => {
+    const config = getSession(req);
+
+    if (!config) {
+        return res.status(401).json({
+            error: 'Sesi berakhir. Silakan login ulang.'
+        });
+    }
+
+    const uid = Number(req.params.uid);
+    const index = Number(req.params.index);
+    const folder = normalizeFolder(req.query.folder);
+
+    if (!Number.isSafeInteger(uid) || uid < 1 ||
+        !Number.isSafeInteger(index) || index < 0) {
+        return res.status(400).json({
+            error: 'Lampiran tidak valid'
+        });
+    }
+
+    try {
+        const attachment = await withImap(config, async client => {
+            const parsed = await fetchParsedMessage(client, folder, uid);
+            return realAttachments(parsed)[index] || null;
+        });
+
+        if (!attachment || !attachment.content) {
+            return res.status(404).json({
+                error: 'Lampiran tidak ditemukan'
+            });
+        }
+
+        const filename = sanitizeFilename(
+            attachment.filename,
+            `lampiran-${index + 1}`
+        );
+        const asciiFallback = filename
+            .replace(/[^\x20-\x7e]/g, '_')
+            .replace(/"/g, '');
+
+        res.set({
+            'Content-Type': sanitizeContentType(attachment.contentType),
+            'Content-Length': attachment.content.length,
+            'Content-Disposition':
+                `attachment; filename="${asciiFallback}"; ` +
+                `filename*=UTF-8''${encodeURIComponent(filename)}`,
+            'Cache-Control': 'private, no-store',
+            'X-Content-Type-Options': 'nosniff'
+        });
+        res.send(attachment.content);
+    } catch (err) {
+        if (err.statusCode === 404) {
+            return res.status(404).json({ error: err.message });
+        }
+        sendError(res, err, 'Mengunduh lampiran');
     }
 });
 
@@ -2508,6 +2723,16 @@ app.post('/api/send', async (req, res) => {
         });
     }
 
+    let attachments;
+    try {
+        attachments = await prepareSendAttachments(config, req.body || {});
+    } catch (err) {
+        if (err.statusCode === 400 || err.statusCode === 404) {
+            return res.status(err.statusCode).json({ error: err.message });
+        }
+        return sendError(res, err, 'Menyiapkan lampiran');
+    }
+
     const transporter = nodemailer.createTransport({
         host: String(smtpHost).trim(),
         port,
@@ -2530,7 +2755,8 @@ app.post('/api/send', async (req, res) => {
             bcc: bcc || undefined,
             subject: subject || '',
             text: text || '',
-            html: html || undefined
+            html: html || undefined,
+            attachments: attachments.length ? attachments : undefined
         });
 
         res.json({
