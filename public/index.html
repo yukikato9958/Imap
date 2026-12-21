@@ -326,9 +326,10 @@ button:disabled,select:disabled{cursor:not-allowed}
   padding:4px 6px 4px 10px;border-radius:var(--r-control);background:var(--surface-low);
   color:var(--on-bg);font-size:12.5px;font-weight:500
 }
-.filter-row{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.filter-row::-webkit-scrollbar{display:none}
-.filter-row .chip{flex:0 0 auto}
+.filter-row{display:flex;gap:5px;flex-wrap:nowrap}
+.filter-row .chip{flex:0 0 auto;padding:7px 10px;font-size:12px}
+.filter-row .chip-select{margin-left:auto;border-style:dashed;color:var(--on-surface-variant)}
+.filter-row .chip-select.active{border-style:solid;color:var(--on-primary)}
 .bulk-bar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   padding:6px 8px;border-radius:var(--r-control);background:var(--surface-low);
@@ -375,22 +376,46 @@ button:disabled,select:disabled{cursor:not-allowed}
 .load-more-btn:disabled{opacity:.55;cursor:not-allowed}
 
 /* Pane isi email */
-.detail-pane{display:flex;flex-direction:column;background:var(--surface);overflow:hidden;min-width:0}
+.detail-pane{position:relative;display:flex;flex-direction:column;background:var(--surface);overflow:hidden;min-width:0}
+.detail-topbar{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px 0;flex-shrink:0}
+.detail-topbar .icon-btn{width:42px;height:42px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface)}
+.detail-topbar .icon-btn.mobile-only{margin-right:auto}
+/* Toolbar pill melayang: ikon saja, label tombol aktif melebar halus.
+   Balas tampil labelnya secara bawaan, tombol lain melebar saat
+   disorot/difokuskan/ditekan dan label Balas ikut menyusut. */
 .detail-toolbar{
-  display:flex;align-items:stretch;padding:4px 8px;
-  border-bottom:1px solid var(--outline-variant);background:var(--surface);flex-shrink:0
+  position:absolute;left:50%;transform:translateX(-50%);z-index:60;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:2px;padding:6px;max-width:calc(100% - 24px);
+  background:var(--surface);border:1px solid var(--outline-variant);border-radius:99px;
+  box-shadow:0 10px 32px rgba(20,24,40,.16),0 2px 8px rgba(20,24,40,.10)
 }
 .toolbar-btn{
-  flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  background:transparent;border:none;border-radius:var(--r-control);color:var(--on-bg);
-  font-size:9.5px;font-weight:500;cursor:pointer;padding:4px 0;white-space:nowrap
+  flex:0 0 auto;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:none;border-radius:99px;color:var(--on-bg);
+  font-size:13.5px;font-weight:500;cursor:pointer;padding:0 12px;white-space:nowrap;
+  transition:background .18s ease,color .18s ease
 }
-.toolbar-btn:hover{background:var(--surface-low)}
-.toolbar-btn.is-primary{color:var(--primary);font-weight:700}
-.toolbar-btn.is-danger{color:var(--error)}
-@media(min-width:861px){.toolbar-btn{flex:0 0 68px}}
+.toolbar-btn span{
+  max-width:0;opacity:0;overflow:hidden;
+  transition:max-width .22s ease,opacity .16s ease,margin-left .22s ease
+}
+.toolbar-btn.is-default{font-weight:600}
+.toolbar-btn.is-default,.toolbar-btn:hover,.toolbar-btn:focus-visible,.toolbar-btn:active{background:var(--surface-container)}
+.toolbar-btn.is-default span,.toolbar-btn:hover span,.toolbar-btn:focus-visible span,.toolbar-btn:active span{
+  max-width:110px;opacity:1;margin-left:7px
+}
+.detail-toolbar:has(.toolbar-btn:not(.is-default):hover) .toolbar-btn.is-default,
+.detail-toolbar:has(.toolbar-btn:not(.is-default):focus-visible) .toolbar-btn.is-default,
+.detail-toolbar:has(.toolbar-btn:not(.is-default):active) .toolbar-btn.is-default{background:transparent}
+.detail-toolbar:has(.toolbar-btn:not(.is-default):hover) .toolbar-btn.is-default span,
+.detail-toolbar:has(.toolbar-btn:not(.is-default):focus-visible) .toolbar-btn.is-default span,
+.detail-toolbar:has(.toolbar-btn:not(.is-default):active) .toolbar-btn.is-default span{
+  max-width:0;opacity:0;margin-left:0
+}
+.toolbar-btn.is-danger:hover,.toolbar-btn.is-danger:focus-visible,.toolbar-btn.is-danger:active{color:var(--error)}
 .detail-scroll{
-  flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 22px 36px;width:100%;max-width:880px;margin:0 auto;
+  flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 22px 116px;width:100%;max-width:880px;margin:0 auto;
   display:flex;flex-direction:column;gap:16px
 }
 .detail-subject{font-size:20px;font-weight:700;line-height:1.3;word-break:break-word}
@@ -479,10 +504,11 @@ button:disabled,select:disabled{cursor:not-allowed}
 /* Toast */
 .toast{
   position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;left:16px;margin:0 auto;width:fit-content;padding:12px 18px;
-  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:500;border-radius:var(--r-control);
+  background:var(--on-bg);color:var(--bg);font-size:13px;font-weight:500;border-radius:99px;
   display:flex;align-items:center;gap:10px;z-index:220;
   box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:90vw
 }
+.toast.is-success{background:#E2F2E4;color:#166534;border:1px solid #BFE3C6;font-weight:600}
 
 
 /* Navigasi bawah hanya untuk mobile, memakai fungsi folder yang sama. */
@@ -528,15 +554,14 @@ button:disabled,select:disabled{cursor:not-allowed}
   .advanced-toggle>span:first-child{display:none}
   .advanced-toggle::before{content:"Folder"}
   .search-advanced,.search-banner{grid-column:1/-1}
-  .filter-row{padding-bottom:0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
-  .filter-row::-webkit-scrollbar{display:none}
-  .filter-row .chip{flex:0 0 auto;padding:8px 12px;font-size:12.5px}
+  .filter-row .chip{padding:7px 10px;font-size:12px}
   .msg-card{padding:8px 12px;gap:10px}
   .detail-pane{display:none;height:100%;min-height:0}
   .app-shell.mobile-reading .list-pane{display:none}
   .app-shell.mobile-reading .detail-pane{display:flex}
-  .detail-toolbar{padding:4px 4px}
-  .detail-scroll{padding:14px 16px 36px}
+  .detail-topbar{padding:10px 14px 0}
+  .detail-toolbar{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .detail-scroll{padding:10px 16px 112px}
   .detail-subject{font-size:18px}
   .msg-detail-head{flex-direction:row;flex-wrap:nowrap;gap:8px}
   .msg-detail-sender-wrap{flex:1;min-width:0}
@@ -581,8 +606,8 @@ button:disabled,select:disabled{cursor:not-allowed}
   .advanced-toggle>span:first-child{display:none}
   .advanced-toggle::before{content:"Folder"}
   .search-advanced,.search-banner{grid-column:1/-1}
-  .filter-row{gap:5px;padding-bottom:0}
   .chip{padding:8px 12px;font-size:12.5px}
+  .filter-row .chip{padding:7px 10px;font-size:12px}
   .msg-card{padding:7px 12px;gap:10px}
   .msg-avatar{width:36px;height:36px}
   .msg-sender,.msg-subject{line-height:1.25}
@@ -591,8 +616,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   .message-list{padding-bottom:12px}
   .bottom-nav-btn{min-height:54px;gap:2px}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-  .detail-toolbar .toolbar-btn{min-height:44px}
-  .detail-scroll{padding:10px 16px 28px;gap:12px}
+  .detail-scroll{padding:8px 16px 104px;gap:12px}
 }
 html[data-apk="true"] .app-shell{padding-top:0!important;padding-bottom:0!important}
 html[data-apk="true"] .login-topbar{padding-top:13px!important}
@@ -813,7 +837,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           </div>
         </div>
         <div class="row">
-          <span class="sync-status" id="syncStatus" role="status" aria-live="polite">Siap</span>
+          <span class="sync-status hidden" id="syncStatus" role="status" aria-live="polite">Siap</span>
           <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan sekarang" aria-label="Sinkronkan sekarang">
             <svg class="icon" id="refreshIcon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>
           </button>
@@ -853,10 +877,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
       <div class="filter-row" id="filterRow">
         <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Semua</button>
-        <button type="button" class="chip" data-filter="UNREAD" aria-pressed="false">Belum dibaca</button>
-        <button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false">Berbintang</button>
-        <button type="button" class="chip" id="toggleSelectModeBtn" aria-pressed="false">Pilih</button>
-        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false">Ada lampiran</button>
+        <button type="button" class="chip" data-filter="UNREAD" aria-pressed="false" aria-label="Belum dibaca">Belum</button>
+        <button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false" aria-label="Berbintang">Bintang</button>
+        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false" aria-label="Ada lampiran">Lampiran</button>
+        <button type="button" class="chip chip-select" id="toggleSelectModeBtn" aria-pressed="false">Pilih</button>
       </div>
 
       <div id="bulkBar" class="bulk-bar hidden">
@@ -1152,8 +1176,9 @@ function clearListCachesForActiveAccount(){
   for(const k of state.inboxCache.keys())if(k.startsWith(prefix))state.inboxCache.delete(k);
   for(const k of state.searchCache.keys())if(k.startsWith(prefix))state.searchCache.delete(k);
 }
-function toast(message){
+function toast(message,kind){
   $('toast').textContent=message;
+  $('toast').classList.toggle('is-success',kind==='success');
   $('toast').classList.remove('hidden');
   clearTimeout(toast.timer);
   toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3600);
@@ -1804,7 +1829,10 @@ function setSyncing(on){
   $('refreshBtn').disabled=on;
   $('refreshIcon').classList.toggle('spin',on);
   const status=$('syncStatus');
-  if(status)status.textContent=on?'Menyinkronkan...':(state.syncFailed?'Sinkronisasi gagal':'Siap');
+  if(status){
+    status.textContent=on?'Menyinkronkan...':(state.syncFailed?'Sinkronisasi gagal':'Siap');
+    status.classList.toggle('hidden',!on&&!state.syncFailed);
+  }
   $('mailList').setAttribute('aria-busy',String(on));
 }
 function loadMoreHtml(){
@@ -2141,7 +2169,7 @@ async function openMessage(uid,folder){
   const cached=state.messageCache.get(cacheKey);
   if(cached){state.currentMessage={...cached,flagged};renderMessage();return}
 
-  $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="toolbar-btn mobile-only" id="backMobileLoading" title="Kembali" aria-label="Kembali">${icon('arrow-left')}<span>Kembali</span></button></div><div class="empty-state" role="status"><span class="spinner" aria-hidden="true"></span><strong>Mengambil isi email...</strong></div>`;
+  $('messageView').innerHTML=`<div class="detail-topbar"><button type="button" class="icon-btn mobile-only" id="backMobileLoading" title="Kembali" aria-label="Kembali">${icon('arrow-left')}</button></div><div class="empty-state" role="status"><span class="spinner" aria-hidden="true"></span><strong>Mengambil isi email...</strong></div>`;
   $('backMobileLoading')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
 
   try{
@@ -2152,7 +2180,7 @@ async function openMessage(uid,folder){
     while(state.messageCache.size>100)state.messageCache.delete(state.messageCache.keys().next().value);
     renderMessage();
   }catch(err){
-    $('messageView').innerHTML=`<div class="detail-toolbar"><button type="button" class="toolbar-btn mobile-only" id="backMobileErr" title="Kembali" aria-label="Kembali">${icon('arrow-left')}<span>Kembali</span></button></div><div class="empty-state" role="alert"><strong class="text-error">Gagal membuka email</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-message>Coba lagi</button></div>`;
+    $('messageView').innerHTML=`<div class="detail-topbar"><button type="button" class="icon-btn mobile-only" id="backMobileErr" title="Kembali" aria-label="Kembali">${icon('arrow-left')}</button></div><div class="empty-state" role="alert"><strong class="text-error">Gagal membuka email</strong><span class="state-text">${esc(err.message)}</span><button type="button" class="btn btn-outline" data-retry-message>Coba lagi</button></div>`;
     $('backMobileErr')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
     $('messageView').querySelector('[data-retry-message]')?.addEventListener('click',()=>openMessage(uid,msgFolder));
   }
@@ -2168,14 +2196,9 @@ function renderMessage(){
     ?html.replace(/<img[^>]*src=["']https?:\/\/[^"']*["'][^>]*>/gi,''):html;
 
   $('messageView').innerHTML=`
-    <div class="detail-toolbar" role="toolbar" aria-label="Aksi email">
-      <button type="button" class="toolbar-btn mobile-only" id="backMessage" title="Kembali" aria-label="Kembali">${icon('arrow-left')}<span>Kembali</span></button>
-      <button type="button" class="toolbar-btn is-primary" id="replyMessage" title="Balas" aria-label="Balas">${icon('reply')}<span>Balas</span></button>
-      <button type="button" class="toolbar-btn" id="replyAllMessage" title="Balas semua" aria-label="Balas semua">${icon('reply-all')}<span>Balas semua</span></button>
-      <button type="button" class="toolbar-btn" id="forwardMessage" title="Teruskan" aria-label="Teruskan">${icon('forward')}<span>Teruskan</span></button>
-      <button type="button" class="toolbar-btn" id="archiveMessage" title="Arsipkan" aria-label="Arsipkan">${icon('archive')}<span>Arsip</span></button>
-      <button type="button" class="toolbar-btn" id="markUnreadMessage" title="Tandai belum dibaca" aria-label="Tandai belum dibaca">${icon('mail')}<span>Belum</span></button>
-      <button type="button" class="toolbar-btn is-danger" id="deleteMessage" title="Hapus" aria-label="Hapus">${icon('trash')}<span>Hapus</span></button>
+    <div class="detail-topbar">
+      <button type="button" class="icon-btn mobile-only" id="backMessage" title="Kembali" aria-label="Kembali">${icon('arrow-left')}</button>
+      <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus bintang':'Beri bintang'}" aria-label="${m.flagged?'Hapus bintang dari email ini':'Beri bintang pada email ini'}" aria-pressed="${m.flagged?'true':'false'}">${icon('star')}</button>
     </div>
     <div class="detail-scroll">
       <div>
@@ -2194,9 +2217,6 @@ function renderMessage(){
           </div>
           <div class="msg-detail-meta">
             <span class="detail-meta-text">${esc(formatDetailTime(m.date))}</span>
-            <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus bintang':'Beri bintang'}" aria-label="${m.flagged?'Hapus bintang dari email ini':'Beri bintang pada email ini'}" aria-pressed="${m.flagged?'true':'false'}">
-              ${icon('star')}
-            </button>
           </div>
         </div>
 
@@ -2207,6 +2227,14 @@ function renderMessage(){
 
         <div class="email-body-wrap" id="messageBody"></div>
       </div>
+    </div>
+    <div class="detail-toolbar" role="toolbar" aria-label="Aksi email">
+      <button type="button" class="toolbar-btn is-default" id="replyMessage" title="Balas" aria-label="Balas">${icon('reply')}<span>Balas</span></button>
+      <button type="button" class="toolbar-btn" id="replyAllMessage" title="Balas semua" aria-label="Balas semua">${icon('reply-all')}<span>Balas semua</span></button>
+      <button type="button" class="toolbar-btn" id="forwardMessage" title="Teruskan" aria-label="Teruskan">${icon('forward')}<span>Teruskan</span></button>
+      <button type="button" class="toolbar-btn" id="archiveMessage" title="Arsipkan" aria-label="Arsipkan">${icon('archive')}<span>Arsip</span></button>
+      <button type="button" class="toolbar-btn" id="markUnreadMessage" title="Tandai belum dibaca" aria-label="Tandai belum dibaca">${icon('mail')}<span>Belum</span></button>
+      <button type="button" class="toolbar-btn is-danger" id="deleteMessage" title="Hapus" aria-label="Hapus">${icon('trash')}<span>Hapus</span></button>
     </div>`;
 
   $('backMessage')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
@@ -2269,7 +2297,8 @@ async function actionMessages(action,items){
     clearListCachesForActiveAccount();
     state.selected.clear();
     const doneLabels={read:'ditandai sudah dibaca',unread:'ditandai belum dibaca',delete:'dipindahkan ke Sampah',archive:'diarsipkan',star:'diberi bintang',unstar:'bintangnya dihapus'};
-    toast(`${items.length} email ${doneLabels[action]||'selesai diproses'}.`);
+    const singleLabels={read:'Ditandai sudah dibaca',unread:'Ditandai belum dibaca',delete:'Dipindah ke Sampah',archive:'Diarsipkan',star:'Diberi bintang',unstar:'Bintang dihapus'};
+    toast(items.length===1?`✓ ${singleLabels[action]||'Selesai'}`:`✓ ${items.length} email ${doneLabels[action]||'selesai diproses'}.`,'success');
     if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);
   }catch(err){toast(err.message)}
 }
@@ -2325,7 +2354,7 @@ $('composeForm').addEventListener('submit',async e=>{
       smtpHost,smtpPort:Number($('composeSmtpPort').value)||465,smtpSecure:$('composeSmtpSecure').value==='true'
     })});
     hideModal('composeModal');$('composeForm').reset();
-    toast('Email berhasil dikirim.');
+    toast('✓ Email berhasil dikirim.','success');
   }catch(err){toast(err.message)}
   finally{btn.disabled=false;btn.textContent='Kirim email'}
 });
