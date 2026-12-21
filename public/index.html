@@ -347,11 +347,6 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 .msg-card.selected .unread-dot{background:var(--on-primary)}
 .traffic-dots{display:flex;gap:8px;padding:6px 6px 10px}
 .traffic-dots span{width:12px;height:12px;border-radius:50%}
-.cat-tabs{display:flex;gap:2px;border-bottom:1px solid var(--outline-variant);padding:0 10px}
-.cat-tab{flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:9px 2px 7px;font-size:13px;color:var(--on-surface-variant);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
-.cat-tab.active{color:var(--primary);font-weight:700;border-bottom-color:var(--primary)}
-.cat-count{font-size:11px;background:var(--surface-container);color:var(--on-surface-variant);border-radius:99px;padding:1px 6px;font-weight:600}
-.cat-tab.active .cat-count{background:var(--primary);color:var(--on-primary)}
 .msg-check-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;cursor:pointer}
 .msg-check{accent-color:var(--primary);width:22px;height:22px;cursor:pointer}
 .msg-avatar{
@@ -887,8 +882,6 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         </div>
       </div>
 
-      <div class="cat-tabs hidden" id="catTabs" role="tablist" aria-label="Kategori Kotak Masuk"></div>
-
       <div class="filter-row" id="filterRow">
         <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Semua</button>
         <button type="button" class="chip" data-filter="UNREAD" aria-pressed="false" aria-label="Belum dibaca">Belum</button>
@@ -1035,7 +1028,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
 <script>
 /* Tema clean: cuma Terang dan Gelap, satu aksen biru dongker. */
-const AVATAR_COLORS=['#262626','#404040','#1A1A1A','#333333','#525252','#2E2E2E'];
+const AVATAR_COLORS=['#0A84FF','#0A5CB8','#12325A','#262626','#404040','#525252'];
+function accountColor(a,i){return AVATAR_COLORS.includes(a?.avatarColor)?a.avatarColor:AVATAR_COLORS[(i||0)%AVATAR_COLORS.length]}
 const THEMES={
   LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#E8F2FF','--on-primary-container':'#0A5CB8','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'#ECECEC','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#FFFFFF','--on-bg':'#171717','--surface':'#FFFFFF','--surface-low':'#F5F5F5','--surface-container':'#EFEFEF','--surface-high':'#EDEDED','--on-surface-variant':'#737373','--outline':'#A3A3A3','--outline-variant':'#E8E8E8','--error':'#111111'}},
   DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#12325A','--on-primary-container':'#B9D9FF','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'#262626','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#0A0A0A','--on-bg':'#F2F2F2','--surface':'#141414','--surface-low':'#1C1C1C','--surface-container':'#262626','--surface-high':'#262626','--on-surface-variant':'#A3A3A3','--outline':'#595959','--outline-variant':'#262626','--error':'#FAFAFA'}}
@@ -1128,7 +1122,7 @@ const checkBadge=`<span class="check-badge" aria-hidden="true">${icon('check')}<
 const CLIENT_CACHE_TTL=90*1000;
 const state={
   accounts:[],activeId:null,folders:[],currentFolder:'INBOX',
-  messages:[],filter:'ALL',category:'UTAMA',selectMode:false,selected:new Set(),
+  messages:[],filter:'ALL',selectMode:false,selected:new Set(),
   searchMode:false,searchQuery:'',searchScope:'CURRENT',searchIncludeBody:false,searchDurationMs:0,
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),snippetCache:new Map(),snippetPending:new Set(),
@@ -1311,7 +1305,7 @@ function loadSaved(){
   }catch{state.accounts=[];state.activeId=null}
   state.accounts=state.accounts.filter(a=>a&&a.sessionId).map((a,i)=>({
     ...a,
-    avatarColor:a.avatarColor||AVATAR_COLORS[i%AVATAR_COLORS.length]
+    avatarColor:accountColor(a,i)
   }));
   if(!activeAccount())state.activeId=state.accounts[0]?.id||null;
 }
@@ -1668,7 +1662,7 @@ function renderAccountsSidebar(){
   box.innerHTML=state.accounts.map(a=>{
     const active=a.id===state.activeId;
     return `<button type="button" class="nav-item ${active?'active':''}" data-acc-id="${esc(a.id)}" title="${esc(a.email)}" aria-label="${esc(a.email)}" ${active?'aria-current="true"':''}>
-      <span class="account-dot" style="background:${esc(a.avatarColor||AVATAR_COLORS[0])}"></span>
+      <span class="account-dot" style="background:${esc(accountColor(a))}"></span>
       <span class="nav-item-text">${esc(a.displayName||a.email)}</span>
     </button>`;
   }).join('');
@@ -1691,7 +1685,7 @@ function openAccountModal(){
     const label=a.displayName||a.email;
     const initials=label.replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
     return `<button type="button" class="account-option ${active?'active':''}" data-switch-account="${esc(a.id)}" aria-label="Ganti ke akun ${esc(a.email)}" ${active?'aria-current="true"':''}>
-      <span class="account-option-avatar" style="background:${esc(a.avatarColor||AVATAR_COLORS[0])}" aria-hidden="true">${esc(initials)}</span>
+      <span class="account-option-avatar" style="background:${esc(accountColor(a))}" aria-hidden="true">${esc(initials)}</span>
       <span class="account-option-text">
         <span class="account-option-name">${esc(label)}</span>
         <span class="account-option-email">${a.displayName?esc(a.email)+(active?' · Sedang aktif':''):(active?'Sedang aktif':'Ketuk untuk beralih')}</span>
@@ -1880,33 +1874,8 @@ $('toggleSelectModeBtn').onclick=()=>{
   syncFilterChips();renderMessages();
 };
 
-const CATEGORIES=[['UTAMA','Utama'],['PROMOSI','Promosi'],['SOSIAL','Sosial'],['UPDATE','Update']];
-function categorize(m){
-  const from=String(m.from?.text||m.from||m.sender||'').toLowerCase();
-  const subject=String(m.subject||'').toLowerCase();
-  if(/(facebook|instagram|twitter|linkedin|youtube|tiktok|threads|pinterest|reddit|discord|telegram|whatsapp)/.test(from))return 'SOSIAL';
-  if(/(promo|diskon|sale|newsletter|marketing|offer|deal|voucher|kupon|flash sale|gratis ongkir|cashback)/.test(from+' '+subject))return 'PROMOSI';
-  if(/(no-?reply|notification|notifikasi|alert|verify|verifikasi|kode|otp|invoice|receipt|tagihan|pembayaran|pengiriman|shipment|order|pesanan|security|keamanan|login|password|statement|laporan)/.test(from+' '+subject))return 'UPDATE';
-  return 'UTAMA';
-}
-function categoryActive(){return !state.searchMode&&String(state.currentFolder).toUpperCase()==='INBOX'}
-function renderCategoryTabs(){
-  const el=$('catTabs');if(!el)return;
-  el.classList.toggle('hidden',!categoryActive());
-  if(!categoryActive())return;
-  const counts={UTAMA:0,PROMOSI:0,SOSIAL:0,UPDATE:0};
-  state.messages.forEach(m=>{
-    const flags=m.flags||[];
-    const cacheKey=(m.folder||state.currentFolder)+':'+(m.uid??m.id);
-    const isRead=state.messageCache.has(cacheKey)||flags.includes('\\Seen')||Boolean(m.seen);
-    if(!isRead)counts[categorize(m)]++;
-  });
-  el.innerHTML=CATEGORIES.map(([id,label])=>`<button type="button" role="tab" class="cat-tab ${state.category===id?'active':''}" data-category="${id}" aria-selected="${state.category===id?'true':'false'}">${label}<span class="cat-count">${counts[id]}</span></button>`).join('');
-  el.querySelectorAll('[data-category]').forEach(btn=>btn.onclick=()=>{state.category=btn.dataset.category;renderMessages()});
-}
 function filteredMessages(){
   return state.messages.filter(m=>{
-    if(categoryActive()&&categorize(m)!==state.category)return false;
     const flags=m.flags||[];
     const cacheKey=(m.folder||state.currentFolder)+':'+(m.uid??m.id);
     const isRead=state.messageCache.has(cacheKey)||flags.includes('\\Seen')||Boolean(m.seen);
@@ -1961,7 +1930,6 @@ async function loadInbox(page=1,forceRefresh=false,append=false){
 }
 
 function renderMessages(){
-  renderCategoryTabs();
   const list=$('mailList');
   const items=filteredMessages();
   if(!items.length){
