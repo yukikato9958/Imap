@@ -2119,6 +2119,92 @@ app.get('/api/search', async (req, res) => {
 // OPEN MESSAGE
 // ========================================
 
+// ========================================
+// SNIPPETS - CUPLIKAN ISI UNTUK DAFTAR
+// ========================================
+
+const snippetCache = new Map();
+const SNIPPET_CACHE_MAX = 600;
+
+function findTextPart(node, wanted) {
+    if (!node) return null;
+    if (node.type === wanted && node.part) return node;
+    for (const child of node.childNodes || []) {
+        const found = findTextPart(child, wanted);
+        if (found) return found;
+    }
+    return null;
+}
+
+function cleanSnippet(raw, isHtml) {
+    let text = String(raw || '');
+    if (isHtml) {
+        text = text
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&nbsp;/gi, ' ')
+            .replace(/&amp;/gi, '&')
+            .replace(/&lt;/gi, '<')
+            .replace(/&gt;/gi, '>')
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;/g, "'");
+    }
+    text = text.replace(/\s+/g, ' ').trim();
+    return text.length > 140 ? text.slice(0, 140).trimEnd() + '…' : text;
+}
+
+app.post('/api/snippets', async (req, res) => {
+    const config = getSession(req);
+    if (!config) {
+        return res.status(401).json({ error: 'Sesi berakhir. Silakan login ulang.' });
+    }
+    const folder = normalizeFolder(req.body?.folder);
+    const uids = [...new Set((Array.isArray(req.body?.uids) ? req.body.uids : [])
+        .map(Number).filter(uid => Number.isSafeInteger(uid) && uid > 0))].slice(0, 30);
+    if (!uids.length) return res.json({ snippets: {} });
+
+    const snippets = {};
+    const missing = [];
+    for (const uid of uids) {
+        const key = `${config.username}:${config.host}:${folder}:${uid}`;
+        if (snippetCache.has(key)) snippets[uid] = snippetCache.get(key);
+        else missing.push(uid);
+    }
+    if (!missing.length) return res.json({ snippets });
+
+    try {
+        await withImap(config, async client => {
+            const lock = await client.getMailboxLock(folder);
+            try {
+                for (const uid of missing) {
+                    let snippet = '';
+                    try {
+                        const message = await client.fetchOne(uid, { bodyStructure: true }, { uid: true });
+                        const part = findTextPart(message?.bodyStructure, 'text/plain')
+                            || findTextPart(message?.bodyStructure, 'text/html');
+                        if (part) {
+                            const download = await client.download(uid, part.part, { uid: true, maxBytes: 16384 });
+                            let raw = '';
+                            for await (const chunk of download.content) raw += chunk.toString('utf8');
+                            snippet = cleanSnippet(raw, part.type === 'text/html');
+                        }
+                    } catch { snippet = ''; }
+                    snippets[uid] = snippet;
+                    const key = `${config.username}:${config.host}:${folder}:${uid}`;
+                    if (snippetCache.size >= SNIPPET_CACHE_MAX) snippetCache.delete(snippetCache.keys().next().value);
+                    snippetCache.set(key, snippet);
+                }
+            } finally {
+                lock.release();
+            }
+        });
+        res.json({ snippets });
+    } catch (err) {
+        sendError(res, err, 'Memuat cuplikan isi');
+    }
+});
+
 app.get('/api/message/:uid', async (req, res) => {
     const config = getSession(req);
 

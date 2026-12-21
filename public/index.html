@@ -17,27 +17,27 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
-  --primary:#1E40AF;
+  --primary:#111111;
   --on-primary:#FFFFFF;
-  --primary-container:#EAF0FE;
-  --on-primary-container:#17275C;
-  --secondary:#5B6068;
+  --primary-container:#EDEDED;
+  --on-primary-container:#111111;
+  --secondary:#5C5C5C;
   --on-secondary:#FFFFFF;
-  --secondary-container:#ECECF0;
-  --on-secondary-container:#2E3038;
-  --tertiary:#5B6068;
+  --secondary-container:#ECECEC;
+  --on-secondary-container:#2E2E2E;
+  --tertiary:#5C5C5C;
   --bg:#FFFFFF;
-  --on-bg:#17181C;
+  --on-bg:#171717;
   --surface:#FFFFFF;
-  --surface-low:#F5F5F7;
-  --surface-container:#EFEFF2;
-  --surface-high:#EAF0FE;
-  --on-surface-variant:#6B7078;
-  --outline:#9BA0A8;
-  --outline-variant:#E8E8EA;
-  --error:#B3261E;
+  --surface-low:#F5F5F5;
+  --surface-container:#EFEFEF;
+  --surface-high:#EDEDED;
+  --on-surface-variant:#737373;
+  --outline:#A3A3A3;
+  --outline-variant:#E8E8E8;
+  --error:#111111;
 --r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
-  --success:#166534;
+  --success:#111111;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:Roboto,'Noto Sans','Noto Sans JP','Noto Sans SC',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
@@ -234,7 +234,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .candidate-chip.active,.candidate-chip:hover{border-color:var(--primary);color:var(--on-primary-container);background:var(--primary-container)}
 .login-error-box{
   display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-control);
-  background:rgba(220,38,38,.12);border:1.5px solid var(--error);color:var(--error);font-size:13px
+  background:rgba(0,0,0,.08);border:1.5px solid var(--error);color:var(--error);font-size:13px
 }
 .color-dots{display:flex;gap:8px;flex-wrap:wrap}
 .color-dot{
@@ -357,6 +357,7 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 .msg-time{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap;flex-shrink:0}
 .msg-subject-row{display:flex;align-items:center;gap:7px;margin-top:1px}
 .msg-subject{font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-snippet{display:block;font-size:13px;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;min-height:17px}
 .msg-star{position:absolute;right:-10px;top:13px;width:44px;height:44px;color:var(--on-surface-variant)}
 .msg-star[aria-pressed="true"],#detailStarBtn[aria-pressed="true"]{color:var(--primary)}
 .msg-star[aria-pressed="true"] .icon,#detailStarBtn[aria-pressed="true"] .icon{fill:currentColor}
@@ -509,7 +510,11 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   display:flex;align-items:center;gap:10px;z-index:220;
   box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:90vw
 }
-.toast.is-success{background:#E2F2E4;color:#166534;border:1px solid #BFE3C6;font-weight:600}
+.toast.is-success{font-weight:600}
+.toast{overflow:hidden}
+.toast-undo-btn{border:none;background:var(--bg);color:var(--on-bg);border-radius:99px;padding:7px 15px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
+.toast-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--bg);opacity:.45;transform-origin:left;animation:toastBar 5s linear forwards}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
 
 /* Navigasi bawah hanya untuk mobile, memakai fungsi folder yang sama. */
@@ -1022,10 +1027,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
 <script>
 /* Tema clean: cuma Terang dan Gelap, satu aksen biru dongker. */
-const AVATAR_COLORS=['#3E5C50','#5B4A3F','#33475B','#4A4A55','#5C5340','#51455C'];
+const AVATAR_COLORS=['#262626','#404040','#1A1A1A','#333333','#525252','#2E2E2E'];
 const THEMES={
-  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#1E40AF','--on-primary':'#FFFFFF','--primary-container':'#EAF0FE','--on-primary-container':'#17275C','--secondary':'#5B6068','--on-secondary':'#FFFFFF','--secondary-container':'#ECECF0','--on-secondary-container':'#2E3038','--tertiary':'#5B6068','--bg':'#FFFFFF','--on-bg':'#17181C','--surface':'#FFFFFF','--surface-low':'#F5F5F7','--surface-container':'#EFEFF2','--surface-high':'#EAF0FE','--on-surface-variant':'#6B7078','--outline':'#9BA0A8','--outline-variant':'#E8E8EA','--error':'#B3261E'}},
-  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#8FB0FF','--on-primary':'#0E1B3D','--primary-container':'#1D2A4D','--on-primary-container':'#DCE6FF','--secondary':'#9AA0AA','--on-secondary':'#14161B','--secondary-container':'#262A32','--on-secondary-container':'#E8EAEE','--tertiary':'#9AA0AA','--bg':'#0F1115','--on-bg':'#F2F3F5','--surface':'#14161B','--surface-low':'#1B1E24','--surface-container':'#262A32','--surface-high':'#1D2A4D','--on-surface-variant':'#9AA0AA','--outline':'#565D68','--outline-variant':'#262A31','--error':'#F28B82'}}
+  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#111111','--on-primary':'#FFFFFF','--primary-container':'#EDEDED','--on-primary-container':'#111111','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'#ECECEC','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#FFFFFF','--on-bg':'#171717','--surface':'#FFFFFF','--surface-low':'#F5F5F5','--surface-container':'#EFEFEF','--surface-high':'#EDEDED','--on-surface-variant':'#737373','--outline':'#A3A3A3','--outline-variant':'#E8E8E8','--error':'#111111'}},
+  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#FAFAFA','--on-primary':'#111111','--primary-container':'#262626','--on-primary-container':'#FAFAFA','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'#262626','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#0A0A0A','--on-bg':'#F2F2F2','--surface':'#141414','--surface-low':'#1C1C1C','--surface-container':'#262626','--surface-high':'#262626','--on-surface-variant':'#A3A3A3','--outline':'#595959','--outline-variant':'#262626','--error':'#FAFAFA'}}
 };
 /* Tema lama sebelum clean: yang gelap dipindah ke Gelap, sisanya ke Terang. */
 const LEGACY_DARK_THEMES=['DARK','CYBER_MANGA_DARK','CARTOON_BLACK_NOIR','CARTOON_MIDNIGHT_POP','CARTOON_SHADOW_PURPLE','SAKURA_YORU','HUJAN_TOKYO'];
@@ -1118,7 +1123,7 @@ const state={
   messages:[],filter:'ALL',selectMode:false,selected:new Set(),
   searchMode:false,searchQuery:'',searchScope:'CURRENT',searchIncludeBody:false,searchDurationMs:0,
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
-  messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),
+  messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),snippetCache:new Map(),snippetPending:new Set(),
   page:1,pageSize:30,totalMessages:0,totalPages:0,syncFailed:false,loadingMore:false,loadMoreFailed:false,
   themeId:'LIGHT',selectedAvatarColor:AVATAR_COLORS[0]
 };
@@ -1142,12 +1147,35 @@ function clearListCachesForActiveAccount(){
   for(const k of state.inboxCache.keys())if(k.startsWith(prefix))state.inboxCache.delete(k);
   for(const k of state.searchCache.keys())if(k.startsWith(prefix))state.searchCache.delete(k);
 }
+let pendingUndo=null;
 function toast(message,kind){
+  if(pendingUndo){const p=pendingUndo;pendingUndo=null;clearTimeout(p.timer);p.commit();}
   $('toast').textContent=message;
   $('toast').classList.toggle('is-success',kind==='success');
   $('toast').classList.remove('hidden');
   clearTimeout(toast.timer);
   toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3600);
+}
+function toastUndo(message,onUndo,onCommit){
+  if(pendingUndo){const p=pendingUndo;pendingUndo=null;clearTimeout(p.timer);p.commit();}
+  clearTimeout(toast.timer);
+  const el=$('toast');
+  el.innerHTML='';
+  const label=document.createElement('span');label.textContent=message;
+  const btn=document.createElement('button');btn.type='button';btn.className='toast-undo-btn';btn.textContent='Urungkan';
+  const bar=document.createElement('span');bar.className='toast-bar';
+  el.append(label,btn,bar);
+  el.classList.add('is-success');el.classList.remove('hidden');
+  const entry={commit:onCommit,timer:setTimeout(()=>{
+    if(pendingUndo===entry)pendingUndo=null;
+    el.classList.add('hidden');onCommit();
+  },5000)};
+  pendingUndo=entry;
+  btn.onclick=()=>{
+    if(pendingUndo!==entry)return;
+    pendingUndo=null;clearTimeout(entry.timer);
+    el.classList.add('hidden');onUndo();
+  };
 }
 let lastFocusedBeforeModal=null;
 function modalFocusables(el){
@@ -1934,6 +1962,7 @@ function renderMessages(){
             <span class="msg-subject">${esc(subject)}</span>
             ${unread?'<span class="unread-dot" aria-hidden="true"></span><span class="sr-only">Belum dibaca</span>':''}
           </span>
+          <span class="msg-snippet" data-snippet-key="${esc(key)}">${esc(state.snippetCache.get(key)||'')}</span>
         </button>
         <button type="button" class="icon-btn msg-star" data-star-uid="${esc(uid)}" data-star-folder="${esc(folder)}" data-starred="${flagged?'1':'0'}" title="${flagged?'Hapus bintang':'Beri bintang'}" aria-label="${flagged?'Hapus bintang dari':'Beri bintang pada'} email dari ${esc(sender.name)}" aria-pressed="${flagged?'true':'false'}">
           ${icon('star')}
@@ -1958,6 +1987,28 @@ function renderMessages(){
     const uid=Number(btn.dataset.starUid),folder=btn.dataset.starFolder,wasStarred=btn.dataset.starred==='1';
     await toggleStarMessage(uid,folder,wasStarred);
   }));
+  loadSnippets(items);
+}
+async function loadSnippets(items){
+  const groups={};
+  items.forEach(m=>{
+    const uid=m.uid??m.id,folder=m.folder||state.currentFolder,key=folder+'::'+uid;
+    if(state.snippetCache.has(key)||state.snippetPending.has(key))return;
+    state.snippetPending.add(key);
+    (groups[folder]||(groups[folder]=[])).push(Number(uid));
+  });
+  for(const [folder,uids] of Object.entries(groups)){
+    try{
+      const data=await api('/api/snippets',{method:'POST',body:JSON.stringify({folder,uids:uids.slice(0,30)})});
+      Object.entries(data.snippets||{}).forEach(([uid,text])=>{
+        const key=folder+'::'+uid;
+        state.snippetCache.set(key,text||'');
+        document.querySelectorAll(`[data-snippet-key="${CSS.escape(key)}"]`).forEach(el=>{el.textContent=text||''});
+      });
+      uids.forEach(uid=>{const key=folder+'::'+uid;if(!state.snippetCache.has(key))state.snippetCache.set(key,'')});
+    }catch{/* cuplikan gagal dimuat: daftar tetap tampil tanpa cuplikan */}
+    uids.forEach(uid=>state.snippetPending.delete(folder+'::'+uid));
+  }
 }
 
 async function toggleStarMessage(uid,folder,wasStarred){
@@ -2225,7 +2276,7 @@ function renderMessage(){
       try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
       try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
     });
-    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 Roboto,"Noto Sans","Noto Sans JP","Noto Sans SC",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#6001D2;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
+    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 Roboto,"Noto Sans","Noto Sans JP","Noto Sans SC",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#111111;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
     body.appendChild(iframe);
   }else{
     const pre=document.createElement('pre');
@@ -2245,17 +2296,49 @@ async function actionMessages(action,items){
   if(!items.length){toast('Pilih email terlebih dahulu.');return}
   const groups={};
   items.forEach(item=>{const f=item.folder||state.currentFolder;(groups[f]||(groups[f]=[])).push(Number(item.uid))});
-  try{
-    for(const [folder,uids] of Object.entries(groups)){
-      await api('/api/message/action',{method:'POST',body:JSON.stringify({folder,uids,action})});
-    }
-    clearListCachesForActiveAccount();
-    state.selected.clear();
-    const doneLabels={read:'ditandai sudah dibaca',unread:'ditandai belum dibaca',delete:'dipindahkan ke Sampah',archive:'diarsipkan',star:'diberi bintang',unstar:'bintangnya dihapus'};
-    const singleLabels={read:'Ditandai sudah dibaca',unread:'Ditandai belum dibaca',delete:'Dipindah ke Sampah',archive:'Diarsipkan',star:'Diberi bintang',unstar:'Bintang dihapus'};
-    toast(items.length===1?`✓ ${singleLabels[action]||'Selesai'}`:`✓ ${items.length} email ${doneLabels[action]||'selesai diproses'}.`,'success');
-    if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);
-  }catch(err){toast(err.message)}
+  const doneLabels={read:'ditandai sudah dibaca',unread:'ditandai belum dibaca',delete:'dipindahkan ke Sampah',archive:'diarsipkan',star:'diberi bintang',unstar:'bintangnya dihapus'};
+  const singleLabels={read:'Ditandai sudah dibaca',unread:'Ditandai belum dibaca',delete:'Dipindah ke Sampah',archive:'Diarsipkan',star:'Diberi bintang',unstar:'Bintang dihapus'};
+  const label=items.length===1?(singleLabels[action]||'Selesai'):`${items.length} email ${doneLabels[action]||'selesai diproses'}`;
+  const commit=async()=>{
+    try{
+      for(const [folder,uids] of Object.entries(groups)){
+        await api('/api/message/action',{method:'POST',body:JSON.stringify({folder,uids,action})});
+      }
+      clearListCachesForActiveAccount();
+      if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);
+    }catch(err){toast(err.message);if(state.searchMode)await doSearch(1,true);else await loadInbox(1,true);}
+  };
+  if(!['archive','delete','read','unread'].includes(action)){await commit();toast(label,'success');return}
+  /* Optimistis dulu, aksi asli ditunda 5 detik supaya bisa diurungkan. */
+  const keys=new Set(items.map(i=>(i.folder||state.currentFolder)+'::'+Number(i.uid)));
+  const snapshot=state.messages.slice();
+  const flagSnapshot=new Map();
+  state.messages.forEach(m=>{
+    const key=(m.folder||state.currentFolder)+'::'+Number(m.uid??m.id);
+    if(keys.has(key))flagSnapshot.set(key,{flags:(m.flags||[]).slice(),seen:m.seen});
+  });
+  if(action==='archive'||action==='delete'){
+    state.messages=state.messages.filter(m=>!keys.has((m.folder||state.currentFolder)+'::'+Number(m.uid??m.id)));
+  }else{
+    state.messages.forEach(m=>{
+      const key=(m.folder||state.currentFolder)+'::'+Number(m.uid??m.id);
+      if(!keys.has(key))return;
+      m.flags=(m.flags||[]).filter(f=>f!=='\\Seen');
+      if(action==='read'){m.flags.push('\\Seen');m.seen=true}else{m.seen=false}
+    });
+  }
+  state.selected.clear();
+  renderMessages();
+  toastUndo(label,()=>{
+    state.messages=snapshot;
+    state.messages.forEach(m=>{
+      const key=(m.folder||state.currentFolder)+'::'+Number(m.uid??m.id);
+      const f=flagSnapshot.get(key);
+      if(f){m.flags=f.flags;m.seen=f.seen}
+    });
+    renderMessages();
+    toast('Dibatalkan');
+  },commit);
 }
 function selectedItems(){return [...state.selected].map(k=>{const i=k.lastIndexOf('::');return{folder:k.slice(0,i),uid:k.slice(i+2)}})}
 $('readBtn').onclick=()=>actionMessages('read',selectedItems());
@@ -2309,7 +2392,7 @@ $('composeForm').addEventListener('submit',async e=>{
       smtpHost,smtpPort:Number($('composeSmtpPort').value)||465,smtpSecure:$('composeSmtpSecure').value==='true'
     })});
     hideModal('composeModal');$('composeForm').reset();
-    toast('✓ Email berhasil dikirim.','success');
+    toast('Email berhasil dikirim.','success');
   }catch(err){toast(err.message)}
   finally{btn.disabled=false;btn.textContent='Kirim email'}
 });
