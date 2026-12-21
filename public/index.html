@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-cartoon="false" data-dark="false">
+<html lang="id" data-dark="false">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1E40AF">
+<meta name="theme-color" content="#FFFFFF">
 <title>Danke Mail</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -19,22 +19,22 @@
 :root{
   --primary:#1E40AF;
   --on-primary:#FFFFFF;
-  --primary-container:#E3EAFB;
+  --primary-container:#EAF0FE;
   --on-primary-container:#17275C;
-  --secondary:#0F766E;
+  --secondary:#5B6068;
   --on-secondary:#FFFFFF;
-  --secondary-container:#D7F0EC;
-  --on-secondary-container:#07332E;
-  --tertiary:#9A3412;
+  --secondary-container:#ECECF0;
+  --on-secondary-container:#2E3038;
+  --tertiary:#5B6068;
   --bg:#FFFFFF;
-  --on-bg:#1C1E26;
+  --on-bg:#17181C;
   --surface:#FFFFFF;
-  --surface-low:#FFFFFF;
-  --surface-container:#F4F4F6;
-  --surface-high:#E3EAFB;
-  --on-surface-variant:#51596B;
-  --outline:#808798;
-  --outline-variant:#E3E0D8;
+  --surface-low:#F5F5F7;
+  --surface-container:#EFEFF2;
+  --surface-high:#EAF0FE;
+  --on-surface-variant:#6B7078;
+  --outline:#9BA0A8;
+  --outline-variant:#E8E8EA;
   --error:#B3261E;
 --r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
   --success:#166534;
@@ -97,7 +97,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .icon-btn:active:not(:disabled){background:var(--surface-container)}
 .icon-btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:active:not(:disabled),.chip:active,.candidate-chip:active{filter:brightness(.96)}
-.nav-item:active,.toolbar-btn:active,.bottom-nav-btn:active,.theme-card:active,.provider-item:active{background:var(--surface-container)}
+.nav-item:active,.toolbar-btn:active,.bottom-nav-btn:active,.provider-item:active{background:var(--surface-container)}
 
 /* Satu sistem ikon: sprite SVG inline, garis 1,9px ujung membulat,
    20px untuk tombol, 18px untuk baris padat, warna mengikuti tema. */
@@ -125,7 +125,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .field-label{font-size:12.5px;font-weight:700;color:var(--on-surface-variant)}
 .input,.select,.textarea{
   width:100%;min-height:44px;padding:10px 12px;border-radius:var(--r-input);
-  border:1px solid var(--outline);background:var(--surface);
+  border:1px solid var(--outline-variant);background:var(--surface);
   color:var(--on-bg);font-size:13.5px
 }
 .input:focus,.select:focus,.textarea:focus{border-color:var(--primary);outline:3px solid var(--primary);outline-offset:1px}
@@ -138,7 +138,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   color:var(--on-bg);cursor:pointer;white-space:nowrap;transition:background .12s
 }
 .chip:hover{background:var(--surface-low)}
-.chip.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.chip.active{background:var(--on-bg);color:var(--bg);border-color:var(--on-bg)}
 
 
 .brand-icon{width:38px;height:38px;border-radius:var(--r-control);object-fit:cover;flex-shrink:0}
@@ -163,7 +163,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .folder-pane{flex:1;min-height:180px;display:flex;flex-direction:column}
 .page-subtitle{font-size:12.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .search-advanced{display:flex;flex-direction:column;gap:6px}
-.advanced-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:12.5px;min-height:44px;padding:6px 2px}
+.advanced-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;color:var(--on-surface-variant);font-size:12.5px;min-height:44px;padding:6px 2px}
 .compose-smtp-box{border:1px solid var(--outline-variant);border-radius:var(--r-control);background:var(--surface)}
 .compose-smtp-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:10px 12px;background:none;border:none;color:var(--on-surface-variant);font-weight:500;font-size:13.5px;cursor:pointer;text-align:left}
 .compose-smtp-toggle .toggle-chevron{transition:transform .15s ease}
@@ -172,16 +172,12 @@ button:disabled,select:disabled{cursor:not-allowed}
 .cc-toggle{display:inline-flex;align-items:center;gap:3px;background:none;border:none;color:var(--primary);font-size:12.5px;font-weight:700;min-height:44px;padding:8px;cursor:pointer}
 .modal-card-provider{max-width:480px;max-height:82vh}
 .modal-card-compose{max-width:720px}
-.modal-card-theme{max-width:650px}
 .modal-search{padding:12px 16px;border-bottom:1px solid var(--outline-variant)}
 .provider-modal-list{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:4px}
 .compose-form{display:flex;flex-direction:column;min-height:0;flex:1}
 .provider-item{justify-content:space-between}
 .provider-item-name{font-weight:700;font-size:13.5px}
 .provider-item-domains{font-size:12.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.theme-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.theme-card-name{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
-.theme-card-subtitle{font-size:12.5px;opacity:.85;text-align:left}
 .detail-meta-text{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap}
 .detail-folder-text{font-size:12.5px;color:var(--on-surface-variant);margin-top:4px}
 .state-text{font-size:12.5px}
@@ -204,13 +200,13 @@ button:disabled,select:disabled{cursor:not-allowed}
 .login-stack{width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
 .login-hero{display:flex;align-items:flex-start;gap:12px;padding:2px 0 4px}
 .login-hero-icon{
-  width:40px;height:40px;border-radius:50%;background:var(--primary-container);
+  width:40px;height:40px;border-radius:50%;background:var(--surface-low);
   color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0
 }
 .provider-picker-btn{
   display:flex;align-items:center;justify-content:space-between;width:100%;
   padding:10px 12px;min-height:48px;border-radius:var(--r-input);background:var(--surface);
-  border:1px solid var(--outline);color:var(--on-bg);cursor:pointer;text-align:left
+  border:1px solid var(--outline-variant);color:var(--on-bg);cursor:pointer;text-align:left
 }
 .provider-note-box{
   display:flex;flex-direction:column;gap:8px;align-items:stretch;
@@ -253,7 +249,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   height:100vh;height:100dvh;width:100vw;background:var(--bg);overflow:hidden
 }
 .sidebar{
-  display:flex;flex-direction:column;background:var(--surface-low);
+  display:flex;flex-direction:column;background:var(--surface);
   border-right:1px solid var(--outline-variant);padding:14px 12px;
   overflow-y:auto;gap:14px;min-width:0
 }
@@ -274,8 +270,10 @@ button:disabled,select:disabled{cursor:not-allowed}
   font-weight:500;cursor:pointer;text-align:left;width:100%;
   transition:background .12s ease;min-width:0
 }
-.nav-item:hover{background:var(--surface)}
-.nav-item.active{background:var(--primary-container);color:var(--on-primary-container);font-weight:700}
+.nav-item:hover{background:var(--surface-low)}
+.nav-item.active{background:var(--primary-container);color:var(--on-bg);font-weight:700}
+.nav-item.active .icon{color:var(--primary)}
+html[data-dark="true"] .brand-title{color:var(--on-bg)}
 .nav-item-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .account-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
 .sidebar-footer{
@@ -296,7 +294,7 @@ button:disabled,select:disabled{cursor:not-allowed}
 .search-wrap{position:relative;display:flex;flex-direction:column;gap:6px}
 .search-box{
   display:flex;align-items:center;gap:8px;padding:2px 6px 2px 14px;border-radius:99px;
-  background:var(--surface-low);border:1px solid var(--outline-variant);min-height:48px
+  background:var(--surface-low);border:1px solid transparent;min-height:48px
 }
 .search-box>.icon{color:var(--on-surface-variant)}
 .search-box:focus-within{border-color:var(--primary);outline:3px solid var(--primary);outline-offset:1px}
@@ -328,8 +326,8 @@ button:disabled,select:disabled{cursor:not-allowed}
 }
 .filter-row{display:flex;gap:5px;flex-wrap:nowrap}
 .filter-row .chip{flex:0 0 auto;padding:7px 10px;font-size:12px}
-.filter-row .chip-select{margin-left:auto;border-style:dashed;color:var(--on-surface-variant)}
-.filter-row .chip-select.active{border-style:solid;color:var(--on-primary)}
+.filter-row .chip-select{border-style:dashed;color:var(--on-surface-variant)}
+.filter-row .chip-select.active{border-style:solid;color:var(--bg)}
 .bulk-bar{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   padding:6px 8px;border-radius:var(--r-control);background:var(--surface-low);
@@ -344,8 +342,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   cursor:pointer;transition:background .12s ease;position:relative
 }
 .msg-card:hover{background:var(--surface-low)}
-.msg-card.unread{background:var(--surface-low)}
-.msg-card.selected{background:var(--primary-container);color:var(--on-primary-container);box-shadow:inset 0 0 0 2px var(--primary)}
+.msg-card.selected{background:var(--primary-container);box-shadow:inset 2px 0 0 var(--primary)}
 .msg-check-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;cursor:pointer}
 .msg-check{accent-color:var(--primary);width:22px;height:22px;cursor:pointer}
 .msg-avatar{
@@ -379,7 +376,9 @@ button:disabled,select:disabled{cursor:not-allowed}
 .detail-pane{position:relative;display:flex;flex-direction:column;background:var(--surface);overflow:hidden;min-width:0}
 .detail-topbar{display:flex;align-items:center;justify-content:flex-end;padding:12px 16px 0;flex-shrink:0}
 .detail-topbar .icon-btn{width:42px;height:42px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface)}
-.detail-topbar .icon-btn.mobile-only{margin-right:auto}
+.detail-topbar>.icon-btn:first-child{margin-right:auto}
+.detail-topbar .theme-toggle-btn{margin-right:8px}
+html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4)}
 /* Toolbar pill melayang: ikon saja, label tombol aktif melebar halus.
    Balas tampil labelnya secara bawaan, tombol lain melebar saat
    disorot/difokuskan/ditekan dan label Balas ikut menyusut. */
@@ -489,17 +488,19 @@ button:disabled,select:disabled{cursor:not-allowed}
 .account-option.active .account-option-email{color:inherit}
 .account-add-btn{width:100%;min-height:52px;justify-content:center}
 
-/* Grid pilihan tema */
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.theme-group-label{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--on-surface-variant);margin-top:6px}
-.theme-card{
-  display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--r-card);min-height:44px;
-  border:1px solid var(--outline-variant);background:var(--surface);
-  cursor:pointer;text-align:left;color:var(--on-bg)
+/* Pilihan tema: segmented Terang/Gelap, tanpa modal */
+.theme-seg{display:flex;background:var(--surface-low);border:1px solid var(--outline-variant);border-radius:99px;padding:3px;gap:2px;margin:2px 0 6px}
+.theme-seg button{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;
+  border:none;background:transparent;color:var(--on-surface-variant);border-radius:99px;
+  padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer
 }
-.theme-card.active{border:2px solid var(--primary);background:var(--primary-container);color:var(--on-primary-container)}
-.swatch-row{display:flex;gap:5px;flex-shrink:0}
-.swatch{width:18px;height:18px;border-radius:50%;border:1px solid var(--outline)}
+.theme-seg button.active{background:var(--surface);color:var(--on-bg);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.theme-seg .icon{width:16px;height:16px}
+/* Tombol sinkron: lingkaran berborder, satu keluarga dengan tombol
+   Kembali dan Bintang di toolbar pill */
+#refreshBtn{width:42px;height:42px;border:1px solid var(--outline-variant);border-radius:50%;background:var(--surface);color:var(--on-bg)}
+#refreshBtn:hover:not(:disabled){background:var(--surface-low)}
 
 /* Toast */
 .toast{
@@ -521,7 +522,8 @@ button:disabled,select:disabled{cursor:not-allowed}
   .sidebar{padding:16px 10px;align-items:center}
   .brand-header{justify-content:center;padding:4px 0}
   .brand-header .brand-title,.brand-header .brand-subtitle,.nav-section-label,.nav-item-text,
-  #composeBtn .btn-label,#addAccountBtn span,#themeBtn span,#logoutBtn span{display:none}
+  #composeBtn .btn-label,#addAccountBtn span,#logoutBtn span,.theme-seg button span{display:none}
+  .theme-seg{flex-direction:column}
   .nav-item{justify-content:center;padding:10px}
   #composeBtn{width:44px;padding:10px}
   .account-dot{width:14px;height:14px}
@@ -567,7 +569,6 @@ button:disabled,select:disabled{cursor:not-allowed}
   .msg-detail-sender-wrap{flex:1;min-width:0}
   .msg-detail-meta{flex-direction:column;align-items:flex-end;gap:0;margin-left:0}
   .msg-detail-meta .detail-meta-text{text-align:right}
-  .theme-grid{grid-template-columns:1fr}
   .list-pane{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
   .message-list{padding-bottom:12px}
   .bottom-nav{
@@ -629,7 +630,6 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.55-.22-1.05-.58-1.42C13.05 17.2 12.8 16.66 12.8 16c0-1.1.9-2 2-2h2.2a4.5 4.5 0 0 0 4.42-5.42C20.9 5.7 16.8 3 12 3Z"/><circle cx="7.6" cy="10.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="10.8" cy="6.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.2" cy="7.6" r="1.15" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -646,7 +646,9 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .93-.02l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
@@ -673,9 +675,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
       <img src="./icon.svg" width="38" height="38" alt="Danke Mail" class="brand-icon" onerror="this.classList.add('hidden')">
       <span class="brand-title text-primary" data-danke-brand>Danke Mail</span>
     </div>
-    <button type="button" class="icon-btn" id="loginThemeBtn" title="Pilih tema" aria-label="Pilih tema">
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-    </button>
+    <button type="button" class="icon-btn theme-toggle-btn" title="Ganti tema" aria-label="Ganti tema"></button>
   </header>
 
   <div class="login-scroll">
@@ -812,10 +812,10 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
     </div>
 
     <div class="sidebar-footer">
-      <button type="button" class="nav-item" id="themeBtn" aria-label="Tema dan tampilan">
-        <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-        <span>Tema dan tampilan</span>
-      </button>
+      <div class="theme-seg" role="group" aria-label="Tema tampilan">
+        <button type="button" data-theme-choice="LIGHT" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>Terang</span></button>
+        <button type="button" data-theme-choice="DARK" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>Gelap</span></button>
+      </div>
       <button type="button" class="nav-item text-error" id="logoutBtn" aria-label="Keluar akun">
         <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg>
         <span>Keluar akun</span>
@@ -838,6 +838,7 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         </div>
         <div class="row">
           <span class="sync-status hidden" id="syncStatus" role="status" aria-live="polite">Siap</span>
+          <button type="button" class="icon-btn mobile-only theme-toggle-btn" title="Ganti tema" aria-label="Ganti tema"></button>
           <button type="button" class="icon-btn" id="refreshBtn" title="Sinkronkan sekarang" aria-label="Sinkronkan sekarang">
             <svg class="icon" id="refreshIcon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>
           </button>
@@ -879,8 +880,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
         <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Semua</button>
         <button type="button" class="chip" data-filter="UNREAD" aria-pressed="false" aria-label="Belum dibaca">Belum</button>
         <button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false" aria-label="Berbintang">Bintang</button>
-        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false" aria-label="Ada lampiran">Lampiran</button>
         <button type="button" class="chip chip-select" id="toggleSelectModeBtn" aria-pressed="false">Pilih</button>
+        <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false" aria-label="Ada lampiran">Lampiran</button>
       </div>
 
       <div id="bulkBar" class="bulk-bar hidden">
@@ -980,25 +981,6 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   </div>
 </div>
 
-<!-- Modal tema -->
-<div class="modal-backdrop hidden" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
-  <div class="modal-card modal-card-theme">
-    <div class="modal-header">
-      <div class="row">
-        <svg class="icon icon-primary" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-        <h2 id="themeModalTitle" class="modal-title">Pilih tema</h2>
-      </div>
-      <button type="button" class="icon-btn" data-close="themeModal" title="Tutup" aria-label="Tutup pilihan tema"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="modal-body">
-      <div class="theme-grid" id="themeGrid"></div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-primary" data-close="themeModal">Tutup</button>
-    </div>
-  </div>
-</div>
-
 <!-- Modal opsi akun -->
 <div class="modal-backdrop hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
   <div class="modal-card modal-card-account">
@@ -1039,30 +1021,14 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
-/* Tema: satu layout untuk semua, palet berbeda, kontras teks utama lulus AA. */
-const AVATAR_COLORS=['#6001D2','#0F766E','#9A3412','#1D4ED8','#BE123C','#0369A1'];
+/* Tema clean: cuma Terang dan Gelap, satu aksen biru dongker. */
+const AVATAR_COLORS=['#3E5C50','#5B4A3F','#33475B','#4A4A55','#5C5340','#51455C'];
 const THEMES={
-  UNGU:{id:'UNGU',displayName:'Ungu Danke',subtitle:'Ungu pekat di atas putih bersih',isCartoon:false,isDark:false,swatches:['#6001D2', '#EFE7FF', '#FFFFFF'],vars:{'--primary':'#6001D2','--on-primary':'#FFFFFF','--primary-container':'#EFE7FF','--on-primary-container':'#3D0085','--secondary':'#5B5B66','--on-secondary':'#FFFFFF','--secondary-container':'#ECECF1','--on-secondary-container':'#2E2E38','--tertiary':'#0F766E','--bg':'#FFFFFF','--on-bg':'#1D1D1F','--surface':'#FFFFFF','--surface-low':'#FFFFFF','--surface-container':'#F4F4F6','--surface-high':'#E2D5FF','--on-surface-variant':'#5B5B66','--outline':'#8A8A96','--outline-variant':'#E4E4EA','--error':'#B3261E'}},
-  LIGHT:{id:'LIGHT',displayName:'Terang Klasik',subtitle:'Biru dongker di atas putih bersih',isCartoon:false,isDark:false,swatches:['#1E40AF', '#E3EAFB', '#FFFFFF'],vars:{'--primary':'#1E40AF','--on-primary':'#FFFFFF','--primary-container':'#E3EAFB','--on-primary-container':'#17275C','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#D7F0EC','--on-secondary-container':'#07332E','--tertiary':'#9A3412','--bg':'#FFFFFF','--on-bg':'#1C1E26','--surface':'#FFFFFF','--surface-low':'#FFFFFF','--surface-container':'#F4F4F6','--surface-high':'#E3EAFB','--on-surface-variant':'#51596B','--outline':'#808798','--outline-variant':'#E3E0D8','--error':'#B3261E'}},
-  DARK:{id:'DARK',displayName:'Gelap Klasik',subtitle:'Arang gelap dengan biru muda untuk malam hari',isCartoon:false,isDark:true,swatches:['#A8C0FF', '#1B2030', '#0F1219'],vars:{'--primary':'#A8C0FF','--on-primary':'#10204F','--primary-container':'#26355F','--on-primary-container':'#DCE6FF','--secondary':'#7DD3C8','--on-secondary':'#00332C','--secondary-container':'#134E4A','--on-secondary-container':'#CFF7EF','--tertiary':'#FBBF24','--bg':'#0F1219','--on-bg':'#ECEFF4','--surface':'#151923','--surface-low':'#1A1F2B','--surface-container':'#202634','--surface-high':'#2A3142','--on-surface-variant':'#A7B0C2','--outline':'#636C7D','--outline-variant':'#2A3142','--error':'#F28B82'}},
-  SYSTEM:{id:'SYSTEM',displayName:'Ikuti Sistem',subtitle:'Otomatis mengikuti tema terang atau gelap perangkat',isCartoon:false,isDark:null,swatches:['#6001D2', '#1B2030', '#FFFFFF']},
-  CARTOON_POP:{id:'CARTOON_POP',displayName:'Kartun Pop',subtitle:'Kuning lembut dan biru cerah, tetap rapi dibaca',isCartoon:false,isDark:false,swatches:['#0B5FA5', '#FFF3B0', '#FFFFFF'],vars:{'--primary':'#0B5FA5','--on-primary':'#FFFFFF','--primary-container':'#FFF3B0','--on-primary-container':'#4A3A00','--secondary':'#8A6D00','--on-secondary':'#FFFFFF','--secondary-container':'#FFF8D6','--on-secondary-container':'#4A3A00','--tertiary':'#C2410C','--bg':'#FFFDF5','--on-bg':'#23211A','--surface':'#FFFFFF','--surface-low':'#FFFBEB','--surface-container':'#FFF3C4','--surface-high':'#FFE9A8','--on-surface-variant':'#57534A','--outline':'#948E7F','--outline-variant':'#E9E2CE','--error':'#B3261E'}},
-  KAWAII_PASTEL:{id:'KAWAII_PASTEL',displayName:'Sakura Pastel',subtitle:'Merah muda sakura dengan mint yang segar',isCartoon:false,isDark:false,swatches:['#B3124F', '#FFE0EA', '#FFFFFF'],vars:{'--primary':'#B3124F','--on-primary':'#FFFFFF','--primary-container':'#FFE0EA','--on-primary-container':'#5C0A2C','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#D7F0EC','--on-secondary-container':'#07332E','--tertiary':'#6D28D9','--bg':'#FFF9FB','--on-bg':'#33262D','--surface':'#FFFFFF','--surface-low':'#FFF0F5','--surface-container':'#FFE0EA','--surface-high':'#F8C9D8','--on-surface-variant':'#63505A','--outline':'#9A8490','--outline-variant':'#EEDCE4','--error':'#B3261E'}},
-  RETRO_90S_TOON:{id:'RETRO_90S_TOON',displayName:'Toska Retro',subtitle:'Toska dan oranye bakar di atas krem',isCartoon:false,isDark:false,swatches:['#00695C', '#D9F2EC', '#FFFDF2'],vars:{'--primary':'#00695C','--on-primary':'#FFFFFF','--primary-container':'#D9F2EC','--on-primary-container':'#00382F','--secondary':'#BF360C','--on-secondary':'#FFFFFF','--secondary-container':'#FFE3D3','--on-secondary-container':'#6E1D05','--tertiary':'#8A6D00','--bg':'#FFFDF2','--on-bg':'#1E2A32','--surface':'#FFFFFF','--surface-low':'#F7F3DF','--surface-container':'#F0EAD2','--surface-high':'#E3DAB9','--on-surface-variant':'#4D5A63','--outline':'#808B91','--outline-variant':'#E6E0CB','--error':'#B3261E'}},
-  COZY_GHIBLI:{id:'COZY_GHIBLI',displayName:'Hutan Tenang',subtitle:'Hijau daun dan cokelat kayu yang hangat',isCartoon:false,isDark:false,swatches:['#27692B', '#DFF0DF', '#FAF8F0'],vars:{'--primary':'#27692B','--on-primary':'#FFFFFF','--primary-container':'#DFF0DF','--on-primary-container':'#123D16','--secondary':'#8A5A2B','--on-secondary':'#FFFFFF','--secondary-container':'#F3E5D3','--on-secondary-container':'#4A2E12','--tertiary':'#0369A1','--bg':'#FAF8F0','--on-bg':'#2C2A26','--surface':'#FFFFFF','--surface-low':'#F2EFE4','--surface-container':'#E6EFE2','--surface-high':'#D2E4CC','--on-surface-variant':'#57534A','--outline':'#8D8777','--outline-variant':'#E2DED0','--error':'#B3261E'}},
-  CYBER_MANGA_DARK:{id:'CYBER_MANGA_DARK',displayName:'Neon Malam',subtitle:'Tinta gelap dengan cyan dan magenta secukupnya',isCartoon:false,isDark:true,swatches:['#22D3EE', '#12151C', '#F472B6'],vars:{'--primary':'#67E8F9','--on-primary':'#083344','--primary-container':'#164E63','--on-primary-container':'#CFFAFE','--secondary':'#F9A8D4','--on-secondary':'#500724','--secondary-container':'#831843','--on-secondary-container':'#FCE7F3','--tertiary':'#FBBF24','--bg':'#12151C','--on-bg':'#E2E8F0','--surface':'#181C26','--surface-low':'#1C2230','--surface-container':'#232B3D','--surface-high':'#2E3850','--on-surface-variant':'#B9C9DB','--outline':'#646F83','--outline-variant':'#2B3448','--error':'#F28B82'}},
-  CARTOON_BLACK_NOIR:{id:'CARTOON_BLACK_NOIR',displayName:'Hitam Putih',subtitle:'Monokrom tegas dengan aksen kuning kecil',isCartoon:false,isDark:true,swatches:['#FFFFFF', '#0A0A0D', '#FFD600'],vars:{'--primary':'#FFFFFF','--on-primary':'#111114','--primary-container':'#2A2A32','--on-primary-container':'#FFFFFF','--secondary':'#FFD600','--on-secondary':'#1A1A00','--secondary-container':'#3A3400','--on-secondary-container':'#FFF3B0','--tertiary':'#F87171','--bg':'#0A0A0D','--on-bg':'#F8FAFC','--surface':'#15151A','--surface-low':'#1B1B22','--surface-container':'#22222B','--surface-high':'#2E2E38','--on-surface-variant':'#C6CEDA','--outline':'#616A7A','--outline-variant':'#2E2E38','--error':'#F28B82'}},
-  CARTOON_MIDNIGHT_POP:{id:'CARTOON_MIDNIGHT_POP',displayName:'Biru Malam',subtitle:'Hitam kebiruan dengan biru langit dan kuning',isCartoon:false,isDark:true,swatches:['#38BDF8', '#0F141F', '#FFD600'],vars:{'--primary':'#7DD3FC','--on-primary':'#082F49','--primary-container':'#0C4A6E','--on-primary-container':'#E0F2FE','--secondary':'#FFD600','--on-secondary':'#1A1A00','--secondary-container':'#3A3400','--on-secondary-container':'#FFF3B0','--tertiary':'#F87171','--bg':'#0F141F','--on-bg':'#F1F5F9','--surface':'#182030','--surface-low':'#1D2739','--surface-container':'#25334A','--surface-high':'#31435F','--on-surface-variant':'#AFC0D4','--outline':'#637488','--outline-variant':'#2C3A4F','--error':'#F28B82'}},
-  CARTOON_SHADOW_PURPLE:{id:'CARTOON_SHADOW_PURPLE',displayName:'Ungu Gelap',subtitle:'Ungu dan pink lembut di latar hitam keunguan',isCartoon:false,isDark:true,swatches:['#C084FC', '#0D0B14', '#F472B6'],vars:{'--primary':'#D8B4FE','--on-primary':'#3B0764','--primary-container':'#4C1D95','--on-primary-container':'#F3E8FF','--secondary':'#F9A8D4','--on-secondary':'#500724','--secondary-container':'#701A40','--on-secondary-container':'#FCE7F3','--tertiary':'#5EEAD4','--bg':'#0D0B14','--on-bg':'#F8FAFC','--surface':'#171424','--surface-low':'#1E1930','--surface-container':'#282040','--surface-high':'#352B52','--on-surface-variant':'#CDBEF2','--outline':'#706391','--outline-variant':'#322A4D','--error':'#F28B82'}},
-  OCEAN_ADVENTURE:{id:'OCEAN_ADVENTURE',displayName:'Biru Laut',subtitle:'Biru laut dalam dengan pasir keemasan',isCartoon:false,isDark:false,swatches:['#01579B', '#DCEFFB', '#FFFFFF'],vars:{'--primary':'#01579B','--on-primary':'#FFFFFF','--primary-container':'#DCEFFB','--on-primary-container':'#013A66','--secondary':'#8A5A00','--on-secondary':'#FFFFFF','--secondary-container':'#FFF0CC','--on-secondary-container':'#543A00','--tertiary':'#C2410C','--bg':'#F7FBFF','--on-bg':'#16283A','--surface':'#FFFFFF','--surface-low':'#EAF4FC','--surface-container':'#DCEFFB','--surface-high':'#C2E2F7','--on-surface-variant':'#4A5F73','--outline':'#788C9C','--outline-variant':'#D7E6F2','--error':'#B3261E'}},
-  SENJA_JOGJA:{id:'SENJA_JOGJA',displayName:'Senja Jogja',subtitle:'Oranye senja dan krem hangat',isCartoon:false,isDark:false,swatches:['#B33A08', '#FFE8D6', '#FFF9F2'],vars:{'--primary':'#B33A08','--on-primary':'#FFFFFF','--primary-container':'#FFE8D6','--on-primary-container':'#662005','--secondary':'#0F766E','--on-secondary':'#FFFFFF','--secondary-container':'#D7F0EC','--on-secondary-container':'#07332E','--tertiary':'#8A5A00','--bg':'#FFF9F2','--on-bg':'#2E211A','--surface':'#FFFFFF','--surface-low':'#FFF1E6','--surface-container':'#FFE8D6','--surface-high':'#FBD3B4','--on-surface-variant':'#66544A','--outline':'#968578','--outline-variant':'#EFE0D2','--error':'#B3261E'}},
-  MATCHA_KYOTO:{id:'MATCHA_KYOTO',displayName:'Matcha',subtitle:'Hijau matcha dan krem bambu',isCartoon:false,isDark:false,swatches:['#3F6212', '#E4F2C8', '#FBFDF4'],vars:{'--primary':'#3F6212','--on-primary':'#FFFFFF','--primary-container':'#E4F2C8','--on-primary-container':'#223A07','--secondary':'#8A5A2B','--on-secondary':'#FFFFFF','--secondary-container':'#F3E5D3','--on-secondary-container':'#4A2E12','--tertiary':'#0F766E','--bg':'#FBFDF4','--on-bg':'#26301A','--surface':'#FFFFFF','--surface-low':'#F1F6E2','--surface-container':'#E4F2C8','--surface-high':'#CFE6A4','--on-surface-variant':'#55624A','--outline':'#848E77','--outline-variant':'#E0E8CE','--error':'#B3261E'}},
-  SAKURA_YORU:{id:'SAKURA_YORU',displayName:'Sakura Malam',subtitle:'Pink sakura lembut di latar ungu gelap',isCartoon:false,isDark:true,swatches:['#F9A8D4', '#1E1220', '#C084FC'],vars:{'--primary':'#FBCFE8','--on-primary':'#4A1030','--primary-container':'#6D1F47','--on-primary-container':'#FCE7F3','--secondary':'#D8B4FE','--on-secondary':'#3B0764','--secondary-container':'#4C1D95','--on-secondary-container':'#F3E8FF','--tertiary':'#FDA4AF','--bg':'#1E1220','--on-bg':'#FDF2F8','--surface':'#2A1A28','--surface-low':'#33202F','--surface-container':'#40283C','--surface-high':'#4E3249','--on-surface-variant':'#EBCBE0','--outline':'#8A6981','--outline-variant':'#46304A','--error':'#F28B82'}},
-  HUJAN_TOKYO:{id:'HUJAN_TOKYO',displayName:'Hujan Kota',subtitle:'Biru hujan dan abu langit yang kalem',isCartoon:false,isDark:true,swatches:['#7DD3FC', '#0F172A', '#A5B4FC'],vars:{'--primary':'#7DD3FC','--on-primary':'#082F49','--primary-container':'#0C4A6E','--on-primary-container':'#E0F2FE','--secondary':'#A5B4FC','--on-secondary':'#1E1B4B','--secondary-container':'#312E81','--on-secondary-container':'#E0E7FF','--tertiary':'#CBD5E1','--bg':'#0F172A','--on-bg':'#E2E8F0','--surface':'#1A2436','--surface-low':'#202C42','--surface-container':'#28364F','--surface-high':'#33455F','--on-surface-variant':'#AFC0D4','--outline':'#6B7A8E','--outline-variant':'#2C3A4F','--error':'#F28B82'}},
-  KERTAS_SEPIA:{id:'KERTAS_SEPIA',displayName:'Kertas Sepia',subtitle:'Kertas tua dan cokelat tinta untuk baca panjang',isCartoon:false,isDark:false,swatches:['#7C4A12', '#F3E5C8', '#FFFBF0'],vars:{'--primary':'#7C4A12','--on-primary':'#FFFFFF','--primary-container':'#F3E5C8','--on-primary-container':'#452A08','--secondary':'#57534E','--on-secondary':'#FFFFFF','--secondary-container':'#EDE8E0','--on-secondary-container':'#33302B','--tertiary':'#0F766E','--bg':'#F7F1E6','--on-bg':'#3A2C20','--surface':'#FFFBF0','--surface-low':'#F3EBDB','--surface-container':'#EDE3D0','--surface-high':'#E0D2B8','--on-surface-variant':'#65584A','--outline':'#8F8270','--outline-variant':'#E4D9C4','--error':'#A61C1C'}},
-  ORANGE_NAVY:{id:'ORANGE_NAVY',displayName:'Oranye Pelabuhan',subtitle:'Oranye hangat dengan biru navy',isCartoon:false,isDark:false,swatches:['#9A4A00', '#FFE8CC', '#FFFFFF'],vars:{'--primary':'#9A4A00','--on-primary':'#FFFFFF','--primary-container':'#FFE8CC','--on-primary-container':'#5C2C00','--secondary':'#232F3E','--on-secondary':'#FFFFFF','--secondary-container':'#E2E8F0','--on-secondary-container':'#17222E','--tertiary':'#0369A1','--bg':'#F4F5F5','--on-bg':'#1C242B','--surface':'#FFFFFF','--surface-low':'#EDF0F0','--surface-container':'#E2E6E6','--surface-high':'#D3DADA','--on-surface-variant':'#525E66','--outline':'#7D888E','--outline-variant':'#DEE4E4','--error':'#B3261E'}}
+  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#1E40AF','--on-primary':'#FFFFFF','--primary-container':'#EAF0FE','--on-primary-container':'#17275C','--secondary':'#5B6068','--on-secondary':'#FFFFFF','--secondary-container':'#ECECF0','--on-secondary-container':'#2E3038','--tertiary':'#5B6068','--bg':'#FFFFFF','--on-bg':'#17181C','--surface':'#FFFFFF','--surface-low':'#F5F5F7','--surface-container':'#EFEFF2','--surface-high':'#EAF0FE','--on-surface-variant':'#6B7078','--outline':'#9BA0A8','--outline-variant':'#E8E8EA','--error':'#B3261E'}},
+  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#8FB0FF','--on-primary':'#0E1B3D','--primary-container':'#1D2A4D','--on-primary-container':'#DCE6FF','--secondary':'#9AA0AA','--on-secondary':'#14161B','--secondary-container':'#262A32','--on-secondary-container':'#E8EAEE','--tertiary':'#9AA0AA','--bg':'#0F1115','--on-bg':'#F2F3F5','--surface':'#14161B','--surface-low':'#1B1E24','--surface-container':'#262A32','--surface-high':'#1D2A4D','--on-surface-variant':'#9AA0AA','--outline':'#565D68','--outline-variant':'#262A31','--error':'#F28B82'}}
 };
-const THEME_LIST=Object.values(THEMES);
+/* Tema lama sebelum clean: yang gelap dipindah ke Gelap, sisanya ke Terang. */
+const LEGACY_DARK_THEMES=['DARK','CYBER_MANGA_DARK','CARTOON_BLACK_NOIR','CARTOON_MIDNIGHT_POP','CARTOON_SHADOW_PURPLE','SAKURA_YORU','HUJAN_TOKYO'];
 
 /* Preset provider */
 window.PROVIDERS = [
@@ -1202,7 +1168,7 @@ function hideModal(id){
   lastFocusedBeforeModal=null;
 }
 function openModalId(){
-  return ['providerModal','composeModal','themeModal','accountModal','deleteConfirmModal'].find(id=>!$(id).classList.contains('hidden'))||null;
+  return ['providerModal','composeModal','accountModal','deleteConfirmModal'].find(id=>!$(id).classList.contains('hidden'))||null;
 }
 document.addEventListener('keydown',e=>{
   const id=openModalId();
@@ -1252,63 +1218,50 @@ function senderAvatarHtml(sender){
   return `<div class="msg-avatar" style="background:${avBg}" aria-hidden="true"><span class="msg-avatar-initials">${esc(sender.initials)}</span></div>`;
 }
 
-/* Mesin tema */
+/* Mesin tema: Terang/Gelap saja, pilihan tersimpan di perangkat. */
+function resolveThemeId(themeId){
+  if(themeId==='SYSTEM')return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'DARK':'LIGHT';
+  return LEGACY_DARK_THEMES.includes(themeId)?'DARK':'LIGHT';
+}
 function applyThemeById(themeId){
-  if(themeId==='AMAZON')themeId='ORANGE_NAVY';
-  let t=THEMES[themeId]||THEMES.LIGHT;
+  const t=THEMES[resolveThemeId(themeId)];
   state.themeId=t.id;
-  if(t.id==='SYSTEM'){
-    t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?THEMES.DARK:THEMES.LIGHT;
-  }
   const root=document.documentElement;
-  root.dataset.cartoon=t.isCartoon?'true':'false';
   root.dataset.dark=t.isDark?'true':'false';
-  for(const [k,v] of Object.entries(t.vars||{}))root.style.setProperty(k,v);
+  for(const [k,v] of Object.entries(t.vars))root.style.setProperty(k,v);
   localStorage.setItem('danke_v3_theme',state.themeId);
-  localStorage.setItem('danke_theme_ungu_migrated','1');
-  localStorage.setItem('danke_theme_ungu_default_v2','1');
-  localStorage.setItem('danke_theme_terang_default_v3','1');
   const metaTheme=document.querySelector('meta[name="theme-color"]');
-  if(metaTheme&&t.vars?.['--primary'])metaTheme.setAttribute('content',t.vars['--primary']);
-  renderThemeGrid();
+  if(metaTheme)metaTheme.setAttribute('content',t.vars['--bg']);
+  syncThemeControls();
 }
-function renderThemeGrid(){
-  const grid=$('themeGrid');
-  if(!grid)return;
-  const identityIds=['LIGHT','UNGU','DARK','SYSTEM'];
-  const groups=[
-    {label:'Identitas Danke Mail',items:identityIds.map(id=>THEMES[id]).filter(Boolean)},
-    {label:'Variasi',items:THEME_LIST.filter(t=>!identityIds.includes(t.id))}
-  ];
-  grid.innerHTML=groups.map(g=>`<div class="theme-group-label">${esc(g.label)}</div>`+g.items.map(t=>{
-    const active=state.themeId===t.id;
-    return `<button type="button" class="theme-card ${active?'active':''}" data-theme-id="${t.id}" aria-pressed="${active?'true':'false'}">
-      <span class="theme-card-head">
-        <strong class="theme-card-name">${esc(t.displayName)}${active?checkBadge:''}</strong>
-        <span class="swatch-row" aria-hidden="true">${t.swatches.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</span>
-      </span>
-      <span class="theme-card-subtitle">${esc(t.subtitle)}</span>
-    </button>`;
-  }).join('')).join('');
-  grid.querySelectorAll('[data-theme-id]').forEach(btn=>btn.addEventListener('click',()=>{
-    applyThemeById(btn.dataset.themeId);
-    const chosen=THEMES[btn.dataset.themeId];
-    if(chosen)toast(`Tema diubah ke ${chosen.displayName}`);
-  }));
+function syncThemeControls(){
+  document.querySelectorAll('[data-theme-choice]').forEach(btn=>{
+    const active=btn.dataset.themeChoice===state.themeId;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const next=state.themeId==='DARK'?'Terang':'Gelap';
+  document.querySelectorAll('.theme-toggle-btn').forEach(btn=>{
+    btn.innerHTML=icon(state.themeId==='DARK'?'sun':'moon');
+    btn.title='Ganti ke tema '+next;
+    btn.setAttribute('aria-label','Ganti ke tema '+next);
+  });
 }
-function openThemeModal(){
-  renderThemeGrid();
-  if($('themeModal').classList.contains('hidden'))pushUiHistory('themeModal');
-  showModal('themeModal');
-}
-const storedTheme=localStorage.getItem('danke_v3_theme');
-const terangDefaultV3=localStorage.getItem('danke_theme_terang_default_v3');
-// Migrasi v3: semua pengguna pindah sekali ke Terang Klasik sebagai tema bawaan,
-// apa pun tema tersimpan sebelumnya. applyThemeById memasang penanda v3, jadi
-// pilihan tema eksplisit setelah migrasi ini tetap dihormati pada kunjungan berikut.
-applyThemeById(!terangDefaultV3?'LIGHT':(storedTheme||'LIGHT'));
-$('themeBtn').onclick=openThemeModal;
-$('loginThemeBtn').onclick=openThemeModal;
+document.addEventListener('click',e=>{
+  const choice=e.target.closest('[data-theme-choice]');
+  if(choice){
+    if(choice.dataset.themeChoice!==state.themeId){
+      applyThemeById(choice.dataset.themeChoice);
+      toast('Tema diubah ke '+THEMES[state.themeId].displayName);
+    }
+    return;
+  }
+  if(e.target.closest('.theme-toggle-btn')){
+    applyThemeById(state.themeId==='DARK'?'LIGHT':'DARK');
+    toast('Tema diubah ke '+THEMES[state.themeId].displayName);
+  }
+});
+applyThemeById(localStorage.getItem('danke_v3_theme')||'LIGHT');
 
 /* Penyimpanan dan API */
 function saveAccounts(){
@@ -2198,6 +2151,7 @@ function renderMessage(){
   $('messageView').innerHTML=`
     <div class="detail-topbar">
       <button type="button" class="icon-btn mobile-only" id="backMessage" title="Kembali" aria-label="Kembali">${icon('arrow-left')}</button>
+      <button type="button" class="icon-btn mobile-only theme-toggle-btn" title="Ganti tema" aria-label="Ganti tema"></button>
       <button type="button" class="icon-btn" id="detailStarBtn" title="${m.flagged?'Hapus bintang':'Beri bintang'}" aria-label="${m.flagged?'Hapus bintang dari email ini':'Beri bintang pada email ini'}" aria-pressed="${m.flagged?'true':'false'}">${icon('star')}</button>
     </div>
     <div class="detail-scroll">
@@ -2238,6 +2192,7 @@ function renderMessage(){
     </div>`;
 
   $('backMessage')?.addEventListener('click',()=>goBackOr(()=>$('dashboard').classList.remove('mobile-reading')));
+  syncThemeControls();
   $('detailStarBtn').onclick=()=>toggleStarMessage(m.uid,m.folder,Boolean(m.flagged));
   $('archiveMessage').onclick=()=>actionMessages('archive',[{uid:m.uid,folder:m.folder}]).then(()=>{state.currentMessage=null;state.activeMessageKey='';renderEmptyDetail()});
   $('deleteMessage').onclick=()=>actionMessages('delete',[{uid:m.uid,folder:m.folder}]).then(()=>{state.currentMessage=null;state.activeMessageKey='';renderEmptyDetail()});
@@ -2385,7 +2340,6 @@ window.handleAndroidBack=function(fromNative=false){
   }
   if(!$('providerModal').classList.contains('hidden')){hideModal('providerModal');return true}
   if(!$('composeModal').classList.contains('hidden')){hideModal('composeModal');return true}
-  if(!$('themeModal').classList.contains('hidden')){hideModal('themeModal');return true}
   if(!$('accountModal').classList.contains('hidden')){hideModal('accountModal');return true}
   if(!$('deleteConfirmModal').classList.contains('hidden')){hideModal('deleteConfirmModal');return true}
   if($('sidebar').classList.contains('open')){closeSidebar(true);return true}
