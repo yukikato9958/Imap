@@ -352,12 +352,6 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 .cat-tab.active{color:var(--on-bg);font-weight:700;border-bottom-color:var(--on-bg)}
 .cat-count{font-size:11px;background:var(--surface-container);color:var(--on-surface-variant);border-radius:99px;padding:1px 6px;font-weight:600}
 .cat-tab.active .cat-count{background:var(--on-bg);color:var(--bg)}
-.quick-actions{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:none;gap:2px;background:var(--surface);border:1px solid var(--outline-variant);border-radius:99px;padding:3px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:2}
-.msg-card:hover .quick-actions,.msg-card:focus-within .quick-actions,.msg-card.show-quick .quick-actions{display:flex}
-.msg-card.selected .quick-actions{display:none!important}
-.quick-actions button{width:36px;height:36px;border:none;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--on-bg)}
-.quick-actions button:hover{background:var(--surface-container)}
-.quick-actions .icon{width:17px;height:17px}
 .msg-check-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;cursor:pointer}
 .msg-check{accent-color:var(--primary);width:22px;height:22px;cursor:pointer}
 .msg-avatar{
@@ -2009,34 +2003,16 @@ function renderMessages(){
         </button>
         ${metaParts?`<div class="msg-meta">${metaParts}</div>`:''}
       </div>
-      ${state.selectMode?'':`<div class="quick-actions">
-        <button type="button" data-quick="archive" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Arsipkan" aria-label="Arsipkan email dari ${esc(sender.name)}">${icon('archive')}</button>
-        <button type="button" data-quick="unread" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Tandai belum dibaca" aria-label="Tandai belum dibaca email dari ${esc(sender.name)}">${icon('mail')}</button>
-        <button type="button" data-quick="delete" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Hapus" aria-label="Hapus email dari ${esc(sender.name)}">${icon('trash')}</button>
-      </div>`}
     </div>`;
   }).join('')+loadMoreHtml();
   bindLoadMore();
 
   list.querySelectorAll('.msg-card').forEach(card=>{
     card.addEventListener('click',e=>{
-      if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]')||e.target.closest('[data-quick]'))return;
-      if(card.dataset.longPressed){delete card.dataset.longPressed;return}
+      if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]'))return;
       openMessage(card.dataset.msgUid,card.dataset.msgFolder);
     });
-    let pressTimer=null;
-    card.addEventListener('touchstart',()=>{
-      pressTimer=setTimeout(()=>{
-        list.querySelectorAll('.msg-card.show-quick').forEach(c=>{if(c!==card)c.classList.remove('show-quick')});
-        card.classList.add('show-quick');card.dataset.longPressed='1';
-      },500);
-    },{passive:true});
-    ['touchend','touchmove','touchcancel'].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(pressTimer),{passive:true}));
   });
-  list.querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',e=>{
-    e.stopPropagation();
-    actionMessages(btn.dataset.quick,[{uid:btn.dataset.quickUid,folder:btn.dataset.quickFolder}]);
-  }));
   list.querySelectorAll('[data-select-key]').forEach(cb=>cb.addEventListener('change',()=>{
     if(cb.checked)state.selected.add(cb.dataset.selectKey);else state.selected.delete(cb.dataset.selectKey);
   }));
