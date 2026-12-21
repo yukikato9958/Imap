@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>if(location.search.includes('apk=1')||/DankeMailAPK/i.test(navigator.userAgent||''))document.documentElement.dataset.apk='true';</script>
+<script>if(location.search.includes('apk=1')||/DankeMailAPK|; wv\)/i.test(navigator.userAgent||''))document.documentElement.dataset.apk='true';</script>
 <meta name="theme-color" content="#FFFFFF">
 <title>Danke Mail</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -3070,7 +3070,7 @@ $('sidebarOverlay').onclick=()=>closeSidebar(false);
 
 /* Mulai aplikasi */
 (async function init(){
-  if(location.search.includes('apk=1')||/DankeMailAPK/i.test(navigator.userAgent||'')){
+  if(location.search.includes('apk=1')||/DankeMailAPK|; wv\)/i.test(navigator.userAgent||'')){
     document.documentElement.dataset.apk='true';
   }
   if('serviceWorker' in navigator){
