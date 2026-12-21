@@ -13,37 +13,41 @@
 <meta name="apple-mobile-web-app-title" content="Danke Mail">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
-  --primary:#0A84FF;
+  --primary:#2456C8;
   --on-primary:#FFFFFF;
-  --primary-container:#EDEDED;
-  --on-primary-container:#111111;
+  --primary-container:rgba(36,86,200,.14);
+  --on-primary-container:#1D4E89;
   --secondary:#5C5C5C;
   --on-secondary:#FFFFFF;
-  --secondary-container:#ECECEC;
+  --secondary-container:rgba(255,255,255,.55);
   --on-secondary-container:#2E2E2E;
   --tertiary:#5C5C5C;
-  --bg:#FFFFFF;
+  --bg:#ECECEE;
   --on-bg:#171717;
-  --surface:#FFFFFF;
-  --surface-low:#F5F5F5;
-  --surface-container:#EFEFEF;
-  --surface-high:#EDEDED;
-  --on-surface-variant:#737373;
-  --outline:#A3A3A3;
-  --outline-variant:#E8E8E8;
+  --surface:rgba(255,255,255,.58);
+  --surface-low:rgba(255,255,255,.42);
+  --surface-container:rgba(255,255,255,.72);
+  --surface-high:rgba(255,255,255,.86);
+  --on-surface-variant:#55565B;
+  --outline:#9A9BA1;
+  --outline-variant:rgba(0,0,0,.13);
   --error:#111111;
   --on-error:#FFFFFF;
-  --selected:#0071E3;
---r-input:10px;--r-control:10px;--r-card:14px;--r-modal:18px;
+  --selected:#2456C8;
+  --glass-border:rgba(255,255,255,.65);
+  --glass-shadow:0 14px 34px rgba(0,0,0,.14);
+  --compose-bg:#B9D2F2;
+  --compose-ink:#1D4E89;
+--r-input:12px;--r-control:12px;--r-card:16px;--r-modal:22px;
   --success:#111111;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand-title{font-family:-apple-system,'SF Pro Display','Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}
+html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:'Plus Jakarta Sans',-apple-system,'SF Pro Text','Segoe UI',system-ui,Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand-title{font-family:'Plus Jakarta Sans',-apple-system,'SF Pro Display','Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}
 code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 button,input,textarea,select{font:inherit;color:inherit}
 button,select,label[for],input[type="checkbox"]{cursor:pointer}
@@ -635,49 +639,189 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
     flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     background:transparent;border:none;color:var(--on-surface-variant);font-size:12px;font-weight:500;cursor:pointer
   }
-  .bottom-nav-btn.active{color:var(--primary);background:var(--primary-container);border-radius:99px;font-weight:700}
-  .bottom-nav-btn:disabled{opacity:.45;cursor:not-allowed}
-  .app-shell.mobile-reading .bottom-nav{display:none}
-  .modal-footer-spacer{flex-basis:100%;height:0}
-  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav-btn.active{
+    background:transparent;border:none;box-shadow:none;color:var(--primary);
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
 }
-/* Browser mobile viewport pendek: bilah browser memakan ruang vertikal,
-   jadi kerangka dirapatkan khusus di sini. Mode standalone/PWA dan
-   viewport tinggi tidak kena aturan ini, tampilannya tetap seperti semula.
-   Padding atas paksa 42px hanya masuk akal di aplikasi layar penuh,
-   di browser cukup safe-area asli perangkat. */
 @media(max-width:860px) and (max-height:820px) and (display-mode:browser){
-  .app-shell{padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
-  .login-topbar{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
-  .login-scroll{padding-top:12px}
-  .login-stack{gap:10px}
-  .sidebar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .list-header{padding:4px 12px 6px;gap:4px}
-  .list-title{font-size:18px}
-  .page-subtitle{font-size:12px}
-  /* Tombol folder pencarian naik sejajar kotak pencarian, labelnya
-     dipendekkan jadi "Folder", nama aksesibel lengkap tetap di tombol. */
-  .search-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2px;row-gap:4px;align-items:center}
-  .search-box{min-height:44px}
-  .advanced-toggle{grid-column:2;grid-row:1;padding:6px 4px}
-  .advanced-toggle>span:first-child{display:none}
-  .advanced-toggle::before{content:"Folder"}
-  .search-advanced,.search-banner{grid-column:1/-1}
-  .chip{padding:8px 12px;font-size:12.5px}
-  .filter-row .chip{padding:7px 10px;font-size:12px}
-  .msg-card{padding:7px 12px;gap:10px}
-  .msg-avatar{width:36px;height:36px}
-  .msg-sender,.msg-subject{line-height:1.25}
-  .msg-meta{margin-top:1px;min-height:18px}
-  .list-pane{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
-  .message-list{padding-bottom:12px}
-  .bottom-nav-btn{min-height:54px;gap:2px}
-  .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-  .detail-scroll{padding:8px 16px 104px;gap:12px}
+  .message-list{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav-btn{min-height:54px;height:54px}
+  .bottom-nav-btn.is-compose{height:66px;min-height:66px}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
-html[data-apk="true"] .app-shell{padding-top:0!important;padding-bottom:0!important}
-html[data-apk="true"] .login-topbar{padding-top:13px!important}
-html[data-apk="true"] .sidebar{padding-top:16px!important}
+
+/* ===== Tema kaca Terang/Gelap =====
+   Latar gradasi diagonal halus, semua permukaan kaca tembus cahaya
+   dengan blur di belakangnya dan kilau tepi liquid glass.
+   Navigasi bawah mobile tanpa latar sama sekali. */
+html[data-dark="false"] body{
+  background:
+    radial-gradient(1100px 520px at 85% -10%,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(800px 480px at -10% 110%,rgba(0,0,0,.08),transparent 60%),
+    linear-gradient(135deg,#E8E8EA 0%,#F7F7F8 55%,#E2E2E5 100%);
+  background-attachment:fixed;
+}
+html[data-dark="true"] body{
+  background:
+    radial-gradient(1100px 520px at 85% -10%,rgba(255,255,255,.10),transparent 60%),
+    radial-gradient(800px 480px at -10% 110%,rgba(255,255,255,.05),transparent 60%),
+    linear-gradient(160deg,#3E3F45 0%,#2A2B2F 45%,#17181B 100%);
+  background-attachment:fixed;
+}
+.app-shell,#loginPage{background:transparent}
+.sidebar,.list-pane,.detail-pane,.modal-card,.detail-toolbar,.toast,
+#searchHistory,.theme-seg,.search-box,.chip,.msg-card,.attachment-item,
+.attach-chip,.account-option,.bulk-bar,.tracker-banner,.compose-smtp-box,
+.input,.select,.textarea,.provider-picker-btn,.candidate-chip,
+.login-topbar,.detail-topbar .icon-btn,#refreshBtn,.load-more-btn{
+  backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+}
+.sidebar,.list-pane,.detail-pane{
+  background:var(--surface);border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+html[data-dark="false"] .sidebar,html[data-dark="false"] .list-pane,
+html[data-dark="false"] .detail-pane,html[data-dark="false"] .modal-card,
+html[data-dark="false"] .detail-toolbar,html[data-dark="false"] .toast{
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+html[data-dark="true"] .sidebar,html[data-dark="true"] .list-pane,
+html[data-dark="true"] .detail-pane,html[data-dark="true"] .modal-card,
+html[data-dark="true"] .detail-toolbar,html[data-dark="true"] .toast{
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06);
+}
+@media(min-width:861px){
+  .app-shell{padding:12px;gap:12px}
+  .sidebar,.list-pane,.detail-pane{border-radius:22px}
+  .sidebar{border-right:1px solid var(--glass-border)}
+  .list-pane{border-right:1px solid var(--glass-border)}
+  .list-header{background:transparent;border-bottom:1px solid var(--outline-variant)}
+}
+.nav-item.active{background:var(--selected);color:#fff}
+.nav-item.active .icon{color:#fff}
+.nav-item:hover{background:var(--surface-container)}
+.nav-item.active:hover{background:var(--selected)}
+.search-box{background:var(--surface-low);border:1px solid var(--glass-border)}
+.chip{background:var(--surface-low);border:1px solid var(--glass-border)}
+.chip:hover{background:var(--surface-container)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-row .chip-select{background:transparent;border:1.5px dashed var(--outline)}
+.filter-row .chip-select.active{background:var(--primary);border-style:solid}
+.message-list{padding:6px 0 10px;gap:6px}
+.msg-card{
+  margin:0 10px;padding:10px 12px;border-radius:18px;
+  background:var(--surface-low);border:1px solid var(--glass-border);
+  box-shadow:0 6px 18px rgba(31,45,74,.07),inset 0 1px 0 rgba(255,255,255,.80);
+}
+html[data-dark="true"] .msg-card{box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.msg-card:hover{background:var(--surface-container)}
+.msg-card.selected{
+  background:var(--selected);color:#fff;margin:0 10px;border-radius:18px;
+  border:1px solid transparent;box-shadow:0 10px 24px rgba(0,0,0,.30);
+}
+.msg-avatar,.account-option-avatar{border-radius:14px}
+.detail-toolbar{
+  background:var(--surface-high);border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+.toolbar-btn.is-default,.toolbar-btn:hover,.toolbar-btn:focus-visible,.toolbar-btn:active{background:var(--surface-container)}
+.modal-backdrop{background:rgba(10,14,24,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal-card{background:var(--surface-high);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.modal-header,.modal-footer{background:transparent}
+.input,.select,.textarea{background:var(--surface-low);border:1px solid var(--glass-border)}
+.input:focus,.select:focus,.textarea:focus{background:var(--surface-container);border-color:var(--primary)}
+.theme-seg{background:var(--surface-low);border:1px solid var(--glass-border)}
+.theme-seg button.active{background:var(--surface-high);box-shadow:0 2px 10px rgba(31,45,74,.16)}
+.toast{
+  background:var(--surface-high);color:var(--on-bg);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+}
+.toast-undo-btn{background:var(--primary);color:var(--on-primary)}
+.toast-bar{background:var(--primary)}
+#searchHistory{background:var(--surface-high);border:1px solid var(--glass-border)}
+.attachment-item,.attach-chip,.account-option,.bulk-bar,.tracker-banner,.compose-smtp-box{
+  background:var(--surface-low);border:1px solid var(--glass-border);
+}
+.account-option.active{border:2px solid var(--primary);background:var(--primary-container)}
+.load-more-btn{background:var(--surface-low);border:1px solid var(--primary)}
+.login-topbar{background:var(--surface);border-bottom:1px solid var(--glass-border)}
+.provider-picker-btn,.candidate-chip{background:var(--surface-low);border:1px solid var(--glass-border)}
+.detail-topbar .icon-btn,#refreshBtn{background:var(--surface-low);border:1px solid var(--glass-border)}
+
+/* Navigasi bawah mobile: kapsul liquid glass melayang,
+   tombol aktif biru kaca, Tulis pisah di kanan. */
+@media(max-width:860px){
+  .app-shell{background:transparent}
+  .list-pane{background:transparent;border:none;box-shadow:none;padding-bottom:0}
+  .message-list{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  .list-header{
+    margin:8px 10px 2px;border-radius:24px;background:var(--surface);
+    border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  }
+  .sidebar{
+    background:var(--surface-high);border-right:1px solid var(--glass-border);
+    border-radius:0 24px 24px 0;
+  }
+  .detail-pane{background:transparent;border:none;box-shadow:none}
+  .bottom-nav{
+    display:flex;gap:12px;align-items:stretch;
+    left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    background:transparent;border:none;box-shadow:none;padding:0;
+  }
+  .bottom-nav-capsule{
+    flex:1;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:4px;padding:6px;
+    border-radius:99px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.20),0 18px 40px rgba(0,0,0,.28);
+    backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);
+    -webkit-backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);
+  }
+  html[data-dark="true"] .bottom-nav-capsule{background:rgba(46,47,51,.16)}
+  html[data-dark="false"] .bottom-nav-capsule{
+    background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.55),0 18px 40px rgba(31,45,74,.20);
+  }
+  .bottom-nav-btn{
+    min-height:58px;height:58px;border-radius:99px;color:var(--on-surface-variant);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bottom-nav-btn .icon{width:26px;height:26px}
+  .bottom-nav-btn.active{
+    background:var(--selected);color:#fff;border:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35);
+  }
+  .bottom-nav-btn .unread-badge{top:5px;right:14px;border:2px solid rgba(0,0,0,.18)}
+  .bottom-nav-btn.is-compose{
+    flex:0 0 76px;width:76px;height:70px;min-height:70px;margin:0;
+    border-radius:24px;background:var(--compose-bg);color:var(--compose-ink);
+    border:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 18px 40px rgba(0,0,0,.28);
+  }
+  .bottom-nav-btn.is-compose .icon{width:28px;height:28px}
+  .bottom-nav-btn.is-compose:active{filter:brightness(1.12)}
+  .toast{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+/* Browser tanpa backdrop-filter: permukaan dibuat lebih pekat
+   supaya teks tetap terbaca di atas gradasi. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-dark="false"] .sidebar,html[data-dark="false"] .list-pane,
+  html[data-dark="false"] .detail-pane,html[data-dark="false"] .modal-card,
+  html[data-dark="false"] .bottom-nav-capsule,html[data-dark="false"] .list-header,
+  html[data-dark="false"] .detail-toolbar,html[data-dark="false"] .toast{
+    background:rgba(248,250,252,.94);
+  }
+  html[data-dark="true"] .sidebar,html[data-dark="true"] .list-pane,
+  html[data-dark="true"] .detail-pane,html[data-dark="true"] .modal-card,
+  html[data-dark="true"] .bottom-nav-capsule,html[data-dark="true"] .list-header,
+  html[data-dark="true"] .detail-toolbar,html[data-dark="true"] .toast{
+    background:rgba(24,28,36,.95);
+  }
+  .msg-card{background:var(--surface-container)}
+}
+
 </style>
 </head>
 <body>
@@ -1092,11 +1236,11 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
 
 <script>
 /* Tema clean: cuma Terang dan Gelap, satu aksen biru dongker. */
-const AVATAR_COLORS=['#0A84FF','#0A5CB8','#12325A','#262626','#404040','#525252'];
+const AVATAR_COLORS=['#2E7D5B','#2456C8','#8A6D1F','#8A5A6B','#3F4045','#5C5D63'];
 function accountColor(a,i){return AVATAR_COLORS.includes(a?.avatarColor)?a.avatarColor:AVATAR_COLORS[(i||0)%AVATAR_COLORS.length]}
 const THEMES={
-  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#E8F2FF','--on-primary-container':'#0A5CB8','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'#ECECEC','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#FFFFFF','--on-bg':'#171717','--surface':'#FFFFFF','--surface-low':'#F5F5F5','--surface-container':'#EFEFEF','--surface-high':'#EDEDED','--on-surface-variant':'#737373','--outline':'#A3A3A3','--outline-variant':'#E8E8E8','--error':'#111111','--on-error':'#FFFFFF','--selected':'#0071E3'}},
-  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#0A84FF','--on-primary':'#FFFFFF','--primary-container':'#12325A','--on-primary-container':'#B9D9FF','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'#262626','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#0A0A0A','--on-bg':'#F2F2F2','--surface':'#141414','--surface-low':'#1C1C1C','--surface-container':'#262626','--surface-high':'#262626','--on-surface-variant':'#A3A3A3','--outline':'#595959','--outline-variant':'#262626','--error':'#FAFAFA','--on-error':'#111111','--selected':'#0071E3'}}
+  LIGHT:{id:'LIGHT',displayName:'Terang',isDark:false,vars:{'--primary':'#2456C8','--on-primary':'#FFFFFF','--primary-container':'rgba(36,86,200,.14)','--on-primary-container':'#1D4E89','--secondary':'#5C5C5C','--on-secondary':'#FFFFFF','--secondary-container':'rgba(255,255,255,.55)','--on-secondary-container':'#2E2E2E','--tertiary':'#5C5C5C','--bg':'#ECECEE','--on-bg':'#171717','--surface':'rgba(255,255,255,.58)','--surface-low':'rgba(255,255,255,.42)','--surface-container':'rgba(255,255,255,.72)','--surface-high':'rgba(255,255,255,.86)','--on-surface-variant':'#55565B','--outline':'#9A9BA1','--outline-variant':'rgba(0,0,0,.13)','--error':'#111111','--on-error':'#FFFFFF','--selected':'#2456C8','--glass-border':'rgba(255,255,255,.65)','--glass-shadow':'0 14px 34px rgba(0,0,0,.14)','--compose-bg':'#B9D2F2','--compose-ink':'#1D4E89'}},
+  DARK:{id:'DARK',displayName:'Gelap',isDark:true,vars:{'--primary':'#5B8DEF','--on-primary':'#FFFFFF','--primary-container':'rgba(91,141,239,.20)','--on-primary-container':'#B9D2F2','--secondary':'#A3A3A3','--on-secondary':'#141414','--secondary-container':'rgba(255,255,255,.10)','--on-secondary-container':'#E8E8E8','--tertiary':'#A3A3A3','--bg':'#17181C','--on-bg':'#F2F2F2','--surface':'rgba(34,35,37,.88)','--surface-low':'rgba(255,255,255,.08)','--surface-container':'rgba(255,255,255,.12)','--surface-high':'rgba(48,49,51,.95)','--on-surface-variant':'#A7A9B0','--outline':'#6B7280','--outline-variant':'rgba(255,255,255,.13)','--error':'#FAFAFA','--on-error':'#111111','--selected':'#2456C8','--glass-border':'rgba(255,255,255,.12)','--glass-shadow':'0 14px 34px rgba(0,0,0,.45)','--compose-bg':'#9DB1D6','--compose-ink':'#1D4E89'}}
 };
 /* Tema lama sebelum clean: yang gelap dipindah ke Gelap, sisanya ke Terang. */
 const LEGACY_DARK_THEMES=['DARK','CYBER_MANGA_DARK','CARTOON_BLACK_NOIR','CARTOON_MIDNIGHT_POP','CARTOON_SHADOW_PURPLE','SAKURA_YORU','HUJAN_TOKYO'];
@@ -1887,23 +2031,25 @@ function renderBottomNav(){
   const nav=$('bottomNav');if(!nav)return;
   const items=[
     {type:'inbox',label:'Kotak Masuk'},
-    {type:'sent',label:'Terkirim'}
+    {type:'sent',label:'Terkirim'},
+    {type:'trash',label:'Sampah'}
   ];
   const unseen=inboxUnseen();
-  nav.innerHTML=items.map(item=>{
+  nav.innerHTML='<div class="bottom-nav-capsule">'
+  +items.map(item=>{
     const folder=state.folders.find(f=>folderType(f)===item.type);
     const active=Boolean(folder)&&state.currentFolder===folder.path&&!state.searchMode;
     const badge=item.type==='inbox'?unreadBadgeHtml(unseen):'';
     const label=item.type==='inbox'&&unseen>0?`${item.label}, ${unseen} belum dibaca`:item.label;
-    return `<button type="button" class="bottom-nav-btn ${active?'active':''}" data-bottom-folder="${item.type}" aria-label="${esc(label)}" ${folder?'':'disabled'} ${active?'aria-current="page"':''}>
-      ${folderIconSvg(item.type,'icon')}<span>${item.label}</span>${badge}
+    return `<button type="button" class="bottom-nav-btn ${active?'active':''}" data-bottom-folder="${item.type}" aria-label="${esc(label)}" title="${esc(item.label)}" ${folder?'':'disabled'} ${active?'aria-current="page"':''}>
+      ${folderIconSvg(item.type,'icon')}${badge}
     </button>`;
   }).join('')
-  +`<button type="button" class="bottom-nav-btn is-compose" id="bottomComposeBtn" aria-label="Tulis email baru">
-      ${icon('square-pen')}<span>Tulis</span>
-    </button>`
-  +`<button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun">
-      ${icon('user')}<span>Akun</span>
+  +`<button type="button" class="bottom-nav-btn" id="bottomAccountBtn" aria-label="Ganti atau tambah akun" title="Akun">
+      ${icon('user')}
+    </button></div>`
+  +`<button type="button" class="bottom-nav-btn is-compose" id="bottomComposeBtn" aria-label="Tulis email baru" title="Tulis">
+      ${icon('square-pen')}
     </button>`;
   nav.querySelectorAll('[data-bottom-folder]').forEach(btn=>btn.onclick=()=>{
     const folder=state.folders.find(f=>folderType(f)===btn.dataset.bottomFolder);
