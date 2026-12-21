@@ -771,20 +771,27 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
   .app-shell{background:transparent}
   .list-pane{background:transparent;border:none;box-shadow:none;padding-bottom:0}
   .message-list{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  .list-pane{position:relative}
+  .message-list{padding-top:142px}
   .list-header{
+    position:absolute;top:0;left:0;right:0;z-index:60;
     margin:6px 10px 2px;border-radius:22px;padding:4px 10px 6px;gap:3px;
-    background:rgba(255,255,255,.05);
-    border:1px solid var(--glass-border);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 26px rgba(0,0,0,.14);
-    backdrop-filter:blur(9px) saturate(1.6);-webkit-backdrop-filter:blur(9px) saturate(1.6);
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.55),0 18px 40px rgba(31,45,74,.20);
+    backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);-webkit-backdrop-filter:blur(9px) saturate(1.8) brightness(1.08);
   }
-  html[data-dark="true"] .list-header{background:rgba(46,47,51,.16)}
+  html[data-dark="true"] .list-header{background:rgba(46,47,51,.16);border-color:rgba(255,255,255,.35)}
   .list-title{font-size:16px}
   .page-subtitle{font-size:11px}
   .list-header .icon-btn{width:38px;height:38px;min-width:38px;min-height:38px}
   .search-box{min-height:40px}
   .search-box input{min-height:36px;font-size:13px}
   .filter-row .chip{padding:5px 9px;font-size:11.5px}
+  .list-header .search-box,.list-header .chip:not(.active),
+  .list-header .icon-btn{background:transparent}
+  .list-header .search-box{border:1px solid var(--glass-border)}
+  .list-header .chip:not(.active){border:1px solid var(--glass-border)}
   .sidebar{
     background:var(--surface-high);border-right:1px solid var(--glass-border);
     border-radius:0 24px 24px 0;
@@ -805,7 +812,7 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
   }
   html[data-dark="true"] .bottom-nav-capsule{background:rgba(46,47,51,.16)}
   html[data-dark="false"] .bottom-nav-capsule{
-    background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.75);
+    background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.75);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.55),0 18px 40px rgba(31,45,74,.20);
   }
   .bottom-nav-btn{
