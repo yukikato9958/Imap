@@ -317,9 +317,10 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
 .body-toggle input{accent-color:var(--primary);width:20px;height:20px}
 #searchHistory{
   position:absolute;top:40px;left:0;right:0;z-index:40;
-  background:var(--surface);border:1px solid var(--outline-variant);border-radius:var(--r-card);
+  background:#FFFFFF;border:1px solid var(--outline-variant);border-radius:var(--r-card);
   box-shadow:0 12px 30px rgba(0,0,0,.18);max-height:220px;overflow-y:auto
 }
+html[data-dark="true"] #searchHistory{background:#303133}
 .search-history-item{
   display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;min-height:52px;cursor:pointer;
   border-bottom:1px solid var(--outline-variant);font-size:13px
