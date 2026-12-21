@@ -40,8 +40,8 @@
   --success:#111111;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:Roboto,'Noto Sans','Noto Sans JP','Noto Sans SC',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand-title{font-family:Roboto,'Noto Sans','Noto Sans JP','Noto Sans SC',system-ui,sans-serif;letter-spacing:0}
+html,body{height:100%;width:100%;background:var(--bg);color:var(--on-bg);font-size:15px;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand-title{font-family:-apple-system,'SF Pro Display','Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}
 code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 button,input,textarea,select{font:inherit;color:inherit}
 button,select,label[for],input[type="checkbox"]{cursor:pointer}
@@ -342,7 +342,21 @@ html[data-dark="true"] .brand-title{color:var(--on-bg)}
   cursor:pointer;transition:background .12s ease;position:relative
 }
 .msg-card:hover{background:var(--surface-low)}
-.msg-card.selected{background:var(--primary-container);box-shadow:inset 2px 0 0 var(--primary)}
+.msg-card.selected{background:var(--primary);color:var(--on-primary);margin:4px 8px;border-radius:12px;border-bottom-color:transparent}
+.msg-card.selected .msg-time,.msg-card.selected .msg-snippet,.msg-card.selected .msg-star{color:var(--on-primary);opacity:.75}
+.msg-card.selected .unread-dot{background:var(--on-primary)}
+.traffic-dots{display:flex;gap:8px;padding:6px 6px 10px}
+.traffic-dots span{width:12px;height:12px;border-radius:50%}
+.cat-tabs{display:flex;gap:2px;border-bottom:1px solid var(--outline-variant);padding:0 10px}
+.cat-tab{flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:9px 2px 7px;font-size:13px;color:var(--on-surface-variant);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.cat-tab.active{color:var(--on-bg);font-weight:700;border-bottom-color:var(--on-bg)}
+.cat-count{font-size:11px;background:var(--surface-container);color:var(--on-surface-variant);border-radius:99px;padding:1px 6px;font-weight:600}
+.cat-tab.active .cat-count{background:var(--on-bg);color:var(--bg)}
+.quick-actions{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:none;gap:2px;background:var(--surface);border:1px solid var(--outline-variant);border-radius:99px;padding:3px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:2}
+.msg-card:hover .quick-actions,.msg-card:focus-within .quick-actions,.msg-card.show-quick .quick-actions{display:flex}
+.quick-actions button{width:36px;height:36px;border:none;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--on-bg)}
+.quick-actions button:hover{background:var(--surface-container)}
+.quick-actions .icon{width:17px;height:17px}
 .msg-check-wrap{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;cursor:pointer}
 .msg-check{accent-color:var(--primary);width:22px;height:22px;cursor:pointer}
 .msg-avatar{
@@ -577,15 +591,15 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
   .list-pane{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
   .message-list{padding-bottom:12px}
   .bottom-nav{
-    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;
-    background:var(--surface);border-top:1px solid var(--outline-variant);
-    padding-bottom:env(safe-area-inset-bottom,0px)
+    display:flex;position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;
+    background:var(--surface);border:1px solid var(--outline-variant);border-radius:99px;
+    box-shadow:0 10px 34px rgba(0,0,0,.16);padding:5px
   }
   .bottom-nav-btn{
     flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     background:transparent;border:none;color:var(--on-surface-variant);font-size:11px;font-weight:500;cursor:pointer
   }
-  .bottom-nav-btn.active{color:var(--primary)}
+  .bottom-nav-btn.active{color:var(--on-bg);background:var(--surface-container);border-radius:99px;font-weight:700}
   .bottom-nav-btn:disabled{opacity:.45;cursor:not-allowed}
   .app-shell.mobile-reading .bottom-nav{display:none}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -789,11 +803,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
   <!-- Pane 1: sidebar -->
   <nav class="sidebar" id="sidebar" aria-label="Navigasi akun dan folder">
     <div class="brand-header">
-      <img src="./icon.svg" width="38" height="38" alt="Danke Mail" class="brand-icon" onerror="this.classList.add('hidden')">
-      <div class="grow">
-        <div class="brand-title text-primary" data-danke-brand>Danke Mail</div>
-        <div class="brand-subtitle">Klien IMAP dan SMTP</div>
-      </div>
+      <div class="traffic-dots" aria-hidden="true"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></div>
+      <div class="grow"></div>
       <button type="button" class="icon-btn mobile-only" id="sidebarClose" title="Tutup menu" aria-label="Tutup menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
     </div>
 
@@ -880,6 +891,8 @@ html[data-apk="true"] .sidebar{padding-top:16px!important}
           <button type="button" class="icon-btn" id="clearSearchBannerBtn" title="Hapus pencarian" aria-label="Hapus pencarian"><svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
         </div>
       </div>
+
+      <div class="cat-tabs hidden" id="catTabs" role="tablist" aria-label="Kategori Kotak Masuk"></div>
 
       <div class="filter-row" id="filterRow">
         <button type="button" class="chip active" data-filter="ALL" aria-pressed="true">Semua</button>
@@ -1120,7 +1133,7 @@ const checkBadge=`<span class="check-badge" aria-hidden="true">${icon('check')}<
 const CLIENT_CACHE_TTL=90*1000;
 const state={
   accounts:[],activeId:null,folders:[],currentFolder:'INBOX',
-  messages:[],filter:'ALL',selectMode:false,selected:new Set(),
+  messages:[],filter:'ALL',category:'UTAMA',selectMode:false,selected:new Set(),
   searchMode:false,searchQuery:'',searchScope:'CURRENT',searchIncludeBody:false,searchDurationMs:0,
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),snippetCache:new Map(),snippetPending:new Set(),
@@ -1872,8 +1885,33 @@ $('toggleSelectModeBtn').onclick=()=>{
   syncFilterChips();renderMessages();
 };
 
+const CATEGORIES=[['UTAMA','Utama'],['PROMOSI','Promosi'],['SOSIAL','Sosial'],['UPDATE','Update']];
+function categorize(m){
+  const from=String(m.from?.text||m.from||m.sender||'').toLowerCase();
+  const subject=String(m.subject||'').toLowerCase();
+  if(/(facebook|instagram|twitter|linkedin|youtube|tiktok|threads|pinterest|reddit|discord|telegram|whatsapp)/.test(from))return 'SOSIAL';
+  if(/(promo|diskon|sale|newsletter|marketing|offer|deal|voucher|kupon|flash sale|gratis ongkir|cashback)/.test(from+' '+subject))return 'PROMOSI';
+  if(/(no-?reply|notification|notifikasi|alert|verify|verifikasi|kode|otp|invoice|receipt|tagihan|pembayaran|pengiriman|shipment|order|pesanan|security|keamanan|login|password|statement|laporan)/.test(from+' '+subject))return 'UPDATE';
+  return 'UTAMA';
+}
+function categoryActive(){return !state.searchMode&&String(state.currentFolder).toUpperCase()==='INBOX'}
+function renderCategoryTabs(){
+  const el=$('catTabs');if(!el)return;
+  el.classList.toggle('hidden',!categoryActive());
+  if(!categoryActive())return;
+  const counts={UTAMA:0,PROMOSI:0,SOSIAL:0,UPDATE:0};
+  state.messages.forEach(m=>{
+    const flags=m.flags||[];
+    const cacheKey=(m.folder||state.currentFolder)+':'+(m.uid??m.id);
+    const isRead=state.messageCache.has(cacheKey)||flags.includes('\\Seen')||Boolean(m.seen);
+    if(!isRead)counts[categorize(m)]++;
+  });
+  el.innerHTML=CATEGORIES.map(([id,label])=>`<button type="button" role="tab" class="cat-tab ${state.category===id?'active':''}" data-category="${id}" aria-selected="${state.category===id?'true':'false'}">${label}<span class="cat-count">${counts[id]}</span></button>`).join('');
+  el.querySelectorAll('[data-category]').forEach(btn=>btn.onclick=()=>{state.category=btn.dataset.category;renderMessages()});
+}
 function filteredMessages(){
   return state.messages.filter(m=>{
+    if(categoryActive()&&categorize(m)!==state.category)return false;
     const flags=m.flags||[];
     const cacheKey=(m.folder||state.currentFolder)+':'+(m.uid??m.id);
     const isRead=state.messageCache.has(cacheKey)||flags.includes('\\Seen')||Boolean(m.seen);
@@ -1928,6 +1966,7 @@ async function loadInbox(page=1,forceRefresh=false,append=false){
 }
 
 function renderMessages(){
+  renderCategoryTabs();
   const list=$('mailList');
   const items=filteredMessages();
   if(!items.length){
@@ -1969,16 +2008,34 @@ function renderMessages(){
         </button>
         ${metaParts?`<div class="msg-meta">${metaParts}</div>`:''}
       </div>
+      ${state.selectMode?'':`<div class="quick-actions">
+        <button type="button" data-quick="archive" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Arsipkan" aria-label="Arsipkan email dari ${esc(sender.name)}">${icon('archive')}</button>
+        <button type="button" data-quick="unread" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Tandai belum dibaca" aria-label="Tandai belum dibaca email dari ${esc(sender.name)}">${icon('mail')}</button>
+        <button type="button" data-quick="delete" data-quick-uid="${esc(uid)}" data-quick-folder="${esc(folder)}" title="Hapus" aria-label="Hapus email dari ${esc(sender.name)}">${icon('trash')}</button>
+      </div>`}
     </div>`;
   }).join('')+loadMoreHtml();
   bindLoadMore();
 
   list.querySelectorAll('.msg-card').forEach(card=>{
     card.addEventListener('click',e=>{
-      if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]'))return;
+      if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]')||e.target.closest('[data-quick]'))return;
+      if(card.dataset.longPressed){delete card.dataset.longPressed;return}
       openMessage(card.dataset.msgUid,card.dataset.msgFolder);
     });
+    let pressTimer=null;
+    card.addEventListener('touchstart',()=>{
+      pressTimer=setTimeout(()=>{
+        list.querySelectorAll('.msg-card.show-quick').forEach(c=>{if(c!==card)c.classList.remove('show-quick')});
+        card.classList.add('show-quick');card.dataset.longPressed='1';
+      },500);
+    },{passive:true});
+    ['touchend','touchmove','touchcancel'].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(pressTimer),{passive:true}));
   });
+  list.querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    actionMessages(btn.dataset.quick,[{uid:btn.dataset.quickUid,folder:btn.dataset.quickFolder}]);
+  }));
   list.querySelectorAll('[data-select-key]').forEach(cb=>cb.addEventListener('change',()=>{
     if(cb.checked)state.selected.add(cb.dataset.selectKey);else state.selected.delete(cb.dataset.selectKey);
   }));
