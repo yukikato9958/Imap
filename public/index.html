@@ -898,6 +898,7 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96z"/></symbol>
     <symbol id="i-reply" viewBox="0 0 24 24"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
@@ -1054,6 +1055,10 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
         <button type="button" data-theme-choice="LIGHT" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>Terang</span></button>
         <button type="button" data-theme-choice="DARK" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>Gelap</span></button>
       </div>
+      <button type="button" class="nav-item" id="notifyBtn" aria-label="Aktifkan notifikasi email baru">
+        <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg>
+        <span id="notifyBtnLabel">Aktifkan notifikasi</span>
+      </button>
       <button type="button" class="nav-item text-error" id="logoutBtn" aria-label="Keluar akun">
         <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg>
         <span>Keluar akun</span>
@@ -1610,7 +1615,70 @@ function showLogin(canGoBack=false){
 function showDashboard(){
   $('loginPage').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
+  syncNotifyBtn();startNotifyPolling();
 }
+
+/* Notifikasi email baru: cek Kotak Masuk berkala selama aplikasi terbuka */
+let notifyTimer=null,notifyChecking=false;
+function notifyEnabled(){return localStorage.getItem('danke_notify')==='1'}
+function syncNotifyBtn(){
+  const label=$('notifyBtnLabel');if(!label)return;
+  label.textContent=notifyEnabled()?'Notifikasi aktif':'Aktifkan notifikasi';
+  $('notifyBtn')?.setAttribute('aria-pressed',notifyEnabled()?'true':'false');
+}
+async function showNewMailNotification(msg,count){
+  const sender=parseSender(msg.from?.text||msg.from);
+  const title=count>1?count+' email baru':('Email baru dari '+sender.name);
+  const body=msg.subject||'(Tanpa Subjek)';
+  toast(title+': '+body);
+  try{navigator.vibrate?.(200)}catch{}
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const reg=await navigator.serviceWorker?.ready;
+    if(reg?.showNotification){await reg.showNotification(title,{body,icon:'./icon.svg',badge:'./icon.svg',tag:'danke-new-mail'});return}
+  }catch{}
+  try{new Notification(title,{body,icon:'./icon.svg'})}catch{}
+}
+async function checkNewMail(){
+  const account=activeAccount();
+  if(!account||!notifyEnabled()||notifyChecking)return;
+  notifyChecking=true;
+  try{
+    const data=await api('/api/inbox?folder=INBOX&page=1&limit=5');
+    const msgs=data.messages||[];
+    if(!msgs.length)return;
+    const maxUid=Math.max(...msgs.map(m=>Number(m.uid??m.id)||0));
+    const key='danke_last_uid_'+account.id;
+    const last=Number(localStorage.getItem(key)||0);
+    if(last&&maxUid>last){
+      const fresh=msgs.filter(m=>(Number(m.uid??m.id)||0)>last);
+      await showNewMailNotification(fresh[0],fresh.length);
+      if(state.currentFolder==='INBOX'&&!state.searchMode)loadInbox(1,true);
+    }
+    if(maxUid>last)localStorage.setItem(key,String(maxUid));
+  }catch{}finally{notifyChecking=false}
+}
+function startNotifyPolling(){
+  if(notifyTimer)return;
+  notifyTimer=setInterval(checkNewMail,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewMail()});
+}
+$('notifyBtn').onclick=async()=>{
+  if(notifyEnabled()){
+    localStorage.setItem('danke_notify','0');syncNotifyBtn();
+    toast('Notifikasi email baru dimatikan.');return;
+  }
+  if('Notification' in window&&Notification.permission==='default'){
+    try{await Notification.requestPermission()}catch{}
+  }
+  localStorage.setItem('danke_notify','1');syncNotifyBtn();
+  const account=activeAccount();
+  if(account)localStorage.removeItem('danke_last_uid_'+account.id);
+  await checkNewMail();
+  toast(Notification?.permission==='granted'
+    ?'Notifikasi aktif. Email baru akan muncul sebagai notifikasi.'
+    :'Notifikasi aktif di dalam aplikasi. Izinkan notifikasi browser agar muncul di luar aplikasi.');
+};
 
 /* Formulir login, pilihan provider, dan deteksi otomatis */
 let autoDetectTimer=null;
