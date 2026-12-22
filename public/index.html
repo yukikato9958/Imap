@@ -727,7 +727,6 @@ html[data-dark="true"] .detail-toolbar,html[data-dark="true"] .toast{
   margin:0 10px;padding:10px 12px;border-radius:18px;
   background:var(--surface-container);border:1px solid var(--glass-border);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.80);
-  content-visibility:auto;contain-intrinsic-size:auto 92px;
 }
 html[data-dark="true"] .msg-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .msg-card:hover{background:var(--surface-container)}
@@ -841,6 +840,21 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
   .msg-card{background:var(--surface-container)}
 }
 
+/* Scroll mobile ringan: tanpa blur di atas daftar yang bergerak,
+   latar tidak fixed, kapsul tetap kaca tapi tanpa backdrop blur. */
+@media(max-width:860px){
+  html[data-dark="false"] body,html[data-dark="true"] body{background-attachment:scroll}
+  .list-header,.bottom-nav-capsule,.detail-toolbar{
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .list-header{box-shadow:none}
+  html[data-dark="false"] .list-header{background:rgba(247,247,248,.96)}
+  html[data-dark="true"] .list-header{background:rgba(34,35,37,.96)}
+  html[data-dark="false"] .bottom-nav-capsule{background:rgba(255,255,255,.55)}
+  html[data-dark="true"] .bottom-nav-capsule{background:rgba(46,47,51,.72)}
+  .msg-card{box-shadow:none}
+  .message-list{transform:translateZ(0);overscroll-behavior:contain}
+}
 </style>
 </head>
 <body>
