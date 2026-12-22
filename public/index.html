@@ -684,7 +684,7 @@ html[data-dark="true"] body{
 }
 .app-shell,#loginPage{background:transparent}
 .sidebar,.list-pane,.detail-pane,.modal-card,.detail-toolbar,.toast,
-#searchHistory,.theme-seg,.search-box,.chip,.msg-card,.attachment-item,
+#searchHistory,.theme-seg,.search-box,.attachment-item,
 .attach-chip,.account-option,.bulk-bar,.tracker-banner,.compose-smtp-box,
 .input,.select,.textarea,.provider-picker-btn,.candidate-chip,
 .login-topbar,.detail-topbar .icon-btn,#refreshBtn,.load-more-btn{
@@ -717,7 +717,7 @@ html[data-dark="true"] .detail-toolbar,html[data-dark="true"] .toast{
 .nav-item:hover{background:var(--surface-container)}
 .nav-item.active:hover{background:var(--selected)}
 .search-box{background:var(--surface-low);border:1px solid var(--glass-border)}
-.chip{background:var(--surface-low);border:1px solid var(--glass-border)}
+.chip{background:var(--surface-container);border:1px solid var(--glass-border)}
 .chip:hover{background:var(--surface-container)}
 .chip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .filter-row .chip-select{background:transparent;border:1.5px dashed var(--outline)}
@@ -725,10 +725,11 @@ html[data-dark="true"] .detail-toolbar,html[data-dark="true"] .toast{
 .message-list{padding:6px 0 10px;gap:6px}
 .msg-card{
   margin:0 10px;padding:10px 12px;border-radius:18px;
-  background:var(--surface-low);border:1px solid var(--glass-border);
-  box-shadow:0 6px 18px rgba(31,45,74,.07),inset 0 1px 0 rgba(255,255,255,.80);
+  background:var(--surface-container);border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.80);
+  content-visibility:auto;contain-intrinsic-size:auto 92px;
 }
-html[data-dark="true"] .msg-card{box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-dark="true"] .msg-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .msg-card:hover{background:var(--surface-container)}
 .msg-card.selected{
   background:var(--selected);color:#fff;margin:0 10px;border-radius:18px;
