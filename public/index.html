@@ -449,6 +449,13 @@ html[data-dark="true"] .detail-toolbar{box-shadow:0 10px 32px rgba(0,0,0,.5),0 2
 .msg-detail-meta{
   display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto
 }
+.translate-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.translate-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--outline-variant);background:var(--surface);color:var(--primary);font-weight:700;font-size:13px;border-radius:99px;padding:8px 14px;cursor:pointer}
+.translate-btn:hover{background:var(--primary-container)}
+.translate-btn:disabled{opacity:.55;cursor:wait}
+.translate-btn .icon{width:16px;height:16px}
+.translate-lang{border:1px solid var(--outline-variant);background:var(--surface);color:var(--on-bg);border-radius:99px;padding:8px 10px;font-size:13px;cursor:pointer}
+.translate-note{font-size:12px;color:var(--on-surface-variant)}
 .tracker-banner{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:10px 14px;border-radius:var(--r-card);background:var(--surface-low);
@@ -891,6 +898,7 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96z"/></symbol>
     <symbol id="i-reply" viewBox="0 0 24 24"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
     <symbol id="i-reply-all" viewBox="0 0 24 24"><path d="m7 17-5-5 5-5"/><path d="m12 17-5-5 5-5"/><path d="M22 18v-2a4 4 0 0 0-4-4H7"/></symbol>
@@ -2591,6 +2599,16 @@ function renderMessage(){
           </div>`).join('')}
         </div>`:''}
 
+        <div class="translate-bar">
+          <button type="button" class="translate-btn" id="translateBtn">${icon('globe')}<span>Terjemahkan</span></button>
+          <select class="translate-lang" id="translateLang" aria-label="Bahasa tujuan terjemahan">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+          <span class="translate-note hidden" id="translateNote"></span>
+        </div>
+
         <div class="email-body-wrap" id="messageBody"></div>
 
       </div>
@@ -2617,6 +2635,42 @@ function renderMessage(){
       if(att)downloadAttachment(m,att,btn);
     };
   });
+
+  let showingTranslation=false;
+  $('translateBtn').onclick=async()=>{
+    const btn=$('translateBtn'),note=$('translateNote'),lang=$('translateLang').value;
+    if(showingTranslation){renderMessage();return}
+    const plain=(m.text||'').trim()||new DOMParser().parseFromString(html,'text/html').body.innerText.trim();
+    if(!plain&&!m.subject){toast('Tidak ada teks untuk diterjemahkan.');return}
+    btn.disabled=true;btn.querySelector('span').textContent='Menerjemahkan...';
+    try{
+      const translateChunk=async text=>{
+        const data=await api('/api/translate',{method:'POST',body:JSON.stringify({text,targetLang:lang})});
+        return data;
+      };
+      const chunks=[];
+      for(let i=0;i<plain.length;i+=4000)chunks.push(plain.slice(i,i+4000));
+      let translated='',detected='';
+      for(const chunk of chunks){
+        const data=await translateChunk(chunk);
+        translated+=data.translatedText||'';detected=data.detectedLang||detected;
+      }
+      const subjectData=m.subject?await translateChunk(m.subject):null;
+      const subjectEl=document.querySelector('.detail-subject');
+      if(subjectEl&&subjectData?.translatedText)subjectEl.textContent=subjectData.translatedText;
+      const bodyEl=$('messageBody');bodyEl.innerHTML='';
+      const pre=document.createElement('pre');pre.textContent=translated||'(Terjemahan kosong)';
+      bodyEl.appendChild(pre);
+      showingTranslation=true;
+      btn.disabled=false;btn.querySelector('span').textContent='Lihat asli';
+      const langNames={id:'Bahasa Indonesia',en:'English',ja:'日本語'};
+      note.textContent='Diterjemahkan ke '+(langNames[lang]||lang)+(detected&&detected!==lang?' dari bahasa '+detected.toUpperCase():'');
+      note.classList.remove('hidden');
+    }catch(err){
+      btn.disabled=false;btn.querySelector('span').textContent='Terjemahkan';
+      toast(err.message||'Gagal menerjemahkan. Coba lagi.');
+    }
+  };
 
   const openReplyModal=mode=>{
     const subj=(m.subject||'').replace(/^(Re|Fwd):\s*/i,'');
