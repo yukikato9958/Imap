@@ -2670,8 +2670,8 @@ function renderMessage(){
         <div class="translate-bar">
           <button type="button" class="translate-btn" id="translateBtn">${icon('globe')}<span>Terjemahkan</span></button>
           <select class="translate-lang" id="translateLang" aria-label="Bahasa tujuan terjemahan">
+            <option value="en" selected>English</option>
             <option value="id">Bahasa Indonesia</option>
-            <option value="en">English</option>
             <option value="ja">日本語</option>
           </select>
           <span class="translate-note hidden" id="translateNote"></span>
@@ -2705,6 +2705,8 @@ function renderMessage(){
   });
 
   let showingTranslation=false;
+  $('translateLang').value=localStorage.getItem('danke_translate_lang')||'en';
+  $('translateLang').onchange=()=>localStorage.setItem('danke_translate_lang',$('translateLang').value);
   $('translateBtn').onclick=async()=>{
     const btn=$('translateBtn'),note=$('translateNote'),lang=$('translateLang').value;
     if(showingTranslation){renderMessage();return}
