@@ -1970,7 +1970,7 @@ app.post('/api/login', async (req, res) => {
             }
         });
     } catch (err) {
-        console.error('Login:', err.message);
+        console.error('Login:', err.message, err.code || '', err.responseText || '', err.response || '');
 
         const timeout = /timeout|timed out|ETIMEDOUT/i.test(err.message);
         let friendlyMessage = err.message;
