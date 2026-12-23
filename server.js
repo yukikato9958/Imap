@@ -2931,7 +2931,7 @@ app.post('/api/translate', async (req, res) => {
         return res.status(401).json({ error: 'Sesi berakhir. Silakan login ulang.' });
     }
 
-    const text = String(req.body?.text || '').trim().slice(0, 4500);
+    const text = String(req.body?.text || '').trim().slice(0, 20000);
     const targetLang = String(req.body?.targetLang || 'id').trim().slice(0, 10) || 'id';
 
     if (!text) {
@@ -2939,19 +2939,10 @@ app.post('/api/translate', async (req, res) => {
     }
 
     try {
-        try {
-            res.json(await translateLibre(text, targetLang));
-        } catch (libreErr) {
-            console.error('Terjemahan lokal gagal, coba Google:', libreErr.message);
-            try {
-                res.json(await translateGoogle(text, targetLang));
-            } catch (googleErr) {
-                console.error('Terjemahan Google gagal, coba cadangan:', googleErr.message);
-                res.json(await translateMyMemory(text, targetLang));
-            }
-        }
+        res.json(await translateLibre(text, targetLang));
     } catch (err) {
-        res.status(503).json({ error: 'Layanan terjemahan sedang penuh. Coba lagi beberapa menit.' });
+        console.error('Terjemahan lokal gagal:', err.message);
+        res.status(503).json({ error: 'Mesin terjemahan di server belum siap. Coba lagi sebentar.' });
     }
 });
 

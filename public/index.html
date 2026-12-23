@@ -2794,15 +2794,13 @@ function renderMessage(){
         }
         const unique=[...new Set(nodes.map(n=>n.textContent.trim()))].slice(0,150);
         const cache=new Map();
-        for(let i=0;i<unique.length;i+=8){
-          await Promise.all(unique.slice(i,i+8).map(async text=>{
-            try{
-              const data=await translateChunk(text.slice(0,800));
-              detected=data.detectedLang||detected;
-              cache.set(text,data.translatedText||text);
-            }catch{cache.set(text,text)}
-          }));
-        }
+        /* Satu permintaan untuk semua tulisan sekaligus, dipisah penanda,
+           jauh lebih cepat daripada menerjemahkan satu-satu. */
+        const SEP='\n@@@\n';
+        const data=await translateChunk(unique.join(SEP).slice(0,19000));
+        detected=data.detectedLang||detected;
+        const parts=String(data.translatedText||'').split(/\s*@@@\s*/);
+        unique.forEach((text,i)=>cache.set(text,(parts[i]||text).trim()||text));
         for(const node of nodes){
           const key=node.textContent.trim();
           if(cache.has(key))node.textContent=node.textContent.replace(key,cache.get(key));
