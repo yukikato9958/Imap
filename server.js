@@ -2849,6 +2849,63 @@ app.post('/api/send', async (req, res) => {
 // TRANSLATE
 // ========================================
 
+function detectSourceLang(text) {
+    if (/[\u3040-\u30ff]/.test(text)) return 'ja';
+    if (/[\uac00-\ud7af]/.test(text)) return 'ko';
+    if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
+    if (/[\u0400-\u04ff]/.test(text)) return 'ru';
+    if (/[\u0600-\u06ff]/.test(text)) return 'ar';
+    return 'en';
+}
+
+async function fetchWithTimeout(url, ms) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+        return await fetch(url, { signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function translateGoogle(text, targetLang) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+    const response = await fetchWithTimeout(url, 8000);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const translatedText = (data?.[0] || []).map(part => part?.[0] || '').join('');
+    if (!translatedText) throw new Error('Hasil terjemahan kosong');
+    return { translatedText, detectedLang: data?.[2] || 'auto' };
+}
+
+async function translateMyMemory(text, targetLang) {
+    const sourceLang = detectSourceLang(text);
+    if (sourceLang === targetLang) return { translatedText: text, detectedLang: sourceLang };
+    const chunks = [];
+    let rest = text;
+    while (rest.length > 450) {
+        let cut = rest.lastIndexOf('\n', 450);
+        if (cut < 200) cut = rest.lastIndexOf(' ', 450);
+        if (cut < 200) cut = 450;
+        chunks.push(rest.slice(0, cut));
+        rest = rest.slice(cut).trimStart();
+    }
+    if (rest) chunks.push(rest);
+    const parts = [];
+    for (const chunk of chunks) {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(sourceLang + '|' + targetLang)}`;
+        const response = await fetchWithTimeout(url, 10000);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const translated = data?.responseData?.translatedText || '';
+        if (Number(data?.responseStatus) !== 200 || !translated || /MYMEMORY WARNING/i.test(translated)) {
+            throw new Error('Layanan terjemahan cadangan penuh');
+        }
+        parts.push(translated);
+    }
+    return { translatedText: parts.join('\n'), detectedLang: sourceLang };
+}
+
 app.post('/api/translate', async (req, res) => {
     const config = getSession(req);
     if (!config) {
@@ -2863,20 +2920,14 @@ app.post('/api/translate', async (req, res) => {
     }
 
     try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
         try {
-            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
-            const response = await fetch(url, { signal: controller.signal });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
-            const translatedText = (data?.[0] || []).map(part => part?.[0] || '').join('');
-            res.json({ translatedText, detectedLang: data?.[2] || 'auto' });
-        } finally {
-            clearTimeout(timer);
+            res.json(await translateGoogle(text, targetLang));
+        } catch (googleErr) {
+            console.error('Terjemahan Google gagal, coba cadangan:', googleErr.message);
+            res.json(await translateMyMemory(text, targetLang));
         }
     } catch (err) {
-        sendError(res, err, 'Penerjemahan');
+        res.status(503).json({ error: 'Layanan terjemahan sedang penuh. Coba lagi beberapa menit.' });
     }
 });
 
