@@ -7,7 +7,7 @@ const tls = require('tls');
 const { ImapFlow } = require('imapflow');
 const nodemailer = require('nodemailer');
 const { simpleParser } = require('mailparser');
-const { deriveMxCandidates } = require('./lib/mx-detect');
+const { deriveMxCandidates, parseDomainInput, normalizeMxRecords, formatMxRecords } = require('./lib/mx-detect');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -1278,25 +1278,30 @@ async function lookupAutoconfig(domain, baseDomain, email) {
     return null;
 }
 
-async function lookupMx(domain, baseDomain) {
+async function lookupMxRecords(domain, baseDomain) {
     const tryMx = async d => {
         try {
             const records = await withTimeout(dns.resolveMx(d), 3000);
-            return (records || [])
-                .filter(r => r && r.exchange && isValidHostname(r.exchange))
-                .sort((a, b) => a.priority - b.priority)
-                .map(r => r.exchange.toLowerCase().replace(/\.$/, ''));
+            return normalizeMxRecords(
+                (records || []).filter(r => r && isValidHostname(r.exchange))
+            );
         } catch {
             return [];
         }
     };
 
     const primary = await tryMx(domain);
-    if (primary.length) return primary;
+    if (primary.length) return { queriedDomain: domain, records: primary };
     if (baseDomain && baseDomain !== domain) {
-        return await tryMx(baseDomain);
+        const base = await tryMx(baseDomain);
+        if (base.length) return { queriedDomain: baseDomain, records: base };
     }
-    return [];
+    return { queriedDomain: domain, records: [] };
+}
+
+async function lookupMx(domain, baseDomain) {
+    const { records } = await lookupMxRecords(domain, baseDomain);
+    return records.map(r => r.exchange);
 }
 
 function matchMxProvider(mxHosts, domain = '') {
@@ -1933,6 +1938,45 @@ app.post('/api/autodiscover', async (req, res) => {
         res.json(result);
     } catch (err) {
         sendError(res, err, 'Deteksi otomatis IMAP');
+    }
+});
+
+/*
+ * Cek MX ala `dig +short MX <domain>`: balikin record MX lengkap dengan
+ * prioritasnya, provider yang dikenali, dan host IMAP/SMTP dari rule MX
+ * bila ada. Tanpa probe, jadi cepat dan tidak menyentuh server tujuan.
+ */
+app.post('/api/mx-lookup', async (req, res) => {
+    const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip;
+    if (!checkAutodiscoverRateLimit(ip)) {
+        return res.status(429).json({
+            error: 'Terlalu banyak permintaan cek MX. Coba lagi sebentar.'
+        });
+    }
+
+    const domain = parseDomainInput(req.body?.domain || req.body?.email || '');
+    if (!domain || !isValidHostname(domain)) {
+        return res.status(400).json({
+            error: 'Masukkan domain atau alamat email yang valid, misalnya tcn-catv.ne.jp.'
+        });
+    }
+
+    try {
+        const baseDomain = getBaseDomain(domain);
+        const { queriedDomain, records } = await lookupMxRecords(domain, baseDomain);
+        const mxHosts = records.map(r => r.exchange);
+        const match = matchMxProvider(mxHosts, domain);
+        res.json({
+            domain,
+            queriedDomain,
+            records,
+            dig: formatMxRecords(records),
+            provider: match?.providerName || null,
+            imap: match?.imap || null,
+            smtp: match?.smtp || null
+        });
+    } catch (err) {
+        sendError(res, err, 'Cek MX');
     }
 });
 

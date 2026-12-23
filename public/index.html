@@ -233,6 +233,16 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;flex-direction:column;gap:12px;margin-top:10px;
   padding:12px 0 14px;border-top:1px solid var(--outline-variant)
 }
+.mx-check-body{display:flex;flex-direction:column;gap:12px;margin-top:10px;padding:12px 0 14px;border-top:1px solid var(--outline-variant)}
+.mx-check-row{display:flex;gap:8px;flex-wrap:wrap}
+.mx-check-row .input{flex:1;min-width:170px}
+.mx-terminal{background:#0d1117;color:#7ee787;border-radius:var(--r-control);padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
+.mx-terminal .mx-cmd{color:#8b949e}
+.mx-terminal .mx-empty{color:#e3b341}
+.mx-meta{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.mx-meta-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mx-meta-row .mx-meta-label{color:var(--on-surface-variant)}
+.mx-meta-row .mx-meta-value{font-weight:600;text-align:right}
 .candidate-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .candidate-chip{
   border:1px solid var(--outline-variant);background:var(--surface);
@@ -969,6 +979,29 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
           <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
           <span>Deteksi otomatis server IMAP dan SMTP</span>
         </button>
+      </div>
+
+      <div class="manual-accordion">
+        <button type="button" id="mxToggleBtn" class="manual-accordion-toggle" aria-expanded="false" aria-controls="mxCheckBody">
+          <span class="row">
+            <svg class="icon icon-sm icon-primary" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+            Cek MX (dig +short MX)
+          </span>
+          <span id="mxToggleArrow" class="toggle-chevron" aria-hidden="true"><svg class="icon icon-sm" focusable="false"><use href="#i-chevron-down"/></svg></span>
+        </button>
+
+        <div id="mxCheckBody" class="mx-check-body hidden">
+          <div class="small-muted">Lihat MX record domain tanpa SSH ke server.</div>
+          <div class="mx-check-row">
+            <input id="mxDomain" class="input mono" placeholder="tcn-catv.ne.jp" autocomplete="off" aria-label="Domain untuk cek MX">
+            <button type="button" class="btn btn-primary" id="mxCheckBtn">Cek MX</button>
+          </div>
+          <div id="mxResult" class="hidden" aria-live="polite">
+            <div class="mx-terminal mono" id="mxTerminal"></div>
+            <div class="mx-meta" id="mxMeta" style="margin-top:12px"></div>
+            <button type="button" class="btn btn-outline full-width hidden" id="mxUseBtn" style="margin-top:12px">Pakai buat login</button>
+          </div>
+        </div>
       </div>
 
       <div class="manual-accordion">
@@ -1974,6 +2007,74 @@ $('imapHost').addEventListener('input',()=>{userEditedImap=true});
 $('smtpHost').addEventListener('input',()=>{userEditedSmtp=true});
 $('imapPort').addEventListener('input',()=>{userEditedImap=true});
 $('smtpPort').addEventListener('input',()=>{userEditedSmtp=true});
+
+/* Panel Cek MX: dig +short MX dari web, tanpa SSH */
+let mxExpanded=false;
+let lastMxResult=null;
+function setMxExpanded(open){
+  mxExpanded=Boolean(open);
+  $('mxCheckBody').classList.toggle('hidden',!mxExpanded);
+  $('mxToggleArrow').style.transform=mxExpanded?'rotate(180deg)':'';
+  $('mxToggleBtn').setAttribute('aria-expanded',String(mxExpanded));
+  if(mxExpanded&&!$('mxDomain').value.trim()){
+    const domain=extractEmailDomain($('email').value);
+    if(domain)$('mxDomain').value=domain;
+  }
+}
+$('mxToggleBtn').onclick=()=>setMxExpanded(!mxExpanded);
+
+async function runMxCheck(){
+  const input=$('mxDomain').value.trim()||$('email').value.trim();
+  if(!input){toast('Masukkan domain dulu, misalnya tcn-catv.ne.jp.');return}
+  const btn=$('mxCheckBtn');
+  btn.disabled=true;btn.textContent='Mengecek...';
+  try{
+    const response=await fetch('/api/mx-lookup',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({domain:input})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.details?.message||data.error||'Gagal cek MX.');
+    lastMxResult=data;
+    const lines=(data.dig||[]).map(line=>esc(line)).join('\n');
+    $('mxTerminal').innerHTML=
+      `<span class="mx-cmd">$ dig +short MX ${esc(data.queriedDomain||data.domain)}</span>\n`+
+      (lines||'<span class="mx-empty">(tidak ada MX record)</span>');
+    const rows=[];
+    if(data.provider)rows.push(['Provider',data.provider]);
+    if(data.imap?.host)rows.push(['IMAP',`${data.imap.host}:${data.imap.port||993}`]);
+    if(data.smtp?.host)rows.push(['SMTP',`${data.smtp.host}:${data.smtp.port||465}`]);
+    $('mxMeta').innerHTML=rows.map(([label,value])=>
+      `<div class="mx-meta-row"><span class="mx-meta-label">${esc(label)}</span><span class="mx-meta-value mono">${esc(value)}</span></div>`
+    ).join('');
+    $('mxUseBtn').classList.toggle('hidden',!(data.imap?.host||data.smtp?.host));
+    $('mxResult').classList.remove('hidden');
+  }catch(err){
+    toast(err.message||'Gagal cek MX.');
+  }finally{
+    btn.disabled=false;btn.textContent='Cek MX';
+  }
+}
+$('mxCheckBtn').addEventListener('click',runMxCheck);
+$('mxDomain').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();runMxCheck()}
+});
+$('mxUseBtn').addEventListener('click',()=>{
+  const data=lastMxResult;
+  if(!data)return;
+  if(data.imap?.host){
+    $('imapHost').value=data.imap.host;$('imapPort').value=data.imap.port||993;
+    $('imapSecure').value=String(data.imap.secure!==false);userEditedImap=false;
+  }
+  if(data.smtp?.host){
+    $('smtpHost').value=data.smtp.host;$('smtpPort').value=data.smtp.port||465;
+    $('smtpSecure').value=String(data.smtp.secure!==false);userEditedSmtp=false;
+  }
+  syncSecurityChips();
+  setManualExpanded(true);
+  toast('Host IMAP/SMTP dari hasil Cek MX sudah diisi ke form login.');
+});
+
 $('autoDetectBtn').addEventListener('click',()=>{runAutoDetect($('email').value,{force:true,forceOverwrite:true})});
 
 function showLoginError(msg){
