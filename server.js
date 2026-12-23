@@ -1068,7 +1068,11 @@ async function lookupSrvForDomain(domain) {
                     .sort((a, b) => (a.priority - b.priority) || (b.weight - a.weight));
                 if (!valid.length) return null;
                 const best = valid[0];
-                const port = Number(best.port) || q.defaultPort;
+                /* SSRF guard: hanya port email standar yang diterima dari SRV. */
+                const allowedPorts = q.type === 'imap' ? [993, 143] : [465, 587];
+                const port = allowedPorts.includes(Number(best.port))
+                    ? Number(best.port)
+                    : q.defaultPort;
                 return {
                     type: q.type,
                     host: best.name.toLowerCase().replace(/\.$/, ''),
@@ -1123,7 +1127,9 @@ function parseAutoconfigXml(xml, domain) {
             const socketType = extractTag(block, 'socketType').toUpperCase();
             const secure = socketType === 'SSL';
             const rawPort = Number(extractTag(block, 'port'));
-            const port = Number.isInteger(rawPort) && rawPort >= 1 && rawPort <= 65535
+            /* SSRF guard: port dari autoconfig dibatasi port email standar. */
+            const allowedPorts = [defaultSecurePort, defaultPlainPort];
+            const port = allowedPorts.includes(rawPort)
                 ? rawPort
                 : (secure ? defaultSecurePort : defaultPlainPort);
 
