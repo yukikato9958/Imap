@@ -2891,8 +2891,7 @@ async function translateMyMemory(text, targetLang) {
         rest = rest.slice(cut).trimStart();
     }
     if (rest) chunks.push(rest);
-    const parts = [];
-    for (const chunk of chunks) {
+    const parts = await Promise.all(chunks.map(async chunk => {
         const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${encodeURIComponent(sourceLang + '|' + targetLang)}`;
         const response = await fetchWithTimeout(url, 10000);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -2901,8 +2900,8 @@ async function translateMyMemory(text, targetLang) {
         if (Number(data?.responseStatus) !== 200 || !translated || /MYMEMORY WARNING/i.test(translated)) {
             throw new Error('Layanan terjemahan cadangan penuh');
         }
-        parts.push(translated);
-    }
+        return translated;
+    }));
     return { translatedText: parts.join('\n'), detectedLang: sourceLang };
 }
 
