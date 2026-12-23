@@ -1943,8 +1943,9 @@ app.post('/api/autodiscover', async (req, res) => {
 
 /*
  * Cek MX ala `dig +short MX <domain>`: balikin record MX lengkap dengan
- * prioritasnya, provider yang dikenali, dan host IMAP/SMTP dari rule MX
- * bila ada. Tanpa probe, jadi cepat dan tidak menyentuh server tujuan.
+ * prioritasnya, provider yang dikenali, dan host IMAP/SMTP-nya. Bila
+ * provider belum dikenal, kandidat turunan MX di-probe seperti
+ * autodiscover supaya host login tetap ketemu.
  */
 app.post('/api/mx-lookup', async (req, res) => {
     const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip;
@@ -1966,14 +1967,40 @@ app.post('/api/mx-lookup', async (req, res) => {
         const { queriedDomain, records } = await lookupMxRecords(domain, baseDomain);
         const mxHosts = records.map(r => r.exchange);
         const match = matchMxProvider(mxHosts, domain);
+        let imap = match?.imap || null;
+        let smtp = match?.smtp || null;
+        let imapCandidates = [];
+        let smtpCandidates = [];
+
+        // Provider belum dikenal / rule tidak lengkap: probe kandidat
+        // turunan MX supaya panel tetap bisa menampilkan IMAP/SMTP dan
+        // tombol Pakai buat login, bukan cuma hasil dig.
+        if (mxHosts.length && (!imap || !smtp)) {
+            if (!imap) {
+                imapCandidates = await probeImapCandidates(domain, baseDomain, mxHosts);
+                imap = imapCandidates[0] || null;
+            }
+            if (!smtp) {
+                const probed = await probeSmtpCandidates(
+                    domain, baseDomain, imap?.host || '', mxHosts
+                );
+                smtp = probed.smtp || null;
+                smtpCandidates = probed.smtpCandidates || [];
+            }
+        }
+
         res.json({
             domain,
             queriedDomain,
             records,
             dig: formatMxRecords(records),
-            provider: match?.providerName || null,
-            imap: match?.imap || null,
-            smtp: match?.smtp || null
+            provider: match?.providerName ||
+                (mxHosts.length ? `${getBaseDomain(mxHosts[0])} (belum dikenal)` : null),
+            providerKnown: Boolean(match),
+            imap,
+            smtp,
+            imapCandidates,
+            smtpCandidates
         });
     } catch (err) {
         sendError(res, err, 'Cek MX');
