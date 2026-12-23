@@ -92,8 +92,8 @@ jobs:
                   applicationId 'com.dankemail.app'
                   minSdk 24
                   targetSdk 34
-                  versionCode 5
-                  versionName '3.2.0'
+                  versionCode 6
+                  versionName '3.2.1'
               }
 
               buildTypes {
@@ -127,9 +127,9 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="AppTheme" parent="android:Theme.DeviceDefault.Light.NoActionBar">
-                  <item name="android:statusBarColor">#1B367B</item>
+                  <item name="android:statusBarColor">#2A2B2F</item>
                   <item name="android:windowLightStatusBar">false</item>
-                  <item name="android:navigationBarColor">#1B367B</item>
+                  <item name="android:navigationBarColor">#17181B</item>
               </style>
           </resources>
           EOF
@@ -250,7 +250,7 @@ jobs:
 
                   FrameLayout root = new FrameLayout(this);
                   root.setFitsSystemWindows(true);
-                  root.setBackgroundColor(Color.parseColor("#FFFDF5"));
+                  root.setBackgroundColor(Color.parseColor("#17181B"));
 
                   webView = new WebView(this);
                   webView.setLayoutParams(new FrameLayout.LayoutParams(
