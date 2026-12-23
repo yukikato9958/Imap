@@ -1038,11 +1038,11 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
           </div>
           <select id="smtpSecure" class="hidden" aria-label="Keamanan SMTP" tabindex="-1"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
           <div id="smtpCandidates" class="candidate-chips hidden"></div>
-          <label class="insecure-tls-row" for="allowInsecureTls">
+          <label class="insecure-tls-row hidden" id="insecureTlsRow" for="allowInsecureTls">
             <input type="checkbox" id="allowInsecureTls">
             <span class="insecure-tls-text">
               <span class="insecure-tls-title">Tetap masuk walau sertifikat SSL bermasalah</span>
-              <span class="insecure-tls-note">Untuk server dengan sertifikat expired atau self-signed. Koneksi tetap terenkripsi, tapi identitas server tidak diverifikasi. Centang hanya untuk server yang kamu percaya.</span>
+              <span class="insecure-tls-note">Sertifikat server email ini terdeteksi bermasalah (expired/self-signed). Centang lalu tekan Masuk lagi untuk tetap lanjut. Koneksi tetap terenkripsi, tapi identitas server tidak diverifikasi.</span>
             </span>
           </label>
 
@@ -2113,13 +2113,13 @@ $('loginForm').addEventListener('submit',async e=>{
   try{
     const result=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const data=await result.json().catch(()=>({}));
-    if(!result.ok||!data.sessionId)throw new Error(data.details?.message||data.error||'Gagal masuk. Periksa email, kata sandi, dan server IMAP.');
+    if(!result.ok||!data.sessionId){const e=new Error(data.details?.message||data.error||'Gagal masuk. Periksa email, kata sandi, dan server IMAP.');e.code=data.details?.code;throw e}
     const account={
       id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
       email,displayName:email.split('@')[0],avatarColor:state.selectedAvatarColor||AVATAR_COLORS[0],
       sessionId:data.sessionId,providerId:p.id,providerName:p.name,
       imapHost:host,imapPort:Number($('imapPort').value)||993,imapSecure:$('imapSecure').value==='true',
-      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true',allowInsecureTls:$('allowInsecureTls').checked
+      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true',allowInsecureTls:data.allowInsecureTls===true||$('allowInsecureTls').checked
     };
     state.accounts.push(account);state.activeId=account.id;state.currentFolder='INBOX';state.page=1;
     state.searchMode=false;state.searchQuery='';state.filter='ALL';state.currentMessage=null;state.activeMessageKey='';
@@ -2130,6 +2130,11 @@ $('loginForm').addEventListener('submit',async e=>{
     await loadFolders();await loadInbox(1);
     toast(`Berhasil masuk sebagai ${email}`);
   }catch(err){
+    if(err.code==='CERT_PROBLEM'){
+      $('insecureTlsRow').classList.remove('hidden');
+      setManualExpanded(true);
+      $('insecureTlsRow').scrollIntoView({behavior:'smooth',block:'center'});
+    }
     showLoginError(err.message||'Tidak dapat terhubung ke server IMAP.');
   }finally{
     btn.disabled=false;btn.textContent='Masuk';

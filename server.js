@@ -37,11 +37,17 @@ const tlsOptions = {
     ciphers: 'DEFAULT@SECLEVEL=0'
 };
 
-/* Verifikasi sertifikat tetap ketat secara default. Hanya akun yang
-   penggunanya sendiri mencentang "tetap masuk walau sertifikat
-   bermasalah" (allowInsecureTls di sesi login) yang melewati verifikasi,
-   misalnya server dengan sertifikat expired/self-signed. Koneksi tetap
+/* Verifikasi sertifikat tetap ketat secara default. Tombol pengecualian
+   hanya muncul di UI bila login terdeteksi sertifikatnya bermasalah
+   (expired/self-signed, misalnya gplaystm.com); bila pengguna menekannya,
+   allowInsecureTls tersimpan di sesi akun itu saja. Koneksi tetap
    terenkripsi TLS, hanya identitas servernya tidak diverifikasi. */
+const BAD_CERT_REGEX = /certificate has expired|self[- ]signed certificate|unable to verify the first certificate|does not match certificate's altnames/i;
+
+function isBadCertError(err) {
+    return BAD_CERT_REGEX.test(err?.message || '');
+}
+
 function tlsOptionsFor(config, servername) {
     return {
         ...tlsOptions,
@@ -345,9 +351,10 @@ async function withImapOnce(config, callback) {
     }
 }
 
-/* Sesi lama bisa tidak membawa tlsServername, jadi semua operasi IMAP
-   yang gagal karena nama sertifikat beda dicoba lagi sekali dengan SNI
-   nama sertifikatnya. Verifikasi TLS tetap ketat. */
+/* Sesi lama bisa tidak membawa tlsServername, jadi operasi IMAP yang
+   gagal karena nama sertifikat beda dicoba lagi sekali dengan SNI nama
+   sertifikatnya. Verifikasi TLS tetap ketat; pengecualian sertifikat
+   bermasalah hanya bila pengguna menekan tombolnya saat login. */
 async function withImap(config, callback) {
     try {
         return await withImapOnce(config, callback);
@@ -2087,6 +2094,7 @@ app.post('/api/login', async (req, res) => {
         res.json({
             success: true,
             sessionId,
+            allowInsecureTls: config.allowInsecureTls === true,
             account: {
                 username: config.username,
                 host: config.host
@@ -2099,7 +2107,7 @@ app.post('/api/login', async (req, res) => {
         let friendlyMessage = err.message;
 
         if (/certificate has expired|self[- ]signed certificate|unable to verify the first certificate/i.test(err.message)) {
-            friendlyMessage = `Sertifikat SSL server "${config.host}" bermasalah (${err.message}). Kalau server ini memang punya kamu/provider kamu, centang opsi "Tetap masuk walau sertifikat SSL bermasalah" di pengaturan server manual, lalu masuk lagi.`;
+            friendlyMessage = `Sertifikat SSL server "${config.host}" bermasalah (${err.message}). Kalau server ini memang punya kamu/provider kamu, centang opsi tombol "Tetap masuk walau sertifikat bermasalah" yang muncul di bawah lalu tekan Masuk lagi.`;
         } else if (/does not match certificate's altnames/i.test(err.message)) {
             const dnsMatches = [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
                 .map(m => m[1])
@@ -2111,7 +2119,10 @@ app.post('/api/login', async (req, res) => {
 
         res.status(timeout ? 504 : 401).json({
             error: timeout ? 'Koneksi IMAP kehabisan waktu' : 'Login IMAP gagal',
-            details: { message: friendlyMessage }
+            details: {
+                message: friendlyMessage,
+                code: isBadCertError(err) ? 'CERT_PROBLEM' : undefined
+            }
         });
     }
 });
