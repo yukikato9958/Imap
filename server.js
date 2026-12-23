@@ -273,7 +273,7 @@ async function closeImapConnection(entry) {
     }
 }
 
-async function withImap(config, callback) {
+async function withImapOnce(config, callback) {
     const key = getImapPoolKey(config);
 
     let entry = IMAP_POOL.get(key);
@@ -327,6 +327,24 @@ async function withImap(config, callback) {
     } finally {
         entry.active = Math.max(0, entry.active - 1);
         entry.lastUsed = Date.now();
+    }
+}
+
+/* Sesi lama bisa tidak membawa tlsServername, jadi semua operasi IMAP
+   yang gagal karena nama sertifikat beda dicoba lagi sekali dengan SNI
+   nama sertifikatnya. Verifikasi TLS tetap ketat. */
+async function withImap(config, callback) {
+    try {
+        return await withImapOnce(config, callback);
+    } catch (err) {
+        const dnsMatches = /does not match certificate's altnames/i.test(err.message)
+            ? [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
+                .map(m => m[1])
+                .filter(h => !h.startsWith('*.') && isValidHostname(h))
+            : [];
+        if (!dnsMatches.length || config.tlsServername === dnsMatches[0]) throw err;
+        config.tlsServername = dnsMatches[0];
+        return withImapOnce(config, callback);
     }
 }
 
