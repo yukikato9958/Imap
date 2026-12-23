@@ -2794,13 +2794,11 @@ function renderMessage(){
         }
         const unique=[...new Set(nodes.map(n=>n.textContent.trim()))].slice(0,150);
         const cache=new Map();
-        /* Satu permintaan untuk semua tulisan sekaligus, dipisah penanda,
-           jauh lebih cepat daripada menerjemahkan satu-satu. */
-        const SEP='\n@@@\n';
-        const data=await translateChunk(unique.join(SEP).slice(0,19000));
+        /* Satu permintaan berisi daftar semua tulisan sekaligus. */
+        const data=await api('/api/translate',{method:'POST',body:JSON.stringify({texts:unique,targetLang:lang})});
         detected=data.detectedLang||detected;
-        const parts=String(data.translatedText||'').split(/\s*@@@\s*/);
-        unique.forEach((text,i)=>cache.set(text,(parts[i]||text).trim()||text));
+        const parts=Array.isArray(data.translatedText)?data.translatedText:[data.translatedText];
+        unique.forEach((text,i)=>cache.set(text,String(parts[i]||text).trim()||text));
         for(const node of nodes){
           const key=node.textContent.trim();
           if(cache.has(key))node.textContent=node.textContent.replace(key,cache.get(key));
