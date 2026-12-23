@@ -2643,6 +2643,18 @@ function renderMessage(){
   const hasExtImages=/<img[^>]+src=["']https?:\/\//i.test(html);
   const displayHtml=(html&&hasExtImages&&!state.allowExternalImages)
     ?html.replace(/<img[^>]*src=["']https?:\/\/[^"']*["'][^>]*>/gi,''):html;
+  const showEmailHtml=content=>{
+    const bodyEl=$('messageBody');bodyEl.innerHTML='';
+    const iframe=document.createElement('iframe');
+    iframe.title='Isi email';
+    iframe.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+    iframe.addEventListener('load',()=>{
+      try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
+      try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
+    });
+    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 Roboto,"Noto Sans","Noto Sans JP","Noto Sans SC",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#111111;overflow-wrap:anywhere}</style></head><body>'+content+'</body></html>';
+    bodyEl.appendChild(iframe);
+  };
 
   $('messageView').innerHTML=`
     <div class="detail-topbar">
@@ -2765,22 +2777,52 @@ function renderMessage(){
         }));
         return out.join('\n');
       };
-      let translated=await translateGroups(groupLines(plain,800));
-      if(lang!=='ja'&&/[\u3040-\u30ff]/.test(translated)){
-        const lines=translated.split('\n');
-        for(let i=0;i<lines.length;i++){
-          if(/[\u3040-\u30ff]/.test(lines[i])&&lines[i].trim()){
-            lines[i]=await translateGroups(groupLines(lines[i],400));
-          }
-        }
-        translated=lines.join('\n');
-      }
       const subjectData=m.subject?await translateChunk(m.subject):null;
       const subjectEl=document.querySelector('.detail-subject');
       if(subjectEl&&subjectData?.translatedText)subjectEl.textContent=subjectData.translatedText;
-      const bodyEl=$('messageBody');bodyEl.innerHTML='';
-      const pre=document.createElement('pre');pre.textContent=translated||'(Terjemahan kosong)';
-      bodyEl.appendChild(pre);
+      if(displayHtml){
+        /* Terjemahkan tulisan di dalam tampilan aslinya: gambar, warna,
+           dan susunan email tetap, hanya teksnya yang berubah bahasa. */
+        const doc=new DOMParser().parseFromString(displayHtml,'text/html');
+        const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
+        const nodes=[];
+        while(walker.nextNode()){
+          const node=walker.currentNode;
+          const parent=node.parentElement?.tagName||'';
+          if(['SCRIPT','STYLE'].includes(parent))continue;
+          if(node.textContent.trim().length>1&&/[^\d\s.,:;!?@#$%^&*()_+\-=\[\]{}|\\/<>'"~`]/.test(node.textContent))nodes.push(node);
+        }
+        const unique=[...new Set(nodes.map(n=>n.textContent.trim()))].slice(0,150);
+        const cache=new Map();
+        for(let i=0;i<unique.length;i+=8){
+          await Promise.all(unique.slice(i,i+8).map(async text=>{
+            try{
+              const data=await translateChunk(text.slice(0,800));
+              detected=data.detectedLang||detected;
+              cache.set(text,data.translatedText||text);
+            }catch{cache.set(text,text)}
+          }));
+        }
+        for(const node of nodes){
+          const key=node.textContent.trim();
+          if(cache.has(key))node.textContent=node.textContent.replace(key,cache.get(key));
+        }
+        showEmailHtml(doc.body.innerHTML);
+      }else{
+        let translated=await translateGroups(groupLines(plain,800));
+        if(lang!=='ja'&&/[\u3040-\u30ff]/.test(translated)){
+          const lines=translated.split('\n');
+          for(let i=0;i<lines.length;i++){
+            if(/[\u3040-\u30ff]/.test(lines[i])&&lines[i].trim()){
+              lines[i]=await translateGroups(groupLines(lines[i],400));
+            }
+          }
+          translated=lines.join('\n');
+        }
+        const bodyEl=$('messageBody');bodyEl.innerHTML='';
+        const pre=document.createElement('pre');pre.textContent=translated||'(Terjemahan kosong)';
+        bodyEl.appendChild(pre);
+      }
       showingTranslation=true;
       btn.disabled=false;btn.querySelector('span').textContent='Lihat asli';
       const langNames={id:'Bahasa Indonesia',en:'English',ja:'日本語'};
@@ -2818,15 +2860,7 @@ function renderMessage(){
 
   const body=$('messageBody');
   if(displayHtml){
-    const iframe=document.createElement('iframe');
-    iframe.title='Isi email';
-    iframe.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
-    iframe.addEventListener('load',()=>{
-      try{const h=iframe.contentDocument.documentElement.scrollHeight;if(h)iframe.style.height=(h+24)+'px'}catch{}
-      try{iframe.contentDocument.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})}catch{}
-    });
-    iframe.srcdoc='<!doctype html><html><head><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font:14px/1.6 Roboto,"Noto Sans","Noto Sans JP","Noto Sans SC",Arial,sans-serif;margin:12px;color:#1a1a1a;overflow-wrap:anywhere;word-break:break-word}img,video{max-width:100%!important;height:auto!important}table{max-width:100%!important}td,th{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#111111;overflow-wrap:anywhere}</style></head><body>'+displayHtml+'</body></html>';
-    body.appendChild(iframe);
+    showEmailHtml(displayHtml);
   }else{
     const pre=document.createElement('pre');
     pre.textContent=m.text||'(Tidak ada isi pesan)';
