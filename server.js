@@ -433,7 +433,7 @@ function isSelectable(mailbox) {
 }
 
 function sendError(res, err, operation) {
-    console.error(operation + ':', err);
+    console.error(operation + ':', err.message, err.code || '', err.responseText || '', err.response || '', err.executedCommand || '');
 
     const message = err.message || 'Kesalahan tidak diketahui';
     const timeout = /timeout|timed out|ETIMEDOUT/i.test(message);
