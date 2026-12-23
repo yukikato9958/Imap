@@ -2757,13 +2757,12 @@ function renderMessage(){
       };
       let detected='';
       const translateGroups=async groups=>{
-        const out=[];
-        for(const group of groups){
-          if(!group.trim()){out.push(group);continue}
+        const out=await Promise.all(groups.map(async group=>{
+          if(!group.trim())return group;
           const data=await translateChunk(group);
           detected=data.detectedLang||detected;
-          out.push(data.translatedText||group);
-        }
+          return data.translatedText||group;
+        }));
         return out.join('\n');
       };
       let translated=await translateGroups(groupLines(plain,800));
