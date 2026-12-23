@@ -2871,7 +2871,7 @@ async function fetchWithTimeout(url, ms) {
 async function translateLibre(text, targetLang) {
     const base = process.env.LIBRETRANSLATE_URL || 'http://127.0.0.1:5000';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 30000);
     try {
         const response = await fetch(base + '/translate', {
             method: 'POST',
@@ -2882,7 +2882,10 @@ async function translateLibre(text, targetLang) {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!data?.translatedText) throw new Error('Hasil terjemahan kosong');
-        return { translatedText: data.translatedText, detectedLang: data.detectedLanguage?.language || 'auto' };
+        const detected = Array.isArray(data.detectedLanguage)
+            ? (data.detectedLanguage[0]?.language || 'auto')
+            : (data.detectedLanguage?.language || 'auto');
+        return { translatedText: data.translatedText, detectedLang: detected };
     } finally {
         clearTimeout(timer);
     }
@@ -2931,10 +2934,13 @@ app.post('/api/translate', async (req, res) => {
         return res.status(401).json({ error: 'Sesi berakhir. Silakan login ulang.' });
     }
 
-    const text = String(req.body?.text || '').trim().slice(0, 20000);
+    const texts = Array.isArray(req.body?.texts)
+        ? req.body.texts.slice(0, 200).map(t => String(t || '').slice(0, 2000))
+        : null;
+    const text = texts || String(req.body?.text || '').trim().slice(0, 20000);
     const targetLang = String(req.body?.targetLang || 'id').trim().slice(0, 10) || 'id';
 
-    if (!text) {
+    if (!texts && !text) {
         return res.json({ translatedText: '' });
     }
 
