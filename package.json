@@ -5,7 +5,8 @@
   "description": "Japan Mail web IMAP/SMTP client with provider presets and folder reader",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
   },
   "engines": {
     "node": ">=20"

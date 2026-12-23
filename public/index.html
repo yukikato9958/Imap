@@ -1302,7 +1302,7 @@ window.PROVIDERS = [
 {id:'dti',name:'DTI',domains:['dti.ne.jp','dti2.ne.jp','fides.dti.ne.jp','mars.dti.ne.jp','zephyr.dti.ne.jp','river.dti.ne.jp','aurora.dti.ne.jp','mica.dti.ne.jp','vesta.dti.ne.jp','saturn.dti.ne.jp','sky.dti2.ne.jp','snow.dti2.ne.jp'],matchSubdomains:true,imapHost:'imap.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'jcom',name:'J:COM / ZAQ',domains:['jcom.zaq.ne.jp'],imapHost:'imap.jcom.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtpa.jcom.zaq.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'zaq',name:'ZAQ / TANET',domains:['oct.zaq.ne.jp','tanet.ne.jp','zaq.ne.jp'],matchSubdomains:true,imapHost:'imap-f.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'imap-f.zaq.ne.jp adalah kandidat untuk oct.zaq.ne.jp dan dipakai pada panduan regional TANET/ZAQ.'},
-{id:'tcn-catv',name:'Tokyo Cable Network (TCN)',domains:['tcn-catv.ne.jp'],imapHost:'imap.tcn-catv.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
+{id:'tcn-catv',name:'Tokyo Cable Network (TCN)',domains:['tcn-catv.ne.jp'],imapHost:'imap.tcn-catv.ne.jp',imapPort:993,imapSecure:true,smtpHost:'po1.tcn-catv.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'dream',name:'Dream.jp',domains:['dream.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'mb-point',name:'MB Point',domains:['mb.point.ne.jp','mh.point.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true,notes:'Pemetaan server perlu dikonfirmasi ke MB Point.'},
 {id:'biglobe',name:'BIGLOBE',domains:['biglobe.ne.jp'],imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true},
@@ -1797,11 +1797,13 @@ function cancelPendingAutoDetect(){
 function applyAutoDetectResult(data,provider,forceOverwrite=false){
   const hasImap=Boolean(data&&data.imap&&data.imap.host);
   const hasSmtp=Boolean(data&&data.smtp&&data.smtp.host);
+  const mxInfo=(Array.isArray(data?.mxHosts)&&data.mxHosts.length)
+    ?` · MX: ${data.mxHosts.slice(0,2).join(', ')}${data.mxProvider?` (${data.mxProvider})`:''}`:'';
   if(!hasImap&&!hasSmtp){
     clearImapCandidates();clearSmtpCandidates();
     setManualExpanded(true);
     const baseNote=provider?.notes?` (${provider.notes})`:'';
-    setProviderNote(`Host IMAP/SMTP untuk ${data?.domain||'domain ini'} tidak ditemukan otomatis. Silakan isi di pengaturan server manual.${baseNote}`,'not-found');
+    setProviderNote(`Host IMAP/SMTP untuk ${data?.domain||'domain ini'} tidak ditemukan otomatis${mxInfo}. Silakan isi di pengaturan server manual.${baseNote}`,'not-found');
     return false;
   }
   const presetHasImap=Boolean(provider&&provider.id!=='manual'&&provider.imapHost);
@@ -1822,7 +1824,7 @@ function applyAutoDetectResult(data,provider,forceOverwrite=false){
   else if(presetHasImap)parts.push(`IMAP preset: ${provider.imapHost}`);
   if(hasSmtp)parts.push(`SMTP: ${data.smtp.host}:${data.smtp.port||465} (${data.smtp.secure!==false?'SSL/TLS':'STARTTLS'})${data.smtp.inferred?' · cadangan DNS':''}`);
   const via=data.sourceLabel?` · melalui ${data.sourceLabel}`:'';
-  setProviderNote(`Deteksi otomatis${provInfo}: ${parts.join(' · ')}${via}`,'detected');
+  setProviderNote(`Deteksi otomatis${provInfo}: ${parts.join(' · ')}${via}${mxInfo}`,'detected');
   renderImapCandidates(presetHasImap&&!forceOverwrite?[]:(data.candidates||[]));
   renderSmtpCandidates(data.smtpCandidates||[]);
   if((data.candidates||[]).length>1||(data.smtpCandidates||[]).length>1)setManualExpanded(true);

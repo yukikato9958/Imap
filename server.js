@@ -7,6 +7,7 @@ const tls = require('tls');
 const { ImapFlow } = require('imapflow');
 const nodemailer = require('nodemailer');
 const { simpleParser } = require('mailparser');
+const { deriveMxCandidates } = require('./lib/mx-detect');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -769,6 +770,28 @@ const MX_PROVIDER_RULES = [
         smtp: { host: 'smtp.migadu.com', port: 465, secure: true }
     },
     {
+        // Banyak TV kabel Jepang memakai MX bersama ZAQ
+        // (mgw1/mgw2.mx.zaq.ne.jp). IMAP bersama mereka imap-f.zaq.ne.jp,
+        // sedangkan SMTP berbeda per perusahaan kabel, jadi SMTP hanya
+        // diisi untuk domain yang host-nya sudah terkonfirmasi; sisanya
+        // dicari lewat kandidat turunan MX + probe.
+        pattern: /(^|\.)mx\.zaq\.ne\.jp$/i,
+        name: 'ZAQ Mail',
+        resolve: (exchange, domain) => {
+            if (domain === 'tcn-catv.ne.jp') {
+                return {
+                    providerName: 'Tokyo Cable Network (TCN) / ZAQ',
+                    imap: { host: 'imap.tcn-catv.ne.jp', port: 993, secure: true },
+                    smtp: { host: 'po1.tcn-catv.ne.jp', port: 465, secure: true }
+                };
+            }
+            return {
+                imap: { host: 'imap-f.zaq.ne.jp', port: 993, secure: true },
+                smtp: null
+            };
+        }
+    },
+    {
         pattern: /(^|\.)mose-mail\.jp$/i,
         name: 'Mose-Mail',
         imap: { host: 'mbox.mose-mail.jp', port: 993, secure: true },
@@ -1276,13 +1299,13 @@ async function lookupMx(domain, baseDomain) {
     return [];
 }
 
-function matchMxProvider(mxHosts) {
+function matchMxProvider(mxHosts, domain = '') {
     for (const exchange of mxHosts) {
         for (const rule of MX_PROVIDER_RULES) {
             if (rule.pattern.test(exchange)) {
-                const resolved = rule.resolve ? rule.resolve(exchange) : rule;
+                const resolved = rule.resolve ? rule.resolve(exchange, domain) : rule;
                 return {
-                    providerName: rule.name,
+                    providerName: resolved.providerName || rule.name,
                     imap: resolved.imap ? { ...resolved.imap } : null,
                     smtp: resolved.smtp ? { ...resolved.smtp } : null,
                     mxHost: exchange
@@ -1449,6 +1472,7 @@ async function resolveCertHostOverrides(probedItems, port, bannerRegex, timeoutM
 function buildImapCandidates(domain, baseDomain, mxHosts) {
     const raw = [
         `imap.${domain}`,
+        `imap-f.${domain}`,
         `imaps.${domain}`,
         `mail.${domain}`,
         `imap.mail.${domain}`,
@@ -1460,6 +1484,7 @@ function buildImapCandidates(domain, baseDomain, mxHosts) {
     if (baseDomain && baseDomain !== domain) {
         raw.push(
             `imap.${baseDomain}`,
+            `imap-f.${baseDomain}`,
             `imaps.${baseDomain}`,
             `mail.${baseDomain}`,
             `imap.mail.${baseDomain}`,
@@ -1467,13 +1492,9 @@ function buildImapCandidates(domain, baseDomain, mxHosts) {
         );
     }
 
-    for (const mx of (mxHosts || []).slice(0, 2)) {
-        raw.push(mx);
-        const mxBase = getBaseDomain(mx);
-        if (mxBase && mxBase !== domain && mxBase !== baseDomain) {
-            raw.push(`imap.${mxBase}`, `imaps.${mxBase}`, `mail.${mxBase}`);
-        }
-    }
+    // Kandidat turunan MX: pola di sekitar host MX, mis.
+    // mgw1.mx.zaq.ne.jp -> imap-f.zaq.ne.jp, imap.mx.zaq.ne.jp.
+    raw.push(...deriveMxCandidates(domain, baseDomain, mxHosts, 'imap'));
 
     const seen = new Set();
     const result = [];
@@ -1482,7 +1503,7 @@ function buildImapCandidates(domain, baseDomain, mxHosts) {
         if (!clean || seen.has(clean) || !isValidHostname(clean)) continue;
         seen.add(clean);
         result.push(clean);
-        if (result.length >= 14) break;
+        if (result.length >= 24) break;
     }
     return result;
 }
@@ -1505,6 +1526,10 @@ function buildSmtpCandidates(domain, baseDomain, detectedImapHost, mxHosts, pref
             dedicated.push(cleanImap.replace(/^imaps([0-9-]*)\./i, 'vsmtp$1.'));
             shared.push(cleanImap.replace(/^imaps([0-9-]*)\./i, 'mail.'));
         } else if (/^imap([0-9-]*)\./i.test(cleanImap)) {
+            if (/^imap-f\./i.test(cleanImap)) {
+                dedicated.push(cleanImap.replace(/^imap-f\./i, 'po1.'));
+                dedicated.push(cleanImap.replace(/^imap-f\./i, 'po.'));
+            }
             dedicated.push(cleanImap.replace(/^imap([0-9-]*)\./i, 'smtp$1.'));
             dedicated.push(cleanImap.replace(/^imap([0-9-]*)\./i, 'smtps$1.'));
             dedicated.push(cleanImap.replace(/^imap([0-9-]*)\./i, 'smtpa.'));
@@ -1516,6 +1541,8 @@ function buildSmtpCandidates(domain, baseDomain, detectedImapHost, mxHosts, pref
 
     dedicated.push(
         `smtp.${domain}`,
+        `po1.${domain}`,
+        `po.${domain}`,
         `smtps.${domain}`,
         `smtpa.${domain}`,
         `vsmtp.${domain}`,
@@ -1538,13 +1565,9 @@ function buildSmtpCandidates(domain, baseDomain, detectedImapHost, mxHosts, pref
         shared.push(`mail.${baseDomain}`, `mbox.${baseDomain}`);
     }
 
-    for (const mx of (mxHosts || []).slice(0, 2)) {
-        const mxBase = getBaseDomain(mx);
-        if (mxBase && mxBase !== domain && mxBase !== baseDomain) {
-            dedicated.push(`smtp.${mxBase}`, `smtps.${mxBase}`, `vsmtp.${mxBase}`);
-            shared.push(`mail.${mxBase}`);
-        }
-    }
+    // Kandidat turunan MX, mis. mgw1.mx.zaq.ne.jp ->
+    // po1.<domain>, smtp.mx.zaq.ne.jp, smtpa.zaq.ne.jp.
+    dedicated.push(...deriveMxCandidates(domain, baseDomain, mxHosts, 'smtp'));
 
     if (detectedImapHost) {
         shared.push(detectedImapHost);
@@ -1562,12 +1585,12 @@ function buildSmtpCandidates(domain, baseDomain, detectedImapHost, mxHosts, pref
             if (!clean || seen.has(clean) || !isValidHostname(clean)) continue;
             seen.add(clean);
             result.push({ host: clean, kind });
-            if (result.length >= 16) break;
+            if (result.length >= 24) break;
         }
     };
 
     addList(dedicated, 'dedicated');
-    if (result.length < 16) addList(shared, 'shared');
+    if (result.length < 24) addList(shared, 'shared');
     return result;
 }
 
@@ -1725,7 +1748,10 @@ async function autodiscoverMailConfig(emailInput, force = false) {
             error: 'Domain email tidak valid.',
             imap: null,
             smtp: null,
-            candidates: []
+            candidates: [],
+            smtpCandidates: [],
+            mxHosts: [],
+            mxProvider: ''
         };
     }
 
@@ -1746,7 +1772,7 @@ async function autodiscoverMailConfig(emailInput, force = false) {
     ]);
 
     const srv = (srvPrimary && srvPrimary.imap) ? srvPrimary : (srvBase && srvBase.imap ? srvBase : (srvPrimary || srvBase));
-    const mxMatch = matchMxProvider(mxHosts);
+    const mxMatch = matchMxProvider(mxHosts, domain);
 
     let imap = null;
     let smtp = null;
@@ -1846,14 +1872,18 @@ async function autodiscoverMailConfig(emailInput, force = false) {
     const result = {
         found: Boolean(imap || smtp),
         domain,
-        providerName: providerName || '',
+        providerName: providerName || mxMatch?.providerName || '',
         source: source || (smtp ? 'smtp-fallback' : 'none'),
         sourceLabel: sourceLabel || smtpSource,
         smtpSource,
         imap,
         smtp,
         candidates: uniqueCandidates,
-        smtpCandidates: uniqueSmtpCandidates
+        smtpCandidates: uniqueSmtpCandidates,
+        // Selalu kembalikan MX mentah supaya UI bisa menunjukkan
+        // dasar deteksinya, termasuk saat host belum ditemukan.
+        mxHosts,
+        mxProvider: mxMatch?.providerName || ''
     };
 
     setCacheEntry(AUTODISCOVER_CACHE, AUTODISCOVER_CACHE_MAX, AUTODISCOVER_CACHE_TTL, domain, result);
