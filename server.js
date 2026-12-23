@@ -2109,16 +2109,26 @@ app.get('/api/inbox', async (req, res) => {
                 const startSeq = Math.max(1, endSeq - limit + 1);
                 const range = `${startSeq}:${endSeq}`;
 
-                const messages = await client.fetchAll(
-                    range,
-                    {
-                        uid: true,
-                        envelope: true,
-                        flags: true,
-                        internalDate: true,
-                        bodyStructure: true
+                /* Sebagian server IMAP (mis. DTI/zaq) menolak FETCH dengan
+                   BODYSTRUCTURE. Coba lagi tanpa itu, lalu paling dasar. */
+                let messages;
+                try {
+                    messages = await client.fetchAll(range, {
+                        uid: true, envelope: true, flags: true,
+                        internalDate: true, bodyStructure: true
+                    });
+                } catch {
+                    try {
+                        messages = await client.fetchAll(range, {
+                            uid: true, envelope: true, flags: true,
+                            internalDate: true
+                        });
+                    } catch {
+                        messages = await client.fetchAll(range, {
+                            uid: true, envelope: true
+                        });
                     }
-                );
+                }
 
                 messages.reverse();
 
