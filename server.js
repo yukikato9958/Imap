@@ -37,11 +37,18 @@ const tlsOptions = {
     ciphers: 'DEFAULT@SECLEVEL=0'
 };
 
-/* Verifikasi sertifikat tetap ketat secara default. Hanya akun yang
-   penggunanya sendiri mencentang "tetap masuk walau sertifikat
-   bermasalah" (allowInsecureTls di sesi login) yang melewati verifikasi,
-   misalnya server dengan sertifikat expired/self-signed. Koneksi tetap
-   terenkripsi TLS, hanya identitas servernya tidak diverifikasi. */
+/* Verifikasi sertifikat tetap ketat secara default. Bila server email
+   terdeteksi sertifikatnya bermasalah (expired/self-signed/nama beda,
+   misalnya gplaystm.com), koneksi dicoba lagi otomatis tanpa verifikasi
+   sertifikat untuk akun itu saja (allowInsecureTls di sesi login), atau
+   bila penggunanya mencentang opsi manualnya. Koneksi tetap terenkripsi
+   TLS, hanya identitas servernya tidak diverifikasi. */
+const BAD_CERT_REGEX = /certificate has expired|self[- ]signed certificate|unable to verify the first certificate|does not match certificate's altnames/i;
+
+function isBadCertError(err) {
+    return BAD_CERT_REGEX.test(err?.message || '');
+}
+
 function tlsOptionsFor(config, servername) {
     return {
         ...tlsOptions,
@@ -345,9 +352,12 @@ async function withImapOnce(config, callback) {
     }
 }
 
-/* Sesi lama bisa tidak membawa tlsServername, jadi semua operasi IMAP
-   yang gagal karena nama sertifikat beda dicoba lagi sekali dengan SNI
-   nama sertifikatnya. Verifikasi TLS tetap ketat. */
+/* Sesi lama bisa tidak membawa tlsServername, jadi operasi IMAP yang
+   gagal karena nama sertifikat beda dicoba lagi sekali dengan SNI nama
+   sertifikatnya. Bila sertifikatnya memang bermasalah (expired,
+   self-signed, atau nama tetap beda), dicoba lagi otomatis tanpa
+   verifikasi sertifikat untuk akun ini, supaya semua email seperti
+   kasus gplaystm.com tetap bisa masuk. */
 async function withImap(config, callback) {
     try {
         return await withImapOnce(config, callback);
@@ -357,8 +367,18 @@ async function withImap(config, callback) {
                 .map(m => m[1])
                 .filter(h => !h.startsWith('*.') && isValidHostname(h))
             : [];
-        if (!dnsMatches.length || config.tlsServername === dnsMatches[0]) throw err;
-        config.tlsServername = dnsMatches[0];
+        if (dnsMatches.length && config.tlsServername !== dnsMatches[0]) {
+            config.tlsServername = dnsMatches[0];
+            try {
+                return await withImapOnce(config, callback);
+            } catch (retryErr) {
+                if (!isBadCertError(retryErr) || config.allowInsecureTls) throw retryErr;
+                config.allowInsecureTls = true;
+                return withImapOnce(config, callback);
+            }
+        }
+        if (!isBadCertError(err) || config.allowInsecureTls) throw err;
+        config.allowInsecureTls = true;
         return withImapOnce(config, callback);
     }
 }
@@ -2087,6 +2107,7 @@ app.post('/api/login', async (req, res) => {
         res.json({
             success: true,
             sessionId,
+            allowInsecureTls: config.allowInsecureTls === true,
             account: {
                 username: config.username,
                 host: config.host
@@ -2099,7 +2120,7 @@ app.post('/api/login', async (req, res) => {
         let friendlyMessage = err.message;
 
         if (/certificate has expired|self[- ]signed certificate|unable to verify the first certificate/i.test(err.message)) {
-            friendlyMessage = `Sertifikat SSL server "${config.host}" bermasalah (${err.message}). Kalau server ini memang punya kamu/provider kamu, centang opsi "Tetap masuk walau sertifikat SSL bermasalah" di pengaturan server manual, lalu masuk lagi.`;
+            friendlyMessage = `Sertifikat SSL server "${config.host}" bermasalah (${err.message}). Kalau server ini memang punya kamu/provider kamu, coba lagi, atau centang opsi "Tetap masuk walau sertifikat SSL bermasalah" di pengaturan server manual.`;
         } else if (/does not match certificate's altnames/i.test(err.message)) {
             const dnsMatches = [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
                 .map(m => m[1])
@@ -2903,7 +2924,7 @@ app.post('/api/send', async (req, res) => {
         return sendError(res, err, 'Menyiapkan lampiran');
     }
 
-    const createTransporter = servername => nodemailer.createTransport({
+    const createTransporter = (servername, insecure) => nodemailer.createTransport({
         host: String(smtpHost).trim(),
         port,
         secure: smtpSecure !== false,
@@ -2914,7 +2935,7 @@ app.post('/api/send', async (req, res) => {
         connectionTimeout: 30000,
         greetingTimeout: 20000,
         socketTimeout: 60000,
-        tls: tlsOptionsFor(config, servername)
+        tls: tlsOptionsFor(insecure ? { ...config, allowInsecureTls: true } : config, servername)
     });
 
     let transporter = createTransporter();
@@ -2938,9 +2959,9 @@ app.post('/api/send', async (req, res) => {
                     .map(m => m[1])
                     .filter(h => !h.startsWith('*.') && isValidHostname(h))
                 : [];
-            if (!dnsMatches.length) throw err;
+            if (!dnsMatches.length && !isBadCertError(err)) throw err;
             transporter.close();
-            transporter = createTransporter(dnsMatches[0]);
+            transporter = createTransporter(dnsMatches[0], isBadCertError(err) && !dnsMatches.length);
             info = await transporter.sendMail({
                 from: config.username,
                 to,
