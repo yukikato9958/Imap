@@ -2040,10 +2040,11 @@ async function runMxCheck(){
     $('mxTerminal').innerHTML=
       `<span class="mx-cmd">$ dig +short MX ${esc(data.queriedDomain||data.domain)}</span>\n`+
       (lines||'<span class="mx-empty">(tidak ada MX record)</span>');
-    const rows=[];
-    if(data.provider)rows.push(['Provider',data.provider]);
-    if(data.imap?.host)rows.push(['IMAP',`${data.imap.host}:${data.imap.port||993}`]);
-    if(data.smtp?.host)rows.push(['SMTP',`${data.smtp.host}:${data.smtp.port||465}`]);
+    const rows=[
+      ['Provider',data.provider||'Belum dikenal'],
+      ['IMAP',data.imap?.host?`${data.imap.host}:${data.imap.port||993}`:'Tidak ditemukan'],
+      ['SMTP',data.smtp?.host?`${data.smtp.host}:${data.smtp.port||465}`:'Tidak ditemukan']
+    ];
     $('mxMeta').innerHTML=rows.map(([label,value])=>
       `<div class="mx-meta-row"><span class="mx-meta-label">${esc(label)}</span><span class="mx-meta-value mono">${esc(value)}</span></div>`
     ).join('');
