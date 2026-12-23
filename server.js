@@ -2868,6 +2868,26 @@ async function fetchWithTimeout(url, ms) {
     }
 }
 
+async function translateLibre(text, targetLang) {
+    const base = process.env.LIBRETRANSLATE_URL || 'http://127.0.0.1:5000';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+        const response = await fetch(base + '/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ q: text, source: 'auto', target: targetLang, format: 'text' }),
+            signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data?.translatedText) throw new Error('Hasil terjemahan kosong');
+        return { translatedText: data.translatedText, detectedLang: data.detectedLanguage?.language || 'auto' };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 async function translateGoogle(text, targetLang) {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
     const response = await fetchWithTimeout(url, 8000);
@@ -2920,10 +2940,15 @@ app.post('/api/translate', async (req, res) => {
 
     try {
         try {
-            res.json(await translateGoogle(text, targetLang));
-        } catch (googleErr) {
-            console.error('Terjemahan Google gagal, coba cadangan:', googleErr.message);
-            res.json(await translateMyMemory(text, targetLang));
+            res.json(await translateLibre(text, targetLang));
+        } catch (libreErr) {
+            console.error('Terjemahan lokal gagal, coba Google:', libreErr.message);
+            try {
+                res.json(await translateGoogle(text, targetLang));
+            } catch (googleErr) {
+                console.error('Terjemahan Google gagal, coba cadangan:', googleErr.message);
+                res.json(await translateMyMemory(text, targetLang));
+            }
         }
     } catch (err) {
         res.status(503).json({ error: 'Layanan terjemahan sedang penuh. Coba lagi beberapa menit.' });
