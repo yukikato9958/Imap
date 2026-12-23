@@ -1724,12 +1724,14 @@ function syncSecurityChips(){
   $('smtpSecChips').querySelectorAll('[data-smtp-sec]').forEach(b=>{const on=(b.dataset.smtpSec==='true')===smtpSec;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
 $('imapSecChips').querySelectorAll('[data-imap-sec]').forEach(b=>b.onclick=()=>{
+  userEditedImap=true;
   const isSsl=b.dataset.imapSec==='true';
   $('imapSecure').value=String(isSsl);
   $('imapPort').value=isSsl?'993':'143';
   syncSecurityChips();
 });
 $('smtpSecChips').querySelectorAll('[data-smtp-sec]').forEach(b=>b.onclick=()=>{
+  userEditedSmtp=true;
   const isSsl=b.dataset.smtpSec==='true';
   $('smtpSecure').value=String(isSsl);
   $('smtpPort').value=isSsl?'465':'587';
@@ -1806,10 +1808,12 @@ function applyAutoDetectResult(data,provider,forceOverwrite=false){
   const shouldSetImap=hasImap&&(forceOverwrite||(!presetHasImap&&(!userEditedImap||!$('imapHost').value.trim())));
   if(shouldSetImap){
     $('imapHost').value=data.imap.host;$('imapPort').value=data.imap.port||993;$('imapSecure').value=String(data.imap.secure!==false);
+    userEditedImap=false;
   }
   const shouldSetSmtp=hasSmtp&&(forceOverwrite||!userEditedSmtp||!$('smtpHost').value.trim());
   if(shouldSetSmtp){
     $('smtpHost').value=data.smtp.host;$('smtpPort').value=data.smtp.port||465;$('smtpSecure').value=String(data.smtp.secure!==false);
+    userEditedSmtp=false;
   }
   syncSecurityChips();
   const provInfo=data.providerName?` [${data.providerName}]`:'';
@@ -1922,9 +1926,23 @@ function detectFromEmail(){
   $('loginErrorBox').classList.add('hidden');
   const email=$('email').value;
   const domain=extractEmailDomain(email);
-  if(domain!==lastEmailDomain){lastEmailDomain=domain;userEditedImap=false;userEditedSmtp=false}
+  /* Ketikan manual pengguna tidak boleh ditimpa deteksi/preset saat email
+     diketik atau domainnya berganti. Nilai hasil deteksi sebelumnya boleh
+     diganti hasil deteksi domain baru. */
+  const manualImap=(userEditedImap&&$('imapHost').value.trim())
+    ?{host:$('imapHost').value,port:$('imapPort').value,secure:$('imapSecure').value}:null;
+  const manualSmtp=(userEditedSmtp&&$('smtpHost').value.trim())
+    ?{host:$('smtpHost').value,port:$('smtpPort').value,secure:$('smtpSecure').value}:null;
+  if(domain!==lastEmailDomain){
+    lastEmailDomain=domain;
+    if(!manualImap)userEditedImap=false;
+    if(!manualSmtp)userEditedSmtp=false;
+  }
   const p=window.detectProvider(email);
   applyProvider(p);
+  if(manualImap){$('imapHost').value=manualImap.host;$('imapPort').value=manualImap.port;$('imapSecure').value=manualImap.secure}
+  if(manualSmtp){$('smtpHost').value=manualSmtp.host;$('smtpPort').value=manualSmtp.port;$('smtpSecure').value=manualSmtp.secure}
+  if(manualImap||manualSmtp)syncSecurityChips();
   if(p&&p.imapHost&&p.smtpHost){
     cancelPendingAutoDetect();
     $('autoDetectBtn').disabled=false;
@@ -1952,6 +1970,8 @@ $('email').addEventListener('blur',()=>{
 });
 $('imapHost').addEventListener('input',()=>{userEditedImap=true});
 $('smtpHost').addEventListener('input',()=>{userEditedSmtp=true});
+$('imapPort').addEventListener('input',()=>{userEditedImap=true});
+$('smtpPort').addEventListener('input',()=>{userEditedSmtp=true});
 $('autoDetectBtn').addEventListener('click',()=>{runAutoDetect($('email').value,{force:true,forceOverwrite:true})});
 
 function showLoginError(msg){
