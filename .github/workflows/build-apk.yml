@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       app_url:
-        description: 'URL web Danke Mail (Railway)'
+        description: 'URL web Danke Mail'
         required: false
-        default: 'https://imap-production-5bceae6f.up.railway.app/?apk=1'
+        default: 'https://www.dankemail.online/?apk=1'
       app_name:
         description: 'Nama aplikasi Android'
         required: false
@@ -41,7 +41,7 @@ jobs:
 
       - name: Generate Android WebView project with Danke Mail logo
         env:
-          APP_URL: ${{ github.event.inputs.app_url || 'https://imap-production-5bceae6f.up.railway.app/?apk=1' }}
+          APP_URL: ${{ github.event.inputs.app_url || 'https://www.dankemail.online/?apk=1' }}
           APP_NAME: ${{ github.event.inputs.app_name || 'Danke Mail' }}
         run: |
           set -e
@@ -92,8 +92,8 @@ jobs:
                   applicationId 'com.dankemail.app'
                   minSdk 24
                   targetSdk 34
-                  versionCode 4
-                  versionName '3.1.0'
+                  versionCode 5
+                  versionName '3.2.0'
               }
 
               buildTypes {
