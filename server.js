@@ -228,7 +228,7 @@ function createImapClient(config) {
         connectionTimeout: 30000,
         greetingTimeout: 20000,
         socketTimeout: 60000,
-        tls: { ...tlsOptions }
+        tls: { ...tlsOptions, ...(config.tlsServername ? { servername: config.tlsServername } : {}) }
     });
 
     client.on('error', err => {
@@ -1920,9 +1920,26 @@ app.post('/api/login', async (req, res) => {
     }
 
     try {
-        await withImap(config, async client => {
-            await client.list();
-        });
+        try {
+            await withImap(config, async client => {
+                await client.list();
+            });
+        } catch (err) {
+            /* Host IMAP bisa beda nama dengan sertifikatnya (mis. imap.k-crew.co
+               sertifikatnya gmoserver.jp, dan nama sertifikat itu sendiri tidak
+               bisa dihubungi). Coba lagi ke host yang sama dengan SNI nama
+               sertifikatnya, verifikasi TLS tetap ketat. */
+            const dnsMatches = /does not match certificate's altnames/i.test(err.message)
+                ? [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
+                    .map(m => m[1])
+                    .filter(h => !h.startsWith('*.') && isValidHostname(h))
+                : [];
+            if (!dnsMatches.length) throw err;
+            config.tlsServername = dnsMatches[0];
+            await withImap(config, async client => {
+                await client.list();
+            });
+        }
 
         const sessionId = createSessionToken(config);
 
@@ -2733,7 +2750,7 @@ app.post('/api/send', async (req, res) => {
         return sendError(res, err, 'Menyiapkan lampiran');
     }
 
-    const transporter = nodemailer.createTransport({
+    const createTransporter = servername => nodemailer.createTransport({
         host: String(smtpHost).trim(),
         port,
         secure: smtpSecure !== false,
@@ -2744,11 +2761,15 @@ app.post('/api/send', async (req, res) => {
         connectionTimeout: 30000,
         greetingTimeout: 20000,
         socketTimeout: 60000,
-        tls: { ...tlsOptions }
+        tls: { ...tlsOptions, ...(servername ? { servername } : {}) }
     });
 
+    let transporter = createTransporter();
+
     try {
-        const info = await transporter.sendMail({
+        let info;
+        try {
+            info = await transporter.sendMail({
             from: config.username,
             to,
             cc: cc || undefined,
@@ -2757,7 +2778,27 @@ app.post('/api/send', async (req, res) => {
             text: text || '',
             html: html || undefined,
             attachments: attachments.length ? attachments : undefined
-        });
+            });
+        } catch (err) {
+            const dnsMatches = /does not match certificate's altnames/i.test(err.message)
+                ? [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
+                    .map(m => m[1])
+                    .filter(h => !h.startsWith('*.') && isValidHostname(h))
+                : [];
+            if (!dnsMatches.length) throw err;
+            transporter.close();
+            transporter = createTransporter(dnsMatches[0]);
+            info = await transporter.sendMail({
+                from: config.username,
+                to,
+                cc: cc || undefined,
+                bcc: bcc || undefined,
+                subject: subject || '',
+                text: text || '',
+                html: html || undefined,
+                attachments: attachments.length ? attachments : undefined
+            });
+        }
 
         res.json({
             success: true,
