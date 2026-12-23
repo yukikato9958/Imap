@@ -233,6 +233,7 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;flex-direction:column;gap:12px;margin-top:10px;
   padding:12px 0 14px;border-top:1px solid var(--outline-variant)
 }
+.insecure-tls-row{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer}.insecure-tls-row input{margin-top:3px;width:18px;height:18px;flex:none}.insecure-tls-text{display:flex;flex-direction:column;gap:2px}.insecure-tls-title{font-weight:600}.insecure-tls-note{font-size:.85em;opacity:.75}
 .mx-check-body{display:flex;flex-direction:column;gap:12px;margin-top:10px;padding:12px 0 14px;border-top:1px solid var(--outline-variant)}
 .mx-check-row{display:flex;gap:8px;flex-wrap:wrap}
 .mx-check-row .input{flex:1;min-width:170px}
@@ -1037,6 +1038,13 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
           </div>
           <select id="smtpSecure" class="hidden" aria-label="Keamanan SMTP" tabindex="-1"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
           <div id="smtpCandidates" class="candidate-chips hidden"></div>
+          <label class="insecure-tls-row" for="allowInsecureTls">
+            <input type="checkbox" id="allowInsecureTls">
+            <span class="insecure-tls-text">
+              <span class="insecure-tls-title">Tetap masuk walau sertifikat SSL bermasalah</span>
+              <span class="insecure-tls-note">Untuk server dengan sertifikat expired atau self-signed. Koneksi tetap terenkripsi, tapi identitas server tidak diverifikasi. Centang hanya untuk server yang kamu percaya.</span>
+            </span>
+          </label>
 
           <div class="field-label" id="avatarColorLabel">Warna profil akun</div>
           <div class="color-dots" id="avatarColorDots" role="group" aria-labelledby="avatarColorLabel"></div>
@@ -2100,7 +2108,7 @@ $('loginForm').addEventListener('submit',async e=>{
     showLoginError('Server IMAP belum diisi. Silakan isi di pengaturan server manual.');
     return;
   }
-  const payload={host,port:Number($('imapPort').value)||993,secure:$('imapSecure').value==='true',username:email,password};
+  const payload={host,port:Number($('imapPort').value)||993,secure:$('imapSecure').value==='true',username:email,password,allowInsecureTls:$('allowInsecureTls').checked};
   btn.disabled=true;btn.textContent='Memverifikasi dan masuk...';
   try{
     const result=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -2111,7 +2119,7 @@ $('loginForm').addEventListener('submit',async e=>{
       email,displayName:email.split('@')[0],avatarColor:state.selectedAvatarColor||AVATAR_COLORS[0],
       sessionId:data.sessionId,providerId:p.id,providerName:p.name,
       imapHost:host,imapPort:Number($('imapPort').value)||993,imapSecure:$('imapSecure').value==='true',
-      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true'
+      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true',allowInsecureTls:$('allowInsecureTls').checked
     };
     state.accounts.push(account);state.activeId=account.id;state.currentFolder='INBOX';state.page=1;
     state.searchMode=false;state.searchQuery='';state.filter='ALL';state.currentMessage=null;state.activeMessageKey='';

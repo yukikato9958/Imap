@@ -37,6 +37,19 @@ const tlsOptions = {
     ciphers: 'DEFAULT@SECLEVEL=0'
 };
 
+/* Verifikasi sertifikat tetap ketat secara default. Hanya akun yang
+   penggunanya sendiri mencentang "tetap masuk walau sertifikat
+   bermasalah" (allowInsecureTls di sesi login) yang melewati verifikasi,
+   misalnya server dengan sertifikat expired/self-signed. Koneksi tetap
+   terenkripsi TLS, hanya identitas servernya tidak diverifikasi. */
+function tlsOptionsFor(config, servername) {
+    return {
+        ...tlsOptions,
+        rejectUnauthorized: config?.allowInsecureTls !== true,
+        ...(servername ? { servername } : {})
+    };
+}
+
 // ========================================
 // CACHE (INBOX + SEARCH + MESSAGE)
 // ========================================
@@ -229,7 +242,7 @@ function createImapClient(config) {
         connectionTimeout: 30000,
         greetingTimeout: 20000,
         socketTimeout: 60000,
-        tls: { ...tlsOptions, ...(config.tlsServername ? { servername: config.tlsServername } : {}) }
+        tls: tlsOptionsFor(config, config.tlsServername)
     });
 
     client.on('error', err => {
@@ -245,6 +258,7 @@ function getImapPoolKey(config) {
             host: config.host,
             port: config.port,
             secure: config.secure,
+            allowInsecureTls: config.allowInsecureTls === true,
             username: config.username,
             password: config.password
         }))
@@ -2017,7 +2031,8 @@ app.post('/api/login', async (req, res) => {
         port,
         secure,
         username,
-        password
+        password,
+        allowInsecureTls
     } = req.body || {};
 
     if (!host || !username || !password) {
@@ -2031,7 +2046,8 @@ app.post('/api/login', async (req, res) => {
         port: Number(port || 993),
         secure: secure !== false,
         username: String(username).trim(),
-        password: String(password)
+        password: String(password),
+        allowInsecureTls: allowInsecureTls === true
     };
 
     if (
@@ -2082,7 +2098,9 @@ app.post('/api/login', async (req, res) => {
         const timeout = /timeout|timed out|ETIMEDOUT/i.test(err.message);
         let friendlyMessage = err.message;
 
-        if (/does not match certificate's altnames/i.test(err.message)) {
+        if (/certificate has expired|self[- ]signed certificate|unable to verify the first certificate/i.test(err.message)) {
+            friendlyMessage = `Sertifikat SSL server "${config.host}" bermasalah (${err.message}). Kalau server ini memang punya kamu/provider kamu, centang opsi "Tetap masuk walau sertifikat SSL bermasalah" di pengaturan server manual, lalu masuk lagi.`;
+        } else if (/does not match certificate's altnames/i.test(err.message)) {
             const dnsMatches = [...err.message.matchAll(/DNS:([a-z0-9.-]+)/gi)]
                 .map(m => m[1])
                 .filter(h => !h.startsWith('*.') && isValidHostname(h));
@@ -2896,7 +2914,7 @@ app.post('/api/send', async (req, res) => {
         connectionTimeout: 30000,
         greetingTimeout: 20000,
         socketTimeout: 60000,
-        tls: { ...tlsOptions, ...(servername ? { servername } : {}) }
+        tls: tlsOptionsFor(config, servername)
     });
 
     let transporter = createTransporter();
