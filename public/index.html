@@ -1127,6 +1127,7 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
         <button type="button" class="chip" data-filter="FLAGGED" aria-pressed="false" aria-label="Berbintang">Bintang</button>
         <button type="button" class="chip chip-select" id="toggleSelectModeBtn" aria-pressed="false">Pilih</button>
         <button type="button" class="chip" data-filter="HAS_ATTACHMENTS" aria-pressed="false" aria-label="Ada lampiran">Lampiran</button>
+        <button type="button" class="chip" data-filter="CARD" aria-pressed="false" aria-label="Berisi data kartu">Kartu</button>
       </div>
 
       <div id="bulkBar" class="bulk-bar hidden">
@@ -2287,6 +2288,10 @@ function filteredMessages(){
     if(state.filter==='UNREAD')return !isRead;
     if(state.filter==='FLAGGED')return isFlagged;
     if(state.filter==='HAS_ATTACHMENTS')return Boolean(m.hasAttachments);
+    if(state.filter==='CARD'){
+      const key=(m.folder||state.currentFolder)+'::'+(m.uid??m.id);
+      return Boolean(cardLast4((m.subject||'')+' '+(state.snippetCache.get(key)||'')));
+    }
     return true;
   });
 }
@@ -2445,6 +2450,7 @@ async function loadSnippets(items){
     }catch{/* cuplikan gagal dimuat: daftar tetap tampil tanpa cuplikan */}
     uids.forEach(uid=>state.snippetPending.delete(folder+'::'+uid));
   }
+  if(state.filter==='CARD')renderMessages();
 }
 
 async function toggleStarMessage(uid,folder,wasStarred){
