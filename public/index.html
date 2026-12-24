@@ -1379,7 +1379,7 @@ const checkBadge=`<span class="check-badge" aria-hidden="true">${icon('check')}<
 const CLIENT_CACHE_TTL=90*1000;
 const state={
   accounts:[],activeId:null,folders:[],currentFolder:'INBOX',
-  messages:[],filter:'ALL',selectMode:false,selected:new Set(),
+  messages:[],filter:'ALL',allAccounts:false,selectMode:false,selected:new Set(),
   searchMode:false,searchQuery:'',searchScope:'CURRENT',searchIncludeBody:false,searchDurationMs:0,
   currentMessage:null,activeMessageKey:'',allowExternalImages:false,
   messageCache:new Map(),inboxCache:new Map(),searchCache:new Map(),snippetCache:new Map(),snippetPending:new Set(),
@@ -1390,6 +1390,7 @@ const state={
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const activeAccount=()=>state.accounts.find(a=>a.id===state.activeId);
+const msgKey=m=>(m._accountId?m._accountId+'|':'')+(m.folder||state.currentFolder)+'::'+(m.uid??m.id);
 
 const MAX_ATTACHMENTS=10;
 const MAX_ATTACHMENT_TOTAL_BYTES=10*1024*1024;
@@ -2031,7 +2032,7 @@ $('loginForm').addEventListener('submit',async e=>{
 function renderAccountsSidebar(){
   const box=$('accountList');
   const unseen=inboxUnseen();
-  box.innerHTML=state.accounts.map(a=>{
+  box.innerHTML=(state.accounts.length>1?`<button type="button" class="nav-item ${state.allAccounts?'active':''}" id="allAccountsBtn" aria-label="Lihat semua akun"><span class="account-dot" style="background:var(--primary)"></span><span class="nav-item-text">Semua akun</span></button>`:'')+state.accounts.map(a=>{
     const active=a.id===state.activeId;
     const badge=active?unreadBadgeHtml(unseen):'';
     const label=active&&unseen>0?`${a.email}, ${unseen} belum dibaca`:a.email;
@@ -2042,12 +2043,13 @@ function renderAccountsSidebar(){
     </button>`;
   }).join('');
   box.querySelectorAll('[data-acc-id]').forEach(btn=>btn.onclick=()=>switchAccount(btn.dataset.accId));
+  const allBtn=box.querySelector('#allAccountsBtn');if(allBtn)allBtn.onclick=()=>{closeSidebar(true);loadAllAccounts(1)};
 }
 
 function switchAccount(id){
   if(id===state.activeId){closeSidebar(true);hideModal('accountModal');return}
   clearComposeSession();
-  state.activeId=id;state.currentFolder='INBOX';state.page=1;state.searchMode=false;state.searchQuery='';
+  state.activeId=id;state.allAccounts=false;state.currentFolder='INBOX';state.page=1;state.searchMode=false;state.searchQuery='';
   state.filter='ALL';state.selected.clear();state.currentMessage=null;state.activeMessageKey='';
   $('searchInput').value='';$('searchBanner').classList.add('hidden');$('clearSearchBtn').classList.add('hidden');
   saveAccounts();renderAccountsSidebar();renderEmptyDetail();closeSidebar(true);hideModal('accountModal');
@@ -2056,7 +2058,7 @@ function switchAccount(id){
 }
 function openAccountModal(){
   const list=$('accountOptionList');
-  list.innerHTML=state.accounts.map(a=>{
+  list.innerHTML=(state.accounts.length>1?`<button type="button" class="account-option ${state.allAccounts?'active':''}" id="allAccountsOption" aria-label="Lihat semua akun"><span class="account-option-avatar" style="background:var(--primary)" aria-hidden="true">*</span><span class="account-option-text"><span class="account-option-name">Semua akun</span><span class="account-option-email">${state.accounts.length} akun dalam satu daftar</span></span>${state.allAccounts?checkBadge:''}</button>`:'')+state.accounts.map(a=>{
     const active=a.id===state.activeId;
     const label=a.displayName||a.email;
     const initials=label.replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
@@ -2070,6 +2072,7 @@ function openAccountModal(){
     </button>`;
   }).join('');
   list.querySelectorAll('[data-switch-account]').forEach(btn=>btn.onclick=()=>switchAccount(btn.dataset.switchAccount));
+  const allOpt=list.querySelector('#allAccountsOption');if(allOpt)allOpt.onclick=()=>{hideModal('accountModal');loadAllAccounts(1)};
   if($('accountModal').classList.contains('hidden'))pushUiHistory('accountModal');
   showModal('accountModal');
 }
@@ -2238,13 +2241,13 @@ function bindLoadMore(){
   const btn=$('loadMoreBtn');
   if(btn)btn.onclick=()=>{
     if(state.loadingMore||state.messages.length>=state.totalMessages)return;
-    if(state.searchMode)doSearch(state.page+1,false,true);else loadInbox(state.page+1,false,true);
+    if(state.allAccounts)loadAllAccounts(state.page+1,true);else if(state.searchMode)doSearch(state.page+1,false,true);else loadInbox(state.page+1,false,true);
   };
 }
 function mergeMessages(existing,incoming){
-  const seen=new Set(existing.map(m=>(m.folder||state.currentFolder)+'::'+(m.uid??m.id)));
+  const seen=new Set(existing.map(m=>msgKey(m)));
   return existing.concat((incoming||[]).filter(m=>{
-    const key=(m.folder||state.currentFolder)+'::'+(m.uid??m.id);
+    const key=msgKey(m);
     if(seen.has(key))return false;
     seen.add(key);return true;
   }));
@@ -2289,18 +2292,53 @@ function filteredMessages(){
     if(state.filter==='FLAGGED')return isFlagged;
     if(state.filter==='HAS_ATTACHMENTS')return Boolean(m.hasAttachments);
     if(state.filter==='CARD'){
-      const key=(m.folder||state.currentFolder)+'::'+(m.uid??m.id);
+      const key=msgKey(m);
       return Boolean(cardLast4((m.subject||'')+' '+(state.snippetCache.get(key)||'')));
     }
     return true;
   });
 }
 
+async function loadAllAccounts(page=1,append=false){
+  if(append&&state.loadingMore)return;
+  state.allAccounts=true;state.searchMode=false;state.searchQuery='';
+  state.currentFolder='INBOX';
+  if(!append){state.selected.clear();state.loadMoreFailed=false;setSyncing(true);
+    $('mailList').innerHTML='<div class="empty-state" role="status"><span class="spinner" aria-hidden="true"></span><strong>Memuat semua akun...</strong></div>';}
+  else{state.loadingMore=true;updateLoadMore()}
+  $('pageTitle').textContent='Semua akun';
+  $('pageSubtitle').textContent=state.accounts.length+' akun';
+  $('searchBanner').classList.add('hidden');
+  renderAccountsSidebar();renderFolders();
+  try{
+    const results=await Promise.allSettled(state.accounts.map(async a=>{
+      const params=new URLSearchParams({folder:'INBOX',page:String(page),limit:String(state.pageSize)});
+      const data=await api('/api/inbox?'+params.toString(),{headers:{'X-Session-Id':a.sessionId}});
+      return {account:a,data};
+    }));
+    let msgs=[],total=0,failed=0;
+    results.forEach(r=>{
+      if(r.status!=='fulfilled'){failed++;return}
+      const {account,data}=r.value;
+      total+=Number(data.total)||0;
+      (data.messages||[]).forEach(m=>msgs.push({...m,_accountId:account.id,_accountEmail:account.email}));
+    });
+    msgs.sort((x,y)=>new Date(y.date)-new Date(x.date));
+    state.page=page;
+    state.messages=append?mergeMessages(state.messages,msgs):msgs;
+    state.messages.sort((x,y)=>new Date(y.date)-new Date(x.date));
+    state.totalMessages=total;state.totalPages=Math.ceil(total/state.pageSize)||1;
+    state.loadMoreFailed=false;state.syncFailed=failed===state.accounts.length;
+    if(failed&&failed<state.accounts.length)toast(failed+' akun gagal dimuat');
+    renderMessages();
+  }catch(err){toast(err.message)}
+  finally{if(append){state.loadingMore=false;updateLoadMore()}else setSyncing(false)}
+}
 async function loadInbox(page=1,forceRefresh=false,append=false){
   const targetPage=Math.max(1,Number(page)||1);
   if(append&&state.loadingMore)return;
   if(!append){state.selected.clear();state.loadMoreFailed=false}
-  state.searchMode=false;state.searchQuery='';
+  state.searchMode=false;state.searchQuery='';state.allAccounts=false;
   $('pageTitle').textContent=titleForFolder();
   $('pageSubtitle').textContent=activeAccount()?.email||'';
   $('searchBanner').classList.add('hidden');
@@ -2369,7 +2407,7 @@ function renderMessages(){
     return;
   }
   list.innerHTML=items.map(m=>{
-    const uid=m.uid??m.id,folder=m.folder||state.currentFolder,key=folder+'::'+uid;
+    const uid=m.uid??m.id,folder=m.folder||state.currentFolder,key=msgKey(m);
     const sender=parseSender(m.from?.text||m.from||m.sender);
     const subject=m.subject||'(Tanpa Subjek)';
     const time=formatShortTime(m.date);
@@ -2379,6 +2417,7 @@ function renderMessages(){
     const flagged=Boolean(m.flagged)||flags.includes('\\Flagged');
     const isActive=state.activeMessageKey===key;
     const metaParts=[
+      state.allAccounts&&m._accountEmail?`<span class="folder-tag">${esc(m._accountEmail)}</span>`:'',
       state.searchMode?`<span class="folder-tag">${esc(folder)}</span>`:'',
       m.hasAttachments?`<span class="attachment-mark">${icon('paperclip','icon icon-sm')}Ada lampiran</span>`:'',
       `<span data-card-key="${esc(key)}">${cardBadgeHtml(subject+' '+(state.snippetCache.get(key)||''))}</span>`
@@ -2410,6 +2449,8 @@ function renderMessages(){
   list.querySelectorAll('.msg-card').forEach(card=>{
     card.addEventListener('click',e=>{
       if(e.target.closest('.msg-check-wrap')||e.target.closest('[data-star-uid]'))return;
+      const msg=state.messages.find(x=>msgKey(x)===card.dataset.msgKey);
+      if(msg?._accountId&&msg._accountId!==state.activeId){state.activeId=msg._accountId;saveAccounts();renderAccountsSidebar()}
       openMessage(card.dataset.msgUid,card.dataset.msgFolder);
     });
   });
@@ -2428,16 +2469,20 @@ function renderMessages(){
 async function loadSnippets(items){
   const groups={};
   items.forEach(m=>{
-    const uid=m.uid??m.id,folder=m.folder||state.currentFolder,key=folder+'::'+uid;
+    const uid=m.uid??m.id,folder=m.folder||state.currentFolder,key=msgKey(m);
     if(state.snippetCache.has(key)||state.snippetPending.has(key))return;
     state.snippetPending.add(key);
-    (groups[folder]||(groups[folder]=[])).push(Number(uid));
+    const gk=(m._accountId||'')+'|'+folder;
+    (groups[gk]||(groups[gk]={folder,accountId:m._accountId,uids:[]})).uids.push(Number(uid));
   });
-  for(const [folder,uids] of Object.entries(groups)){
+  for(const group of Object.values(groups)){
+    const {folder,uids}=group;
+    const prefix=group.accountId?group.accountId+'|':'';
+    const acct=state.accounts.find(a=>a.id===group.accountId);
     try{
-      const data=await api('/api/snippets',{method:'POST',body:JSON.stringify({folder,uids:uids.slice(0,30)})});
+      const data=await api('/api/snippets',{method:'POST',headers:acct?{'X-Session-Id':acct.sessionId}:{},body:JSON.stringify({folder,uids:uids.slice(0,30)})});
       Object.entries(data.snippets||{}).forEach(([uid,text])=>{
-        const key=folder+'::'+uid;
+        const key=prefix+folder+'::'+uid;
         state.snippetCache.set(key,text||'');
         document.querySelectorAll(`[data-snippet-key="${CSS.escape(key)}"]`).forEach(el=>{el.textContent=text||''});
         document.querySelectorAll(`[data-card-key="${CSS.escape(key)}"]`).forEach(el=>{
@@ -2446,9 +2491,9 @@ async function loadSnippets(items){
           el.innerHTML=cardBadgeHtml(subject+' '+(text||''));
         });
       });
-      uids.forEach(uid=>{const key=folder+'::'+uid;if(!state.snippetCache.has(key))state.snippetCache.set(key,'')});
+      uids.forEach(uid=>{const key=prefix+folder+'::'+uid;if(!state.snippetCache.has(key))state.snippetCache.set(key,'')});
     }catch{/* cuplikan gagal dimuat: daftar tetap tampil tanpa cuplikan */}
-    uids.forEach(uid=>state.snippetPending.delete(folder+'::'+uid));
+    uids.forEach(uid=>state.snippetPending.delete(prefix+folder+'::'+uid));
   }
   if(state.filter==='CARD')renderMessages();
 }
