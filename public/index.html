@@ -233,6 +233,17 @@ button:disabled,select:disabled{cursor:not-allowed}
   display:flex;flex-direction:column;gap:12px;margin-top:10px;
   padding:12px 0 14px;border-top:1px solid var(--outline-variant)
 }
+.insecure-tls-row{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer}.insecure-tls-row input{margin-top:3px;width:18px;height:18px;flex:none}.insecure-tls-text{display:flex;flex-direction:column;gap:2px}.insecure-tls-title{font-weight:600}.insecure-tls-note{font-size:.85em;opacity:.75}
+.mx-check-body{display:flex;flex-direction:column;gap:12px;margin-top:10px;padding:12px 0 14px;border-top:1px solid var(--outline-variant)}
+.mx-check-row{display:flex;gap:8px;flex-wrap:wrap}
+.mx-check-row .input{flex:1;min-width:170px}
+.mx-terminal{background:#0d1117;color:#7ee787;border-radius:var(--r-control);padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
+.mx-terminal .mx-cmd{color:#8b949e}
+.mx-terminal .mx-empty{color:#e3b341}
+.mx-meta{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.mx-meta-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mx-meta-row .mx-meta-label{color:var(--on-surface-variant)}
+.mx-meta-row .mx-meta-value{font-weight:600;text-align:right}
 .candidate-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .candidate-chip{
   border:1px solid var(--outline-variant);background:var(--surface);
@@ -974,6 +985,29 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
       </div>
 
       <div class="manual-accordion">
+        <button type="button" id="mxToggleBtn" class="manual-accordion-toggle" aria-expanded="false" aria-controls="mxCheckBody">
+          <span class="row">
+            <svg class="icon icon-sm icon-primary" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+            Cek MX (dig +short MX)
+          </span>
+          <span id="mxToggleArrow" class="toggle-chevron" aria-hidden="true"><svg class="icon icon-sm" focusable="false"><use href="#i-chevron-down"/></svg></span>
+        </button>
+
+        <div id="mxCheckBody" class="mx-check-body hidden">
+          <div class="small-muted">Lihat MX record domain tanpa SSH ke server.</div>
+          <div class="mx-check-row">
+            <input id="mxDomain" class="input mono" placeholder="tcn-catv.ne.jp" autocomplete="off" aria-label="Domain untuk cek MX">
+            <button type="button" class="btn btn-primary" id="mxCheckBtn">Cek MX</button>
+          </div>
+          <div id="mxResult" class="hidden" aria-live="polite">
+            <div class="mx-terminal mono" id="mxTerminal"></div>
+            <div class="mx-meta" id="mxMeta" style="margin-top:12px"></div>
+            <button type="button" class="btn btn-outline full-width hidden" id="mxUseBtn" style="margin-top:12px">Pakai buat login</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="manual-accordion">
         <button type="button" id="manualToggleBtn" class="manual-accordion-toggle" aria-expanded="false" aria-controls="manualServerBody">
           <span class="row">
             <svg class="icon icon-sm icon-primary" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>
@@ -1006,6 +1040,13 @@ html[data-dark="true"] .detail-toolbar{background:rgba(46,47,51,.16)}
           </div>
           <select id="smtpSecure" class="hidden" aria-label="Keamanan SMTP" tabindex="-1"><option value="true">SSL / TLS</option><option value="false">STARTTLS</option></select>
           <div id="smtpCandidates" class="candidate-chips hidden"></div>
+          <label class="insecure-tls-row hidden" id="insecureTlsRow" for="allowInsecureTls">
+            <input type="checkbox" id="allowInsecureTls">
+            <span class="insecure-tls-text">
+              <span class="insecure-tls-title">Tetap masuk walau sertifikat SSL bermasalah</span>
+              <span class="insecure-tls-note">Sertifikat server email ini terdeteksi bermasalah (expired/self-signed). Centang lalu tekan Masuk lagi untuk tetap lanjut. Koneksi tetap terenkripsi, tapi identitas server tidak diverifikasi.</span>
+            </span>
+          </label>
 
           <div class="field-label" id="avatarColorLabel">Warna profil akun</div>
           <div class="color-dots" id="avatarColorDots" role="group" aria-labelledby="avatarColorLabel"></div>
@@ -1305,7 +1346,7 @@ window.PROVIDERS = [
 {id:'dti',name:'DTI',domains:['dti.ne.jp','dti2.ne.jp','fides.dti.ne.jp','mars.dti.ne.jp','zephyr.dti.ne.jp','river.dti.ne.jp','aurora.dti.ne.jp','mica.dti.ne.jp','vesta.dti.ne.jp','saturn.dti.ne.jp','sky.dti2.ne.jp','snow.dti2.ne.jp'],matchSubdomains:true,imapHost:'imap.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'jcom',name:'J:COM / ZAQ',domains:['jcom.zaq.ne.jp'],imapHost:'imap.jcom.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'smtpa.jcom.zaq.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'zaq',name:'ZAQ / TANET',domains:['oct.zaq.ne.jp','tanet.ne.jp','zaq.ne.jp'],matchSubdomains:true,imapHost:'imap-f.zaq.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true,notes:'imap-f.zaq.ne.jp adalah kandidat untuk oct.zaq.ne.jp dan dipakai pada panduan regional TANET/ZAQ.'},
-{id:'tcn-catv',name:'Tokyo Cable Network (TCN)',domains:['tcn-catv.ne.jp'],imapHost:'imap.tcn-catv.ne.jp',imapPort:993,imapSecure:true,smtpHost:'',smtpPort:465,smtpSecure:true},
+{id:'tcn-catv',name:'Tokyo Cable Network (TCN)',domains:['tcn-catv.ne.jp'],imapHost:'imap.tcn-catv.ne.jp',imapPort:993,imapSecure:true,smtpHost:'po1.tcn-catv.ne.jp',smtpPort:465,smtpSecure:true},
 {id:'dream',name:'Dream.jp',domains:['dream.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp.cm.dream.jp',smtpPort:465,smtpSecure:true},
 {id:'mb-point',name:'MB Point',domains:['mb.point.ne.jp','mh.point.ne.jp'],imapHost:'imap2.cm.dream.jp',imapPort:993,imapSecure:true,smtpHost:'vsmtp2.cm.dream.jp',smtpPort:465,smtpSecure:true,notes:'Pemetaan server perlu dikonfirmasi ke MB Point.'},
 {id:'biglobe',name:'BIGLOBE',domains:['biglobe.ne.jp'],imapHost:'mail.biglobe.ne.jp',imapPort:993,imapSecure:true,smtpHost:'mail.biglobe.ne.jp',smtpPort:465,smtpSecure:true},
@@ -1801,11 +1842,13 @@ function cancelPendingAutoDetect(){
 function applyAutoDetectResult(data,provider,forceOverwrite=false){
   const hasImap=Boolean(data&&data.imap&&data.imap.host);
   const hasSmtp=Boolean(data&&data.smtp&&data.smtp.host);
+  const mxInfo=(Array.isArray(data?.mxHosts)&&data.mxHosts.length)
+    ?` · MX: ${data.mxHosts.slice(0,2).join(', ')}${data.mxProvider?` (${data.mxProvider})`:''}`:'';
   if(!hasImap&&!hasSmtp){
     clearImapCandidates();clearSmtpCandidates();
     setManualExpanded(true);
     const baseNote=provider?.notes?` (${provider.notes})`:'';
-    setProviderNote(`Host IMAP/SMTP untuk ${data?.domain||'domain ini'} tidak ditemukan otomatis. Silakan isi di pengaturan server manual.${baseNote}`,'not-found');
+    setProviderNote(`Host IMAP/SMTP untuk ${data?.domain||'domain ini'} tidak ditemukan otomatis${mxInfo}. Silakan isi di pengaturan server manual.${baseNote}`,'not-found');
     return false;
   }
   const presetHasImap=Boolean(provider&&provider.id!=='manual'&&provider.imapHost);
@@ -1826,7 +1869,7 @@ function applyAutoDetectResult(data,provider,forceOverwrite=false){
   else if(presetHasImap)parts.push(`IMAP preset: ${provider.imapHost}`);
   if(hasSmtp)parts.push(`SMTP: ${data.smtp.host}:${data.smtp.port||465} (${data.smtp.secure!==false?'SSL/TLS':'STARTTLS'})${data.smtp.inferred?' · cadangan DNS':''}`);
   const via=data.sourceLabel?` · melalui ${data.sourceLabel}`:'';
-  setProviderNote(`Deteksi otomatis${provInfo}: ${parts.join(' · ')}${via}`,'detected');
+  setProviderNote(`Deteksi otomatis${provInfo}: ${parts.join(' · ')}${via}${mxInfo}`,'detected');
   renderImapCandidates(presetHasImap&&!forceOverwrite?[]:(data.candidates||[]));
   renderSmtpCandidates(data.smtpCandidates||[]);
   if((data.candidates||[]).length>1||(data.smtpCandidates||[]).length>1)setManualExpanded(true);
@@ -1976,6 +2019,75 @@ $('imapHost').addEventListener('input',()=>{userEditedImap=true});
 $('smtpHost').addEventListener('input',()=>{userEditedSmtp=true});
 $('imapPort').addEventListener('input',()=>{userEditedImap=true});
 $('smtpPort').addEventListener('input',()=>{userEditedSmtp=true});
+
+/* Panel Cek MX: dig +short MX dari web, tanpa SSH */
+let mxExpanded=false;
+let lastMxResult=null;
+function setMxExpanded(open){
+  mxExpanded=Boolean(open);
+  $('mxCheckBody').classList.toggle('hidden',!mxExpanded);
+  $('mxToggleArrow').style.transform=mxExpanded?'rotate(180deg)':'';
+  $('mxToggleBtn').setAttribute('aria-expanded',String(mxExpanded));
+  if(mxExpanded&&!$('mxDomain').value.trim()){
+    const domain=extractEmailDomain($('email').value);
+    if(domain)$('mxDomain').value=domain;
+  }
+}
+$('mxToggleBtn').onclick=()=>setMxExpanded(!mxExpanded);
+
+async function runMxCheck(){
+  const input=$('mxDomain').value.trim()||$('email').value.trim();
+  if(!input){toast('Masukkan domain dulu, misalnya tcn-catv.ne.jp.');return}
+  const btn=$('mxCheckBtn');
+  btn.disabled=true;btn.textContent='Mengecek...';
+  try{
+    const response=await fetch('/api/mx-lookup',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({domain:input})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.details?.message||data.error||'Gagal cek MX.');
+    lastMxResult=data;
+    const lines=(data.dig||[]).map(line=>esc(line)).join('\n');
+    $('mxTerminal').innerHTML=
+      `<span class="mx-cmd">$ dig +short MX ${esc(data.queriedDomain||data.domain)}</span>\n`+
+      (lines||'<span class="mx-empty">(tidak ada MX record)</span>');
+    const rows=[
+      ['Provider',data.provider||'Belum dikenal'],
+      ['IMAP',data.imap?.host?`${data.imap.host}:${data.imap.port||993}`:'Tidak ditemukan'],
+      ['SMTP',data.smtp?.host?`${data.smtp.host}:${data.smtp.port||465}`:'Tidak ditemukan']
+    ];
+    $('mxMeta').innerHTML=rows.map(([label,value])=>
+      `<div class="mx-meta-row"><span class="mx-meta-label">${esc(label)}</span><span class="mx-meta-value mono">${esc(value)}</span></div>`
+    ).join('');
+    $('mxUseBtn').classList.toggle('hidden',!(data.imap?.host||data.smtp?.host));
+    $('mxResult').classList.remove('hidden');
+  }catch(err){
+    toast(err.message||'Gagal cek MX.');
+  }finally{
+    btn.disabled=false;btn.textContent='Cek MX';
+  }
+}
+$('mxCheckBtn').addEventListener('click',runMxCheck);
+$('mxDomain').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();runMxCheck()}
+});
+$('mxUseBtn').addEventListener('click',()=>{
+  const data=lastMxResult;
+  if(!data)return;
+  if(data.imap?.host){
+    $('imapHost').value=data.imap.host;$('imapPort').value=data.imap.port||993;
+    $('imapSecure').value=String(data.imap.secure!==false);userEditedImap=false;
+  }
+  if(data.smtp?.host){
+    $('smtpHost').value=data.smtp.host;$('smtpPort').value=data.smtp.port||465;
+    $('smtpSecure').value=String(data.smtp.secure!==false);userEditedSmtp=false;
+  }
+  syncSecurityChips();
+  setManualExpanded(true);
+  toast('Host IMAP/SMTP dari hasil Cek MX sudah diisi ke form login.');
+});
+
 $('autoDetectBtn').addEventListener('click',()=>{runAutoDetect($('email').value,{force:true,forceOverwrite:true})});
 
 function showLoginError(msg){
@@ -2000,18 +2112,18 @@ $('loginForm').addEventListener('submit',async e=>{
     showLoginError('Server IMAP belum diisi. Silakan isi di pengaturan server manual.');
     return;
   }
-  const payload={host,port:Number($('imapPort').value)||993,secure:$('imapSecure').value==='true',username:email,password};
+  const payload={host,port:Number($('imapPort').value)||993,secure:$('imapSecure').value==='true',username:email,password,allowInsecureTls:$('allowInsecureTls').checked};
   btn.disabled=true;btn.textContent='Memverifikasi dan masuk...';
   try{
     const result=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const data=await result.json().catch(()=>({}));
-    if(!result.ok||!data.sessionId)throw new Error(data.details?.message||data.error||'Gagal masuk. Periksa email, kata sandi, dan server IMAP.');
+    if(!result.ok||!data.sessionId){const e=new Error(data.details?.message||data.error||'Gagal masuk. Periksa email, kata sandi, dan server IMAP.');e.code=data.details?.code;throw e}
     const account={
       id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
       email,displayName:email.split('@')[0],avatarColor:state.selectedAvatarColor||AVATAR_COLORS[0],
       sessionId:data.sessionId,providerId:p.id,providerName:p.name,
       imapHost:host,imapPort:Number($('imapPort').value)||993,imapSecure:$('imapSecure').value==='true',
-      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true'
+      smtpHost:$('smtpHost').value.trim(),smtpPort:Number($('smtpPort').value)||465,smtpSecure:$('smtpSecure').value==='true',allowInsecureTls:data.allowInsecureTls===true||$('allowInsecureTls').checked
     };
     state.accounts.push(account);state.activeId=account.id;state.currentFolder='INBOX';state.page=1;
     state.searchMode=false;state.searchQuery='';state.filter='ALL';state.currentMessage=null;state.activeMessageKey='';
@@ -2022,6 +2134,11 @@ $('loginForm').addEventListener('submit',async e=>{
     await loadFolders();await loadInbox(1);
     toast(`Berhasil masuk sebagai ${email}`);
   }catch(err){
+    if(err.code==='CERT_PROBLEM'){
+      $('insecureTlsRow').classList.remove('hidden');
+      setManualExpanded(true);
+      $('insecureTlsRow').scrollIntoView({behavior:'smooth',block:'center'});
+    }
     showLoginError(err.message||'Tidak dapat terhubung ke server IMAP.');
   }finally{
     btn.disabled=false;btn.textContent='Masuk';
